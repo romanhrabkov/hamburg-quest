@@ -1,3 +1,5 @@
+import type { PictureId } from '@/components/art/pictures'
+
 export type LngLat = readonly [lng: number, lat: number]
 
 export type Seamark = 'can' | 'cone' | 'sphere'
@@ -12,51 +14,60 @@ interface ChallengeBase {
   explanation: string
 }
 
-/** Pick one answer. */
+export interface PictureOption {
+  label: string
+  picture: PictureId
+  /** What to look at again. Every wrong option has one; it must not name the answer. */
+  nudge?: string
+}
+
+/** Pick the drawing that matches what you see. */
 export interface ChoiceChallenge extends ChallengeBase {
   kind: 'choice'
-  options: string[]
+  options: PictureOption[]
   answer: number
-  /** A nudge for each wrong option, by its index. Must not name the answer. */
-  nudges: Record<number, string>
 }
 
-/** Put events or items in order. `items` is stored in the correct order. */
-export interface OrderChallenge extends ChallengeBase {
-  kind: 'order'
+/** Type a number or a word that is written on the spot. */
+export interface ReadChallenge extends ChallengeBase {
+  kind: 'read'
+  label: string
+  accepted: string[]
+  numeric: boolean
+  nudge: string
+}
+
+export type Challenge = ChoiceChallenge | ReadChallenge
+
+/** The one thing to find at a stop. The challenge is about it. */
+export interface Detail {
+  where: string
+  /** For people who are there and cannot find it. */
   hint: string
-  items: string[]
+  /** What it looks like, for simulated walks and in case it is hidden or gone. */
+  view: string
 }
 
-/** Estimate a number on a slider; close enough counts. */
-export interface EstimateChallenge extends ChallengeBase {
-  kind: 'estimate'
-  unit: string
-  min: number
-  max: number
-  step: number
-  answer: number
-  tolerance: number
-}
-
-export type Challenge = ChoiceChallenge | OrderChallenge | EstimateChallenge
-
-/** What a solved stop adds to the route's storyline. */
+/** What a solved stop gives: a diary page, and the way to the next stop. */
 export interface Clue {
-  /** One letter of the route's word. It is also the first letter of `title`. */
-  letter: string
-  title: string
-  entry: string
-  /** Why the next stop continues the story. The last stop has none. */
-  bridge?: string
+  page: string
+  /** One line of the route's final riddle. */
+  line: string
+  /** A hint to the next stop. The last stop has none. */
+  next?: string
 }
 
-/** The invented frame story that ties the stops of one route together. */
+/** The invented diary that ties the stops of one route together. */
 export interface Storyline {
   title: string
   premise: string[]
-  /** Spelled by the clues, in walking order. */
-  word: string
+  riddle: {
+    question: string
+    /** The lines in the right order. */
+    lines: string[]
+    accepted: string[]
+    nudge: string
+  }
   finale: { title: string; text: string[] }
 }
 
@@ -66,8 +77,7 @@ export interface Stop {
   /** One line that says why this place is on the route. */
   tagline: string
   story: string[]
-  /** Something to look for when standing there. */
-  lookFor: string
+  detail: Detail
   challenge: Challenge
   /** Only present when a published source backs the statement. */
   access?: { note: string; source: Source }

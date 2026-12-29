@@ -13,7 +13,7 @@ import { LandfallView } from './art/landfall'
 import { ProgressScale } from './progress-scale'
 import { QuestFacts } from './quest-facts'
 import { SeamarkIcon } from './seamark'
-import { StoryFinale, StorylineIntro } from './storyline'
+import { FinalRiddle, StorylineIntro } from './storyline'
 import { Button, ButtonLink } from './ui'
 
 export function QuestPanel({ questId }: { questId: string }) {
@@ -199,6 +199,7 @@ function Completion({
   visits: Visits
   simulated: boolean
 }) {
+  const { riddles } = useProgress()
   const firstTry = quest.stops.filter((stop) => solvedFirstTry(visits[stop.id])).length
   const skipped = quest.stops.filter((stop) => visits[stop.id]?.skipped).length
   return (
@@ -217,7 +218,7 @@ function Completion({
           <ProgressScale quest={quest} visits={visits} />
         </div>
       </div>
-      <StoryFinale quest={quest} visits={visits} />
+      <FinalRiddle quest={quest} visits={visits} solved={riddles.includes(quest.id)} />
       <div className="mt-4 flex flex-col gap-3">
         <ButtonLink href="/logbook">Open your logbook</ButtonLink>
         <ButtonLink href="/explore" variant="outline">

@@ -1,180 +1,179 @@
 import type { Clue, Storyline } from '@/lib/types'
 import type { QuestId } from './quests'
 
-type StorylineContent = Omit<Storyline, 'word'> & {
-  /** One clue per stop id, in walking order. */
+type StorylineContent = Omit<Storyline, 'riddle'> & {
+  riddle: Omit<Storyline['riddle'], 'lines'>
+  /** The first letters of the riddle, top to bottom. Decides the order of the lines. */
+  acrostic: string
+  /** One diary page per stop id. The lines are handed out in a different order. */
   clues: Record<string, Clue>
 }
 
-// The frame stories are invented and the app says so. Anything they state about
-// a real place repeats what the stop itself says, so it is covered by the
-// stop's sources. Keep the tone plain at places of war, fire and forced labour.
+// The diaries are invented and the app says so. What they mention about a real
+// place has to be true and sourced at the stop. Keep the tone plain at places
+// of war, fire and forced labour.
 export const storylines: Record<QuestId, StorylineContent> = {
   'brick-and-fire': {
-    title: 'The unfinished ledger',
+    title: 'The unfinished diary',
     premise: [
-      'After the fire of 1842 a clerk opened an account book: what the city lost, and what it built afterwards. Six lines were left blank, and one word was meant to close the account.',
-      'You have the book now. Every challenge you solve fills a line and gives you a letter of that word.',
+      'Somebody walked this route before you, with a diary. Their family had laid walls in this city for generations, and they wanted to see what was left of the work.',
+      'The pages came loose and stayed behind, one at every stop. Each has a line of a riddle on its back. Find the detail, solve what it asks, and the page is yours.',
     ],
+    acrostic: 'BRICKS',
+    riddle: {
+      question: 'Six lines, one voice. Who is speaking?',
+      accepted: ['bricks', 'brick', 'a brick', 'the bricks'],
+      nudge:
+        'Read it again. It starts as mud, goes through fire, and you have walked past millions of it.',
+    },
     finale: {
-      title: 'The last line of the ledger',
+      title: 'The last page',
       text: [
-        'The clerk would recognise the word and not much else: a warehouse district standing in the water, a small castle where two canals meet, and an office block with the bow of a ship and 4.8 million bricks in its walls.',
-        'Fire and war each took a part of this city. You have walked past what was lost and what was put up after it, and the two columns do not balance. The clerk rules a line under them anyway, and closes the book.',
+        'So that was the family’s work: 4.8 million of them in the last house alone, and each one laid by hand.',
+        'Under the riddle the writer added one more line. “Fire took the city once and bombs took it again. Both times somebody came back with a trowel.”',
       ],
     },
     clues: {
       rathaus: {
-        letter: 'B',
-        title: 'Blown up',
-        entry: 'Lost: one town hall, by the city’s own hand. Built 55 years later: another.',
-        bridge:
-          'Blowing up the old town hall came too late. Hours earlier the fire had already taken a church. Go and see what stands there now.',
+        page: 'I came to see what my family built, and the first thing that looks back at me is a bird. They put it on the tower so that nobody would forget the fire. Great-grandfather never spoke about it. He only said: look up.',
+        line: 'Climb on one another, and we are a hall.',
+        next: 'Look for a dark spire that has lost its church, and walk towards it.',
       },
       'st-nikolai': {
-        letter: 'R',
-        title: 'Remembrance',
-        entry: 'Lost twice. Kept: one tower and parts of the walls.',
-        bridge: 'You have seen what the fire reached. Now go to the street where it began.',
+        page: 'I sat down where the nave used to be. No roof, no benches, only walls that stop too early. Then the bells began. I stayed until they had finished.',
+        line: 'Stacked by hand, we carry roofs up high.',
+        next: 'Go on towards the harbour, to a narrow street of old merchants’ houses. One of them is named after what started there.',
       },
       deichstrasse: {
-        letter: 'I',
-        title: 'Ignition',
-        entry: 'Cause of the fire: never established. This line stays without a name.',
-        bridge:
-          'About forty years after the fire, the city began a whole district for its goods. This one stands in the water.',
+        page: 'The plaque names a house. It names nobody to blame, and I am glad. We lost our workshop that week. The only word about it in the family papers is “rebuilt”.',
+        line: 'Born as mud, then baked until we are hard,',
+        next: 'Cross the water to a quarter where the houses stand with their feet in the canal and wear a hoist under every gable.',
       },
       speicherstadt: {
-        letter: 'C',
-        title: 'Customs',
-        entry: 'In store, duty not yet due: coffee, tea, cocoa, spices, carpets.',
-        bridge:
-          'More than 20,000 people had to leave so that the goods could move in. One building in the district still had residents. Find it.',
+        page: 'Grandmother said he came home with coffee in his coat, just the smell of it. He worked under one of those hooks for thirty years and never once drank the good kind.',
+        line: 'Keeping rivers out and coffee dry,',
+        next: 'Follow the canals east. Where the water divides stands something far too small to be a warehouse.',
       },
       wasserschloss: {
-        letter: 'K',
-        title: 'Keep',
-        entry: 'One small castle on the water, with the only homes in the district.',
-        bridge:
-          'The last line is not about a warehouse. It is about an office block, paid for by a cargo from the other side of the world.',
+        page: 'People were allowed to live in this one house and nowhere else around here. I pictured one lit window, and all those dark stores behind it.',
+        line: 'Red or almost black, we stand on guard.',
+        next: 'Leave the canals and walk north, until you meet a ship that has never been in the water.',
       },
       chilehaus: {
-        letter: 'S',
-        title: 'Saltpetre',
-        entry: 'Shipped from Chile, and turned into a building in Hamburg.',
+        page: 'I put my hand on the corner where two walls meet as sharp as a bow. Now I know what to write on the last page. I will leave you to work it out.',
+        line: 'In a wall, each one of us is small.',
       },
     },
   },
   'harbour-marks': {
-    title: 'The seventh mark',
+    title: 'The pilot’s apprentice',
     premise: [
-      'A river pilot is retiring and hands you, the apprentice, a worn notebook. It lists six marks along the Elbe, and a seventh that is on no chart.',
-      '“Find the six,” the pilot says. “They will tell you the seventh.” Every challenge you solve gives you one letter of its name.',
+      'An apprentice followed an old river pilot along the Elbe for a year and kept a diary. The pilot never explained anything. They pointed at things and said: look.',
+      'The diary has been taken apart, one page for every mark on the shore. Find the detail the pilot pointed at, solve what it asks, and you get the page with a line of the pilot’s last riddle.',
     ],
+    acrostic: 'BEACON',
+    riddle: {
+      question: 'The pilot’s last riddle. What is it?',
+      accepted: [
+        'beacon',
+        'a beacon',
+        'the beacon',
+        'beacons',
+        'lighthouse',
+        'a lighthouse',
+        'the lighthouse',
+      ],
+      nudge:
+        'It stands still, it is seen from far away, and it matters most in the dark. The first letters of the six lines may help.',
+    },
     finale: {
-      title: 'The mark that is on no chart',
+      title: 'The seventh mark',
       text: [
-        'A beacon is a mark put up so that others can find their way. That is why the pilot never drew the seventh one. It moves.',
-        'You carry six marks in your head now: a warehouse under a concert hall, a trumpet, a ship with her first name back, a bell, a tunnel and a market hall. When somebody asks you the way along this river, the seventh is you. The pilot hands you the pencil.',
+        'That is what the pilot had been teaching all year: how to find your way by things that stay where they are.',
+        'The last entry reads: “I asked which mark was the pilot’s own favourite. They put the pencil in my hand and said: now you know the way, so now it’s you.”',
       ],
     },
     clues: {
       elbphilharmonie: {
-        letter: 'B',
-        title: 'Base',
-        entry: 'First mark. Look at the bottom before the top: an old warehouse carries it all.',
-        bridge:
-          'You began with the newest mark on the list. The next has been destroyed twice, and both times the city put it back.',
+        page: 'The pilot never looked at the glass. “Watch the roof,” they said. “It’s the only wave in this harbour that stands still.”',
+        line: 'Every crew at sea is glad I’m found.',
+        next: 'Turn away from the river and look for a church tower with a clock on every side.',
       },
       michel: {
-        letter: 'E',
-        title: 'East',
-        entry: 'Second mark. Listen for a trumpet: north, east, south, west.',
-        bridge:
-          'A church stays where it is. The next mark has been sold, seized and renamed, and still came home.',
+        page: 'From the water we could see this tower long before we saw the city. Today we stood under it, and the pilot nodded at the angel. “Somebody has to win now and then.”',
+        line: 'After dark I’m worth far more than gold.',
+        next: 'Go back down to the water. Look for three masts and a green hull.',
       },
       'rickmer-rickmers': {
-        letter: 'A',
-        title: 'Azores',
-        entry: 'Third mark. She was seized there in the war. Hamburg got her back in 1983.',
-        bridge: 'You expect a ship to float. The next mark floats too, and it is 688 metres long.',
+        page: '“Look at the boy,” the pilot said. “Sold, renamed, taken in a war, and he still looks straight ahead.” I have thought of that on bad days.',
+        line: 'On my post I stand and do not roam,',
+        next: 'Follow the quay downstream to a tower that tells you two things: the time, and the height of the river.',
       },
       landungsbruecken: {
-        letter: 'C',
-        title: 'Chime',
-        entry: 'Fourth mark. This bell keeps ship’s time, every half hour.',
-        bridge:
-          'So far you have stayed above the water. The dockworkers had a way to go underneath it.',
+        page: 'My first storm surge. The pilot tapped the words by the door and said nothing all evening. In the morning the river was back where it belonged.',
+        line: 'Calm or storm, I do as I was told:',
+        next: 'At the far end of the long building is a green dome. What you want is underneath it.',
       },
       'alter-elbtunnel': {
-        letter: 'O',
-        title: 'Other bank',
-        entry: 'Fifth mark. You can get across without a boat and without getting wet.',
-        bridge:
-          'Down here people went under the river to work. The last mark is about what the fishermen brought up from it to sell.',
+        page: 'I walked under the river I am learning to steer on. Somewhere above my head a ship went past, and I did not feel a thing.',
+        line: 'Never asking thanks, I guide you home.',
+        next: 'Come back up on the city side and go on downstream, to a long hall with a dome in the middle.',
       },
       fischauktionshalle: {
-        letter: 'N',
-        title: 'North bank',
-        entry: 'Sixth mark. All six stand on this side of the river.',
+        page: 'Last entry. We stood by the hall at sunrise after the pilot’s final shift. I got no goodbye. I got a riddle.',
+        line: 'Built to be seen, I never look around.',
       },
     },
   },
   'st-pauli-remix': {
-    title: 'The torn set list',
+    title: 'The roadie’s diary',
     premise: [
-      'A band played its last night in St. Pauli and left a set list behind. It has six lines, one for each place on this walk. The closing number is torn off.',
-      'Follow the list from the top. Every challenge you solve gives you one letter of how the night ended.',
+      'A roadie carried amplifiers for a band nobody remembers and kept a diary on the road. The last tour ended here, in St. Pauli.',
+      'The pages are scattered over six places. Find the detail, solve what it asks, and you get a page with one line of the song the band never wrote down.',
     ],
+    acrostic: 'ENCORE',
+    riddle: {
+      question: 'The song never says its own name. What is it about?',
+      accepted: ['encore', 'an encore', 'the encore', 'encores'],
+      nudge:
+        'It comes after the end, and only if people make enough noise. The first letters of the six lines may help.',
+    },
     finale: {
-      title: 'The closing number',
+      title: 'One more',
       text: [
-        'Of course it was torn off. Nobody announces an encore.',
-        'It suits the neighbourhood. A cemetery and a zoo came back as a park, a bunker got a garden, and a building plot turned into a lawn with palm trees. Not every place gets a second turn. For the Star-Club there is a stone with names on it.',
-        'The lights go up, and somebody at the back still shouts for one more.',
+        'Of course it was never on the list. Nobody announces an encore.',
+        'It suits this part of town. A cemetery and a zoo came back as a park, a bunker got a garden, and a building plot turned into a lawn with palm trees. The last words in the diary are: “Somebody at the back is still shouting. We’re going back on.”',
       ],
     },
     clues: {
       'planten-un-blomen': {
-        letter: 'E',
-        title: 'Evening',
-        entry: 'Line one. Water and light, played live by two musicians.',
-        bridge:
-          'This park was once a cemetery and a zoo. The next place was built for war, and its garden came much later.',
+        page: 'Last day of the tour. The band slept until noon, so I came here. A straw roof, a lake, no amplifiers. I wrote down the silence, because nobody would have believed me.',
+        line: 'Nobody goes home, and nor do you.',
+        next: 'Walk south-west to the biggest block of concrete in the neighbourhood. You will know it by the trees on top.',
       },
       'gruener-bunker': {
-        letter: 'N',
-        title: 'No song',
-        entry:
-          'Line two has no title. The band only wrote: “Quiet here. People were forced to build this.”',
-        bridge:
-          'Next comes a street named after the people who worked there, and the station that watches over it.',
+        page: 'We rehearsed in here once. The walls are so thick that nobody ever complained. Then somebody told us who had been forced to build them, and we packed up without talking.',
+        line: 'Rarely am I written on the list.',
+        next: 'Head south to the street the rope makers left behind. Look for a brick gable and the word “POLIZEI”.',
       },
       davidwache: {
-        letter: 'C',
-        title: 'Ceramics',
-        entry: 'Line three. A police station dressed by a sculptor.',
-        bridge:
-          'Rope makers gave this street its name. Five musicians gave the next corner its shape.',
+        page: 'I came in to report a stolen guitar. The officer asked what it looked like. “Like trouble,” I said. They had heard that one before. We got it back.',
+        line: 'Everyone has clapped, the set is through.',
+        next: 'Go west along the Reeperbahn until the ground under your feet turns round and black.',
       },
       'beatles-platz': {
-        letter: 'O',
-        title: 'Outlines',
-        entry: 'Line four. Five figures in steel, one more than most people expect.',
-        bridge:
-          'The Beatles played several clubs around here. One famous stage is gone. Go and find what is left of it.',
+        page: 'The singer stood in the middle of the circle, turned around once with both arms out and said: now I’m the needle. It was the best show of the whole tour.',
+        line: 'One more song, and maybe just one more.',
+        next: 'Take the street whose name means “great freedom”. Behind No. 39 there is a yard, and in the yard a stone.',
       },
       'star-club': {
-        letter: 'R',
-        title: 'Roll call',
-        entry: 'Line five. Read out the names on the stone.',
-        bridge:
-          'Here the place is gone and the names remain. At the last stop it went the other way: the drawings came first, and the place followed.',
+        page: 'The club is gone. We read the names on the stone by the light of a phone, and for once nobody in the band made a joke.',
+        line: 'Call for me and stamp upon the floor,',
+        next: 'Go back across the Reeperbahn and down towards the harbour, until you see trees that do not belong in Hamburg.',
       },
       'park-fiction': {
-        letter: 'E',
-        title: 'Everyone',
-        entry: 'Line six. A park planned by the people who wanted it.',
+        page: 'The tour ended here, with our feet in the grass and the harbour lit up. Somebody asked if it was over now. I wrote down the answer, in pieces.',
+        line: 'End the night without me: I’ll be missed.',
       },
     },
   },

@@ -4,10 +4,15 @@
 
 ### Added
 
-- Each route has its own storyline: _The unfinished ledger_, _The seventh mark_ and _The torn set list_. Every solved stop adds a line and a letter, the six letters spell a word, and the word opens an ending. Skipped stops give no letter.
-- A solved stop says why the next one continues the story.
-- Every wrong option in a multiple-choice challenge has its own nudge.
+- Every stop now works the same way: find one detail on the building, solve a riddle about it, get a diary page, and get a hint to the next stop. The next stop's name stays hidden until you reach it.
+- Riddles are answered by looking. You pick one of four drawings, or type a word or number that is written on the spot. They replace the sliders, the timelines and the text quizzes.
+- Each route has its own invented diary: _The unfinished diary_, _The pilot's apprentice_ and _The roadie's diary_. The six pages hold the lines of a final riddle to put in order and solve. Skipped stops give no page.
+- Every wrong picture has its own nudge, and a detail that is hard to find has two hints.
 - "Before you go" lists time, battery and water, and comes before the stops until a route is started.
+
+### Changed
+
+- The history of a place moved below the riddle, into a section you can open.
 
 ### Fixed
 

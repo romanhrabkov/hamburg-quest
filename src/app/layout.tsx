@@ -8,7 +8,7 @@ import { ServiceWorker } from '@/components/service-worker'
 import { SiteHeader, TabBar } from '@/components/site-nav'
 
 const description =
-  'Three self-guided walks past 18 Hamburg landmarks, with a story and a small challenge at every stop. No account, no tracking, and a simulated walk to try from anywhere.'
+  'Three self-guided walks past 18 Hamburg landmarks, with a detail to find and a riddle to solve at every stop. No account, no tracking, and a simulated walk to try from anywhere.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(

@@ -68,6 +68,12 @@ export const progressActions = {
     const visits = recordAnswer(current.visits[current.mode], stopId, correct)
     update({ ...current, visits: { ...current.visits, [current.mode]: visits } })
   },
+  solveRiddle(questId: string) {
+    const current = getSnapshot()
+    const solved = current.riddles[current.mode]
+    if (solved.includes(questId)) return
+    update({ ...current, riddles: { ...current.riddles, [current.mode]: [...solved, questId] } })
+  },
   /** Simulated walks only: close several stops at once without playing them. */
   skipStops(stopIds: string[]) {
     const current = getSnapshot()
@@ -76,7 +82,11 @@ export const progressActions = {
   },
   reset(mode: Mode) {
     const current = getSnapshot()
-    update({ ...current, visits: { ...current.visits, [mode]: {} } })
+    update({
+      ...current,
+      visits: { ...current.visits, [mode]: {} },
+      riddles: { ...current.riddles, [mode]: [] },
+    })
   },
 }
 
@@ -93,5 +103,6 @@ export function useHydrated(): boolean {
 
 export function useProgress() {
   const progress = useSyncExternalStore(subscribe, getSnapshot, () => emptyProgress)
-  return { mode: progress.mode, visits: progress.visits[progress.mode], all: progress.visits }
+  const { mode, visits, riddles } = progress
+  return { mode, visits: visits[mode], riddles: riddles[mode], all: visits }
 }

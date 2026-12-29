@@ -1,33 +1,21 @@
-import clsx from 'clsx'
-import { collectedLetters } from '@/lib/progress'
-import type { Quest, Stop, Visits } from '@/lib/types'
+'use client'
 
-/** The route's word, with a blank for every stop that is not solved. */
-export function WordSlots({ quest, visits }: { quest: Quest; visits: Visits }) {
-  const letters = collectedLetters(quest, visits)
-  const found = letters.filter(Boolean).length
-  return (
-    <div>
-      <div aria-hidden="true" className="flex gap-1.5">
-        {letters.map((letter, i) => (
-          <span
-            key={quest.stops[i]!.id}
-            className={clsx(
-              'grid h-11 w-9 place-items-center border-2 text-xl font-extrabold',
-              letter ? 'border-ink bg-ink text-white' : 'border-slate border-dashed bg-white',
-            )}
-          >
-            {letter}
-          </span>
-        ))}
-      </div>
-      <p className="sr-only">
-        {found} of {letters.length} letters found:{' '}
-        {letters.map((letter) => letter ?? 'blank').join(', ')}
-      </p>
-    </div>
-  )
-}
+import clsx from 'clsx'
+import { BookOpen, Compass } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { inPlace, matches } from '@/lib/challenge'
+import { pagesFound } from '@/lib/progress'
+import { progressActions } from '@/lib/progress-store'
+import type { Quest, Stop, Visits } from '@/lib/types'
+import { OrderList } from './order-list'
+import { Button, TextAnswer } from './ui'
+import { useKeepFocus } from './use-keep-focus'
+
+const PageCount = ({ quest, visits }: { quest: Quest; visits: Visits }) => (
+  <p className="text-slate text-sm font-semibold">
+    {pagesFound(quest, visits)} of {quest.stops.length} diary pages found
+  </p>
+)
 
 export function StorylineIntro({ quest, visits }: { quest: Quest; visits: Visits }) {
   const { title, premise } = quest.storyline
@@ -42,63 +30,165 @@ export function StorylineIntro({ quest, visits }: { quest: Quest; visits: Visits
         ))}
       </div>
       <div className="mt-4">
-        <WordSlots quest={quest} visits={visits} />
+        <PageCount quest={quest} visits={visits} />
       </div>
-      <p className="text-slate mt-4 text-sm">
-        The frame story is invented. What you read at the stops is not, and each lists its sources.
+      <p className="text-slate mt-1 text-sm">
+        The diary is invented. The places and details are real, and each stop lists its sources.
       </p>
     </section>
   )
 }
 
-/** What a solved stop adds to the story, and why to walk on. */
-export function StoryClue({ quest, stop, visits }: { quest: Quest; stop: Stop; visits: Visits }) {
-  const { letter, title, entry, bridge } = stop.clue
+/** A solved stop gives a diary page, then the way on. */
+export function DiaryPage({ quest, stop, visits }: { quest: Quest; stop: Stop; visits: Visits }) {
+  const { page, line, next } = stop.clue
+  return (
+    <div className="rise">
+      <section
+        aria-labelledby="diary"
+        className="border-ink bg-land-pale border-b-2 px-5 py-6 lg:px-7"
+      >
+        <h2 id="diary" className="flex items-center gap-2.5 text-xl">
+          <BookOpen aria-hidden="true" className="text-magenta size-6 shrink-0" />
+          {quest.storyline.title}
+        </h2>
+        <p className="story mt-2 italic">{page}</p>
+        <p className="border-ink mt-4 border-2 border-dashed bg-white px-4 py-3">
+          <span className="text-slate block text-sm font-semibold">On the back of the page</span>
+          <span className="story font-semibold">{line}</span>
+        </p>
+        <div className="mt-3">
+          <PageCount quest={quest} visits={visits} />
+        </div>
+      </section>
+      {next && (
+        <section aria-labelledby="next-hint" className="flex gap-4 px-5 pt-6 lg:px-7">
+          <Compass aria-hidden="true" className="text-magenta mt-0.5 size-6 shrink-0" />
+          <div>
+            <h2 id="next-hint" className="text-xl">
+              Where next?
+            </h2>
+            <p className="story mt-1.5">{next}</p>
+          </div>
+        </section>
+      )}
+    </div>
+  )
+}
+
+/** The end of a route: put the lines in order, solve the riddle, read the last page. */
+export function FinalRiddle({
+  quest,
+  visits,
+  solved,
+}: {
+  quest: Quest
+  visits: Visits
+  solved: boolean
+}) {
+  const { title, finale, riddle } = quest.storyline
+  const root = useKeepFocus<HTMLElement>()
+  const complete = pagesFound(quest, visits) === quest.stops.length
   return (
     <section
-      aria-labelledby="clue"
-      className="border-ink bg-land-pale rise border-b-2 px-5 py-6 lg:px-7"
+      ref={root}
+      tabIndex={-1}
+      aria-labelledby="finale"
+      className="border-ink bg-land-pale mt-4 border-2 p-5 outline-none"
     >
-      <p className="text-slate text-sm font-semibold">{quest.storyline.title}</p>
-      <h2 id="clue" className="mt-1 text-xl">
-        {letter} for “{title}”
+      <p className="text-slate text-sm font-semibold">{title}</p>
+      <h2 id="finale" data-focus-home tabIndex={-1} className="mt-1 text-xl outline-none">
+        {solved ? finale.title : complete ? 'The final riddle' : 'Some pages are missing'}
       </h2>
-      <p className="story mt-2">{entry}</p>
-      <div className="mt-4">
-        <WordSlots quest={quest} visits={visits} />
-      </div>
-      {bridge && <p className="story mt-4">{bridge}</p>}
+      {solved ? (
+        <>
+          <RiddleText lines={riddle.lines} />
+          <p className="mt-3 text-lg font-bold">Answer: {riddle.accepted[0]}</p>
+          <div className="story mt-4 space-y-3">
+            {finale.text.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </>
+      ) : complete ? (
+        <RiddleForm quest={quest} />
+      ) : (
+        <p className="mt-2">
+          Skipped stops give no diary page, and the riddle needs all {quest.stops.length}. To play
+          it, clear the simulated progress in the logbook and solve every stop.
+        </p>
+      )}
     </section>
   )
 }
 
-export function StoryFinale({ quest, visits }: { quest: Quest; visits: Visits }) {
-  const { title, finale, word } = quest.storyline
-  const solved = collectedLetters(quest, visits).every(Boolean)
+const RiddleText = ({ lines, className }: { lines: string[]; className?: string }) => (
+  <p className={clsx('story mt-3', className)}>
+    {lines.map((line) => (
+      <span key={line} className="block">
+        {line}
+      </span>
+    ))}
+  </p>
+)
+
+function RiddleForm({ quest }: { quest: Quest }) {
+  const { lines, question, accepted, nudge } = quest.storyline.riddle
+  // The lines start in the order they were found, which is never the right one.
+  const [order, setOrder] = useState(() => quest.stops.map((stop) => stop.clue.line))
+  const [assembled, setAssembled] = useState(false)
+  const [answer, setAnswer] = useState('')
+  const [feedback, setFeedback] = useState('')
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    if (!assembled) {
+      const right = inPlace(lines, order)
+      if (right === lines.length) {
+        setAssembled(true)
+        setFeedback('')
+      } else {
+        setFeedback(`Not yet. ${right} of ${lines.length} lines are in the right place.`)
+      }
+    } else if (matches(accepted, answer)) {
+      progressActions.solveRiddle(quest.id)
+    } else {
+      setFeedback(answer.trim() ? nudge : 'Type an answer first.')
+    }
+  }
+
   return (
-    <section aria-labelledby="finale" className="border-ink bg-land-pale mt-4 border-2 p-5">
-      <p className="text-slate text-sm font-semibold">{title}</p>
-      <h2 id="finale" className="mt-1 text-xl">
-        {solved ? finale.title : 'Some letters are missing'}
-      </h2>
-      <div className="mt-4">
-        <WordSlots quest={quest} visits={visits} />
-      </div>
-      {solved ? (
-        <div className="story mt-4 space-y-3">
-          <p>
-            Your six letters spell <strong>{word.toLowerCase()}</strong>.
-          </p>
-          {finale.text.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
+    <form onSubmit={submit} className="mt-2">
+      {assembled ? (
+        <>
+          <RiddleText lines={lines} className="text-lg font-semibold" />
+          <p className="mt-4">{question}</p>
+          <TextAnswer
+            label="Your answer"
+            value={answer}
+            onChange={(next) => {
+              setAnswer(next)
+              setFeedback('')
+            }}
+          />
+        </>
       ) : (
-        <p className="mt-4">
-          Skipped stops give no letter, so the ending stays closed. To read it, clear the simulated
-          progress in the logbook and solve all {quest.stops.length} stops.
-        </p>
+        <OrderList
+          prompt="You have all six lines, but the pages were loose. Put the riddle back together."
+          hint="The rhymes help: the lines come in pairs."
+          value={order}
+          onChange={(next) => {
+            setOrder(next)
+            setFeedback('')
+          }}
+        />
       )}
-    </section>
+      <p role="status" className={clsx('text-brick font-semibold', feedback && 'mt-4')}>
+        {feedback}
+      </p>
+      <Button type="submit" variant="ink" className="mt-4 w-full">
+        {assembled ? 'Solve the riddle' : 'Check the order'}
+      </Button>
+    </form>
   )
 }

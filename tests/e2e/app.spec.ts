@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { quests } from '@/lib/quests'
-import { mapReady, simulateQuest, solve } from './helpers'
+import { mapReady, simulateQuest, solve, solveRiddle } from './helpers'
 
 const [brick, harbour] = quests as [(typeof quests)[number], (typeof quests)[number]]
 const first = brick.stops[0]!
@@ -105,28 +105,41 @@ test('a visitor outside Hamburg is told why they are not on the map', async ({ p
   await expect(page.getByText(/You are outside central Hamburg/)).toBeVisible()
 })
 
-test('wrong answers give a hint and can be corrected', async ({ page }) => {
+test('a wrong picture gets its own nudge, and a solved stop leads on', async ({ page }) => {
+  await page.goto(`/quests/${brick.id}`)
+  await expect(page.getByRole('heading', { name: brick.storyline.title })).toBeVisible()
   await page.goto(`/quests/${brick.id}/${first.id}`)
   await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
   await page.getByRole('button', { name: 'Check answer' }).click()
-  await expect(page.getByText('Too low. Go higher.')).toBeVisible()
+  await expect(page.getByText('Choose a picture first.')).toBeVisible()
+  await page.getByRole('radio', { name: 'Lion' }).check()
+  await page.getByRole('button', { name: 'Check answer' }).click()
+  await expect(page.getByText('This one can fly.')).toBeVisible()
+  await expect(page.getByText(first.clue.page)).toBeHidden()
   await solve(page, first)
   await expect(page.getByText('Solved after 2 tries.')).toBeVisible()
+  await expect(page.getByText(first.clue.page)).toBeVisible()
+  await expect(page.getByText(first.clue.next!)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Continue to the next stop' })).toBeVisible()
 })
 
-test('a wrong choice gets its own nudge, and a solved stop leads on', async ({ page }) => {
-  const stop = brick.stops[1]!
-  await page.goto(`/quests/${brick.id}`)
-  await expect(page.getByRole('heading', { name: brick.storyline.title })).toBeVisible()
+test('a detail that is hard to find has two hints', async ({ page }) => {
+  const stop = brick.stops[2]!
   await page.goto(`/quests/${brick.id}/${stop.id}`)
+  await expect(page.getByText(stop.detail.where)).toBeVisible()
+  await expect(page.getByText('I can’t find it')).toHaveCount(0) // opens on arrival
   await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
-  await page.getByRole('radio', { name: 'The Eiffel Tower' }).check()
+  await expect(page.getByText(stop.detail.hint)).toBeHidden()
+  await page.getByText('I can’t find it').click()
+  await expect(page.getByText(stop.detail.hint)).toBeVisible()
+  await expect(page.getByText(stop.detail.view)).toBeHidden()
+  await page.getByText(/^Still nothing/).click()
+  await expect(page.getByText(stop.detail.view)).toBeVisible()
+  await page.getByRole('textbox').fill('25')
   await page.getByRole('button', { name: 'Check answer' }).click()
-  await expect(page.getByText(/The Eiffel Tower came in 1889/)).toBeVisible()
-  await expect(page.getByText(stop.clue.entry)).toBeHidden()
+  if (stop.challenge.kind !== 'read') throw new Error('This stop should ask for a typed answer')
+  await expect(page.getByText(stop.challenge.nudge)).toBeVisible()
   await solve(page, stop)
-  await expect(page.getByText(stop.clue.entry)).toBeVisible()
-  await expect(page.getByText(stop.clue.bridge!)).toBeVisible()
 })
 
 test.describe('simulated walk', () => {
@@ -135,10 +148,14 @@ test.describe('simulated walk', () => {
   test('completes a quest, survives a refresh, and can be reset', async ({ page }) => {
     await simulateQuest(page, brick)
     await expect(page.getByText('Simulated route complete')).toBeVisible()
+    await page.getByRole('button', { name: 'Check the order' }).click()
+    await expect(page.getByText(/^Not yet\. \d of 6 lines/)).toBeVisible()
+    await expect(page.getByText(brick.storyline.finale.text[0]!)).toBeHidden()
+    await solveRiddle(page, brick)
     await expect(page.getByRole('heading', { name: brick.storyline.finale.title })).toBeVisible()
-    await expect(page.getByText('Your six letters spell bricks.')).toBeVisible()
     await page.reload()
     await expect(page.getByText('Simulated route complete')).toBeVisible()
+    await expect(page.getByText(brick.storyline.finale.text[0]!)).toBeVisible()
 
     await page.getByRole('link', { name: 'Open your logbook' }).click()
     await expect(page.getByRole('heading', { name: 'Simulated logbook' })).toBeVisible()
@@ -176,8 +193,8 @@ test.describe('simulated walk', () => {
     await page.getByRole('link', { name: 'See your finished route' }).click()
     await expect(page.getByText('Simulated route complete')).toBeVisible()
     await expect(page.getByText(/1 solved and 5 skipped/)).toBeVisible()
-    // Skipped stops give no letter, so the ending stays closed.
-    await expect(page.getByRole('heading', { name: 'Some letters are missing' })).toBeVisible()
+    // Skipped stops give no page, so the ending stays closed.
+    await expect(page.getByRole('heading', { name: 'Some pages are missing' })).toBeVisible()
     await expect(page.getByText(harbour.storyline.finale.text[0]!)).toBeHidden()
     await page.getByRole('link', { name: 'Open your logbook' }).click()
     await expect(

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { earnedAchievements } from '@/lib/achievements'
-import { isCorrect, moveItem, scrambled } from '@/lib/challenge'
+import { inPlace, isCorrect, matches, moveItem } from '@/lib/challenge'
 import { distance, formatDistance, pointAlong } from '@/lib/geo'
 import { isAtStop } from '@/lib/location'
 import {
-  collectedLetters,
+  pagesFound,
   recordSkip,
   solvedFirstTry,
   emptyProgress,
@@ -62,31 +62,35 @@ describe('arrival radius', () => {
 })
 
 describe('challenges', () => {
-  it('checks each kind of answer', () => {
-    const base = { prompt: '', explanation: '' }
-    const choice = { ...base, kind: 'choice' as const, options: ['a', 'b'], answer: 1, nudges: {} }
+  const base = { prompt: '', explanation: '' }
+
+  it('checks a chosen picture', () => {
+    const options = [
+      { label: 'a', picture: 'lion' as const },
+      { label: 'b', picture: 'phoenix' as const },
+    ]
+    const choice = { ...base, kind: 'choice' as const, options, answer: 1 }
     expect(isCorrect(choice, 1)).toBe(true)
     expect(isCorrect(choice, 0)).toBe(false)
-
-    const range = { min: 0, max: 100, step: 1, unit: 'm' }
-    const estimate = { ...base, ...range, kind: 'estimate' as const, answer: 50, tolerance: 5 }
-    expect(isCorrect(estimate, 55)).toBe(true)
-    expect(isCorrect(estimate, 56)).toBe(false)
-
-    const order = { ...base, kind: 'order' as const, hint: '', items: ['a', 'b', 'c'] }
-    expect(isCorrect(order, ['a', 'b', 'c'])).toBe(true)
-    expect(isCorrect(order, ['b', 'a', 'c'])).toBe(false)
   })
 
-  it('never starts an ordering challenge solved', () => {
-    for (const items of [
-      ['a', 'b'],
-      ['a', 'b', 'c'],
-      ['a', 'b', 'c', 'd'],
-    ]) {
-      expect(scrambled(items)).not.toEqual(items)
-      expect(scrambled(items).toSorted()).toEqual(items)
+  it('forgives case, spaces and punctuation in typed answers', () => {
+    const read = {
+      ...base,
+      kind: 'read' as const,
+      label: '',
+      accepted: ['Hans'],
+      numeric: false,
+      nudge: '',
     }
+    for (const typed of ['Hans', ' hans ', 'HANS!']) expect(isCorrect(read, typed)).toBe(true)
+    for (const typed of ['', 'Blanke', 'Hansa']) expect(isCorrect(read, typed)).toBe(false)
+    expect(matches(['a beacon'], 'A  Beacon.')).toBe(true)
+  })
+
+  it('counts the lines that are in the right place', () => {
+    expect(inPlace(['a', 'c', 'b'], ['a', 'b', 'c'])).toBe(1)
+    expect(inPlace(['a', 'b', 'c'], ['a', 'b', 'c'])).toBe(3)
   })
 
   it('moves items without going out of range', () => {
@@ -135,6 +139,7 @@ describe('saved progress', () => {
     const state = {
       ...emptyProgress,
       visits: { real: solve(quest, 'gps'), demo: solve(quest, 'simulated') },
+      riddles: { real: [], demo: [quest.id] },
     }
     expect(parseProgress(JSON.stringify(state), known)).toEqual(state)
   })
@@ -143,6 +148,12 @@ describe('saved progress', () => {
     'falls back to empty for %j',
     (json) => expect(parseProgress(json, known)).toEqual(emptyProgress),
   )
+
+  it('reads progress saved before there were final riddles', () => {
+    const visits = { real: solve(quest, 'gps'), demo: {} }
+    const old = JSON.stringify({ version: 1, mode: 'real', visits })
+    expect(parseProgress(old, known)).toEqual({ ...emptyProgress, visits })
+  })
 
   it('drops unknown stops, broken entries and visits filed under the wrong mode', () => {
     const arrivedAt = new Date().toISOString()
@@ -190,15 +201,14 @@ describe('achievements', () => {
   })
 })
 
-describe('storyline letters', () => {
-  it('come from solved stops only, in walking order', () => {
-    const quest = quests[0]!
+describe('diary pages', () => {
+  it('come from solved stops only', () => {
     const [first, second, third] = quest.stops.map((stop) => stop.id)
     let visits: Visits = recordArrival({}, first!, 'simulated')
-    expect(collectedLetters(quest, visits).filter(Boolean)).toEqual([])
+    expect(pagesFound(quest, visits)).toBe(0)
     visits = recordSkip(recordAnswer(visits, first!, true), second!)
     visits = recordAnswer(recordArrival(visits, third!, 'simulated'), third!, true)
-    expect(collectedLetters(quest, visits).slice(0, 4)).toEqual(['B', undefined, 'I', undefined])
+    expect(pagesFound(quest, visits)).toBe(2)
   })
 })
 

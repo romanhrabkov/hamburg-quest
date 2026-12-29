@@ -8,7 +8,9 @@ Run the checks listed under [Tests](README.md#tests) before you open a pull requ
 2. Do not add opening hours, prices or accessibility promises. They go out of date, so link to the official page instead.
 3. Do not renumber or rename stop ids. Saved progress refers to them.
 
-The invented frame stories are in `src/data/storylines.ts`. They may only repeat facts that the stop itself states. The first letters of a route's six clues spell its word, so changing the order of stops changes the word.
+The invented diaries are in `src/data/storylines.ts`. They may only repeat facts that the stop itself states. Every stop gives one line of the final riddle, and the first letters of the lines spell its answer.
+
+A riddle must be answerable by looking at the place: a detail to recognise, or a word or number that is written there. No dates or figures that you would have to know. Every stop needs a `detail` with a place to look, a hint for people who cannot find it, and a description for simulated walks. Drawings for the answers are in `src/components/art/pictures.tsx`.
 
 If you move a stop, edit `src/data/stop-coordinates.json` and rebuild the routes:
 

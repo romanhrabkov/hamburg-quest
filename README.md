@@ -1,6 +1,6 @@
 # Hamburg Quest
 
-Three self-guided walks past 18 Hamburg landmarks, with a short story and a small challenge at every stop. It runs in the browser, needs no account, and includes a simulated walk so you can try it from anywhere.
+Three self-guided walks past 18 Hamburg landmarks, with a detail to find and a riddle to solve at every stop. It runs in the browser, needs no account, and includes a simulated walk so you can try it from anywhere.
 
 **[Open the app](https://hamburg-quest.vercel.app)**
 
@@ -21,10 +21,10 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
 ## What it does
 
 - **Three routes:** _Brick and fire_ (old town and Speicherstadt, 2.9 km), _Harbour marks_ (3.8 km) and _St. Pauli remix_ (3.7 km).
-- **A storyline for each route:** every solved stop adds a line and a letter, and the six letters open an ending. The frame stories are invented and labelled as such; the facts at the stops are sourced.
+- **A lost diary for each route:** find the detail, solve its riddle, get a diary page and a hint to the next stop. The six pages hold the lines of one final riddle. The diaries are invented and labelled as such; the facts at the stops are sourced.
 - **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
 - **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
-- **Challenges** of three kinds: choose, estimate, and put in order. Wrong answers give a hint.
+- **Riddles you solve by looking:** pick the drawing that matches the building, or type a word or number that is written on it. Every wrong picture has its own nudge.
 - **Progress** that survives a refresh, eight achievements, and a reset that asks first.
 - **Works offline** after the first complete visit, including the map. This is covered by an automated test.
 - **Falls back gracefully:** blocked location, no WebGL, a failed map download and blocked storage each leave the routes usable.

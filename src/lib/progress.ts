@@ -8,12 +8,15 @@ export interface ProgressState {
   version: 1
   mode: Mode
   visits: Record<Mode, Visits>
+  /** Ids of the quests whose final riddle is solved. */
+  riddles: Record<Mode, string[]>
 }
 
 export const emptyProgress: ProgressState = {
   version: 1,
   mode: 'real',
   visits: { real: {}, demo: {} },
+  riddles: { real: [], demo: [] },
 }
 
 export function recordArrival(
@@ -60,9 +63,9 @@ export function stopStatus(visits: Visits, stopId: string): StopStatus {
   return visit.solvedAt ? 'done' : 'arrived'
 }
 
-/** The letters earned on a route, in walking order. Skipped stops earn none. */
-export const collectedLetters = (quest: Quest, visits: Visits): (string | undefined)[] =>
-  quest.stops.map((stop) => (stopStatus(visits, stop.id) === 'done' ? stop.clue.letter : undefined))
+/** Diary pages are given for solved stops only. Skipped stops leave a gap. */
+export const pagesFound = (quest: Quest, visits: Visits): number =>
+  quest.stops.filter((stop) => stopStatus(visits, stop.id) === 'done').length
 
 export interface QuestProgress {
   done: number
@@ -112,6 +115,12 @@ function parseVisits(value: unknown, mode: Mode, knownStops: ReadonlySet<string>
   return visits
 }
 
+// Older versions had no final riddles.
+function parseRiddles(value: unknown, mode: Mode): string[] {
+  const ids: unknown = isRecord(value) ? value[mode] : []
+  return Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []
+}
+
 /** Read saved progress, dropping anything malformed instead of failing. */
 export function parseProgress(json: string | null, knownStops: ReadonlySet<string>): ProgressState {
   if (!json) return emptyProgress
@@ -124,6 +133,10 @@ export function parseProgress(json: string | null, knownStops: ReadonlySet<strin
       visits: {
         real: parseVisits(data.visits.real, 'real', knownStops),
         demo: parseVisits(data.visits.demo, 'demo', knownStops),
+      },
+      riddles: {
+        real: parseRiddles(data.riddles, 'real'),
+        demo: parseRiddles(data.riddles, 'demo'),
       },
     }
   } catch {

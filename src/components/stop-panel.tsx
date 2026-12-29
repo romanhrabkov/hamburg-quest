@@ -1,18 +1,19 @@
 'use client'
 
 import clsx from 'clsx'
-import { ArrowLeft, ArrowRight, ExternalLink, Eye, Footprints } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, Footprints } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { walkTo } from '@/lib/demo'
-import { questProgress } from '@/lib/progress'
+import { pagesFound, questProgress } from '@/lib/progress'
 import { progressActions, useProgress } from '@/lib/progress-store'
 import { getQuest, getStop, questHref, stopHref } from '@/lib/quests'
 import { ArrivalCard } from './arrival-card'
 import { LandfallView } from './art/landfall'
 import { ChallengeCard } from './challenge-card'
+import { DetailCard } from './detail-card'
 import { SeamarkIcon } from './seamark'
-import { StoryClue } from './storyline'
+import { DiaryPage } from './storyline'
 import { Button, ButtonLink, TextLink } from './ui'
 
 export function StopPanel({ questId, stopId }: { questId: string; stopId: string }) {
@@ -28,6 +29,9 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
   const progress = questProgress(quest, visits)
   // After the last stop, send people back to anything they skipped.
   const suggested = next ?? quest.stops.find((s) => s.id === progress.nextStopId)
+
+  // The next stop is a riddle too, so its name stays hidden until someone gets there.
+  const nameOf = (s: typeof stop) => (s === next && !visits[s.id] ? 'the next stop' : s.name)
 
   return (
     <article>
@@ -60,30 +64,7 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         </div>
       </div>
 
-      <div className="px-5 py-6 lg:px-7 lg:pt-1">
-        <div className="story space-y-4">
-          {stop.story.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="border-ink mt-7 flex gap-4 border-y-2 py-4">
-          <Eye aria-hidden="true" className="text-magenta mt-0.5 size-6 shrink-0" />
-          <div>
-            <h2 className="text-base">Look for</h2>
-            <p className="mt-0.5">{stop.lookFor}</p>
-          </div>
-        </div>
-
-        {stop.access && (
-          <p className="mt-5 text-sm">
-            <strong>Access.</strong> {stop.access.note}{' '}
-            <TextLink href={stop.access.source.url} target="_blank" rel="noreferrer">
-              Source
-            </TextLink>
-          </p>
-        )}
-      </div>
+      <DetailCard detail={stop.detail} arrived={Boolean(visit)} simulated={mode === 'demo'} />
 
       <ChallengeCard
         challenge={stop.challenge}
@@ -91,12 +72,16 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}
       />
 
-      {visit?.solvedAt && <StoryClue quest={quest} stop={stop} visits={visits} />}
+      {visit?.solvedAt && <DiaryPage quest={quest} stop={stop} visits={visits} />}
 
       {(visit?.solvedAt || visit?.skipped) && (
         <div className="rise flex flex-col gap-3 px-5 pt-6 lg:px-7">
           {progress.complete ? (
-            <ButtonLink href={questHref(quest.id)}>See your finished route</ButtonLink>
+            <ButtonLink href={questHref(quest.id)}>
+              {pagesFound(quest, visits) === quest.stops.length
+                ? 'Solve the final riddle'
+                : 'See your finished route'}
+            </ButtonLink>
           ) : (
             suggested &&
             (mode === 'demo' ? (
@@ -106,18 +91,37 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
                   router.push(stopHref(quest.id, suggested.id))
                 }}
               >
-                <Footprints aria-hidden="true" className="size-5" /> Walk to {suggested.name}
+                <Footprints aria-hidden="true" className="size-5" /> Walk to {nameOf(suggested)}
               </Button>
             ) : (
               <ButtonLink href={stopHref(quest.id, suggested.id)}>
-                Continue to {suggested.name}
+                Continue to {nameOf(suggested)}
               </ButtonLink>
             ))
           )}
         </div>
       )}
 
-      <nav aria-label="Stops in this route" className="mt-6 flex border-y border-rule">
+      <details className="border-rule mt-6 border-t px-5 py-2 lg:px-7">
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
+          The history of this place
+        </summary>
+        <div className="story space-y-4 pb-4">
+          {stop.story.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </details>
+      {stop.access && (
+        <p className="border-rule border-t px-5 py-4 text-sm lg:px-7">
+          <strong>Access.</strong> {stop.access.note}{' '}
+          <TextLink href={stop.access.source.url} target="_blank" rel="noreferrer">
+            Source
+          </TextLink>
+        </p>
+      )}
+
+      <nav aria-label="Stops in this route" className="flex border-y border-rule">
         {previous && (
           <Link
             href={stopHref(quest.id, previous.id)}
@@ -139,8 +143,14 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
             )}
           >
             <span>
-              <span className="sr-only">Next stop: </span>
-              {next.name}
+              {visits[next.id] ? (
+                <>
+                  <span className="sr-only">Next stop: </span>
+                  {next.name}
+                </>
+              ) : (
+                'Next stop'
+              )}
             </span>
             <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
           </Link>

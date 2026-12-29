@@ -12,12 +12,12 @@ const steps = [
     text: 'Follow the magenta line on the map. Check in with GPS, or mark the stop yourself if you would rather not share your location.',
   },
   {
-    title: 'Read, then look up',
-    text: 'Each place has a short story and one detail to find while you are standing in front of it.',
+    title: 'Find the detail',
+    text: 'Every stop sends you to one thing on the building: a bird on a tower, a sign on a wall, a word above a door.',
   },
   {
-    title: 'Solve the challenge',
-    text: 'Guess a number, put events in order, or pick the right answer. Every solved stop fills in your logbook.',
+    title: 'Solve the riddle',
+    text: 'The answer is in front of you. It earns a page of a lost diary and a hint to the next stop. All six pages together make one last riddle.',
   },
 ]
 
@@ -30,8 +30,8 @@ export default function HomePage() {
             Walk Hamburg by its landmarks
           </h1>
           <p className="mt-5 max-w-xl text-lg lg:text-xl">
-            Three self-guided routes past 18 places, with a story and a small challenge at each one.
-            No account needed.
+            Three self-guided routes past 18 places, each with a lost diary to put back together. No
+            account needed.
           </p>
           <HeroActions />
         </div>

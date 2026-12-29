@@ -7,10 +7,20 @@ import type { Leg, LngLat, Quest, Stop } from './types'
 const WALKING_METRES_PER_MINUTE = 75 // 4.5 km/h
 const MINUTES_PER_STOP = 8
 
+/** Sorts the lines by first letter. Equal letters keep the order of the walk. */
+function riddleLines(stops: Stop[], acrostic: string): string[] {
+  const loose = stops.map((stop) => stop.clue.line)
+  return [...acrostic].map((letter) => {
+    const at = loose.findIndex((line) => line.startsWith(letter))
+    if (at === -1) throw new Error(`No riddle line for "${letter}"`)
+    return loose.splice(at, 1)[0]!
+  })
+}
+
 function assemble(content: QuestContent): Quest {
   const coordinates = stopCoordinates[content.id]
   const legs = routePaths[content.id] as unknown as Leg[]
-  const { clues, ...storyline } = storylines[content.id]
+  const { clues, acrostic, ...storyline } = storylines[content.id]
   const stops: Stop[] = content.stops.map((stop) => {
     const at = coordinates.find((c) => c.id === stop.id)
     if (!at) throw new Error(`No coordinates for stop "${stop.id}"`)
@@ -18,8 +28,8 @@ function assemble(content: QuestContent): Quest {
     if (!clue) throw new Error(`No clue for stop "${stop.id}"`)
     return { ...stop, position: [at.lng, at.lat] as LngLat, clue }
   })
-  const word = stops.map((stop) => stop.clue.letter).join('')
-  return { ...content, storyline: { ...storyline, word }, stops, legs }
+  const riddle = { ...storyline.riddle, lines: riddleLines(stops, acrostic) }
+  return { ...content, storyline: { ...storyline, riddle }, stops, legs }
 }
 
 export const quests: Quest[] = questContent.map(assemble)

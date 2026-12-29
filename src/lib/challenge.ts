@@ -1,29 +1,27 @@
 import type { Challenge } from './types'
 
-export type Answer = number | string[]
+/** Forgiving about case, spaces and punctuation, because people type on the move. */
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+
+export const matches = (accepted: string[], typed: string): boolean =>
+  accepted.some((answer) => plain(answer) === plain(typed))
+
+/** The index of an option, or the text that was typed. */
+export type Answer = number | string
 
 export function isCorrect(challenge: Challenge, answer: Answer): boolean {
-  switch (challenge.kind) {
-    case 'choice':
-      return answer === challenge.answer
-    case 'estimate':
-      return (
-        typeof answer === 'number' && Math.abs(answer - challenge.answer) <= challenge.tolerance
-      )
-    case 'order':
-      return (
-        Array.isArray(answer) &&
-        answer.length === challenge.items.length &&
-        challenge.items.every((item, i) => item === answer[i])
-      )
-  }
+  return challenge.kind === 'choice'
+    ? answer === challenge.answer
+    : typeof answer === 'string' && matches(challenge.accepted, answer)
 }
 
-/** A stable starting order that is never the solution. */
-export function scrambled(items: string[]): string[] {
-  const rotated = [...items.slice(2), ...items.slice(0, 2)]
-  return rotated.every((item, i) => item === items[i]) ? [...items].reverse() : rotated
-}
+/** How many items already sit where they belong. */
+export const inPlace = (items: string[], order: string[]): number =>
+  items.filter((item, i) => item === order[i]).length
 
 export function moveItem<T>(items: T[], from: number, to: number): T[] {
   if (to < 0 || to >= items.length) return items

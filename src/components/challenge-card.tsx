@@ -1,19 +1,14 @@
 'use client'
 
 import clsx from 'clsx'
-import { ArrowDown, ArrowUp, Check, Lock } from 'lucide-react'
+import { Check, Lock } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
-import { isCorrect, moveItem, scrambled, type Answer } from '@/lib/challenge'
+import { isCorrect, type Answer } from '@/lib/challenge'
 import { solvedFirstTry } from '@/lib/progress'
-import type {
-  Challenge,
-  ChoiceChallenge,
-  EstimateChallenge,
-  OrderChallenge,
-  Visit,
-} from '@/lib/types'
+import type { Challenge, ChoiceChallenge, ReadChallenge, Visit } from '@/lib/types'
+import { Picture } from './art/pictures'
 import { useKeepFocus } from './use-keep-focus'
-import { Button } from './ui'
+import { Button, TextAnswer } from './ui'
 
 interface Props {
   challenge: Challenge
@@ -31,7 +26,7 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
       className="border-ink bg-water-pale border-y-2 outline-none px-5 py-6 lg:px-7"
     >
       <h2 id="challenge" className="text-xl">
-        Challenge
+        The riddle
       </h2>
       {!visit ? (
         <p className="mt-2 flex items-center gap-2.5">
@@ -47,26 +42,19 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
   )
 }
 
-function solutionText(challenge: Challenge): string {
-  switch (challenge.kind) {
-    case 'choice':
-      return challenge.options[challenge.answer]!
-    case 'estimate':
-      return `${challenge.answer} ${challenge.unit}`
-    case 'order':
-      return challenge.items.join(' → ')
-  }
-}
-
 function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
+  const solution = challenge.kind === 'choice' ? challenge.options[challenge.answer] : undefined
   return (
     <div data-focus-home tabIndex={-1} className="outline-none">
       <p className="mt-2">{challenge.prompt}</p>
-      <p className="mt-3 flex items-start gap-2.5 text-lg font-bold">
-        <span className="stamp bg-copper mt-0.5 grid size-6 shrink-0 place-items-center text-white">
+      <p className="mt-3 flex items-center gap-2.5 text-lg font-bold">
+        {solution && (
+          <Picture id={solution.picture} className="border-ink h-15 w-20 border-2 bg-white" />
+        )}
+        <span className="stamp bg-copper grid size-6 shrink-0 place-items-center text-white">
           <Check aria-hidden="true" className="size-4" strokeWidth={3} />
         </span>
-        {solutionText(challenge)}
+        {challenge.kind === 'choice' ? solution?.label : challenge.accepted[0]}
       </p>
       <p className="mt-2">{challenge.explanation}</p>
       <p className="text-slate mt-3 text-sm">
@@ -80,30 +68,6 @@ function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
   )
 }
 
-function initialAnswer(challenge: Challenge): Answer | null {
-  switch (challenge.kind) {
-    case 'choice':
-      return null
-    case 'estimate':
-      return challenge.min
-    case 'order':
-      return scrambled(challenge.items)
-  }
-}
-
-function wrongText(challenge: Challenge, answer: Answer): string {
-  if (challenge.kind === 'estimate') {
-    return (answer as number) < challenge.answer ? 'Too low. Go higher.' : 'Too high. Go lower.'
-  }
-  if (challenge.kind === 'order') {
-    const right = challenge.items.filter((item, i) => (answer as string[])[i] === item).length
-    return right === 0
-      ? 'None of them is in the right place yet.'
-      : `Not yet. ${right} of ${challenge.items.length} in the right place.`
-  }
-  return challenge.nudges[answer as number] ?? 'Not that one. Have another go.'
-}
-
 function ChallengeForm({
   challenge,
   onAnswer,
@@ -111,7 +75,7 @@ function ChallengeForm({
   challenge: Challenge
   onAnswer: (correct: boolean) => void
 }) {
-  const [answer, setAnswer] = useState(() => initialAnswer(challenge))
+  const [answer, setAnswer] = useState<Answer | null>(null)
   const [feedback, setFeedback] = useState('')
 
   const change = (next: Answer) => {
@@ -121,25 +85,25 @@ function ChallengeForm({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    if (answer === null) {
-      setFeedback('Choose an answer first.')
+    if (answer === null || answer === '') {
+      setFeedback(challenge.kind === 'choice' ? 'Choose a picture first.' : 'Type an answer first.')
       return
     }
     const correct = isCorrect(challenge, answer)
-    if (!correct) setFeedback(wrongText(challenge, answer))
+    if (!correct) {
+      const nudge =
+        challenge.kind === 'choice' ? challenge.options[answer as number]?.nudge : challenge.nudge
+      setFeedback(nudge ?? 'Not that one. Have another look.')
+    }
     onAnswer(correct)
   }
 
   return (
     <form onSubmit={submit} className="mt-2">
-      {challenge.kind === 'choice' && (
+      {challenge.kind === 'choice' ? (
         <Choice challenge={challenge} value={answer as number | null} onChange={change} />
-      )}
-      {challenge.kind === 'estimate' && (
-        <Estimate challenge={challenge} value={answer as number} onChange={change} />
-      )}
-      {challenge.kind === 'order' && (
-        <Order challenge={challenge} value={answer as string[]} onChange={change} />
+      ) : (
+        <Read challenge={challenge} value={(answer as string | null) ?? ''} onChange={change} />
       )}
       <p role="status" className={clsx('text-brick font-semibold', feedback && 'mt-4')}>
         {feedback}
@@ -163,21 +127,26 @@ function Choice({
   const name = useId()
   return (
     <fieldset>
-      <legend>{challenge.prompt}</legend>
-      <div className="mt-4 flex flex-col gap-2">
+      <legend className="story">{challenge.prompt}</legend>
+      <div className="mt-4 grid grid-cols-2 gap-2.5">
         {challenge.options.map((option, i) => (
           <label
-            key={option}
-            className="border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex min-h-12 cursor-pointer items-center gap-3 border-2 bg-white px-4 py-2 font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+            key={option.label}
+            className="border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex cursor-pointer flex-col border-2 bg-white font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
           >
-            <input
-              type="radio"
-              name={name}
-              checked={value === i}
-              onChange={() => onChange(i)}
-              className="accent-magenta size-4 shrink-0 outline-none"
-            />
-            {option}
+            <span className="border-ink block border-b-2 bg-white p-2.5">
+              <Picture id={option.picture} className="mx-auto block h-24 w-full" />
+            </span>
+            <span className="flex min-h-12 flex-1 items-center gap-2.5 px-3 py-2 leading-tight">
+              <input
+                type="radio"
+                name={name}
+                checked={value === i}
+                onChange={() => onChange(i)}
+                className="accent-magenta size-4 shrink-0 outline-none"
+              />
+              {option.label}
+            </span>
           </label>
         ))}
       </div>
@@ -185,92 +154,24 @@ function Choice({
   )
 }
 
-function Estimate({
+function Read({
   challenge,
   value,
   onChange,
 }: {
-  challenge: EstimateChallenge
-  value: number
-  onChange: (value: number) => void
+  challenge: ReadChallenge
+  value: string
+  onChange: (value: string) => void
 }) {
-  const id = useId()
-  const { min, max, step, unit } = challenge
   return (
-    <div>
-      <label htmlFor={id}>{challenge.prompt}</label>
-      <output htmlFor={id} className="mt-3 block text-3xl font-extrabold tabular-nums">
-        {value} <span className="text-lg font-semibold">{unit}</span>
-      </output>
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
+    <>
+      <p className="story">{challenge.prompt}</p>
+      <TextAnswer
+        label={challenge.label}
+        numeric={challenge.numeric}
         value={value}
-        aria-valuetext={`${value} ${unit}`}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="accent-magenta mt-2 h-11 w-full cursor-pointer"
+        onChange={onChange}
       />
-      <div className="flex justify-between text-sm tabular-nums" aria-hidden="true">
-        <span>{min}</span>
-        <span>{max}</span>
-      </div>
-    </div>
-  )
-}
-
-function Order({
-  challenge,
-  value,
-  onChange,
-}: {
-  challenge: OrderChallenge
-  value: string[]
-  onChange: (value: string[]) => void
-}) {
-  const [announcement, setAnnouncement] = useState('')
-  const move = (from: number, to: number) => {
-    onChange(moveItem(value, from, to))
-    setAnnouncement(`${value[from]} is now number ${to + 1}`)
-  }
-  return (
-    <fieldset>
-      <legend>
-        {challenge.prompt} <span className="text-slate">{challenge.hint}.</span>
-      </legend>
-      <ol className="mt-4 flex flex-col gap-2">
-        {value.map((item, i) => (
-          <li key={item} className="border-ink flex items-stretch border-2 bg-white">
-            <span className="flex flex-1 items-center gap-3 px-3 py-2 font-semibold">
-              <span aria-hidden="true" className="text-slate tabular-nums">
-                {i + 1}
-              </span>
-              {item}
-            </span>
-            {([-1, 1] as const).map((step) => {
-              const Icon = step === -1 ? ArrowUp : ArrowDown
-              const blocked = i + step < 0 || i + step >= value.length
-              return (
-                <button
-                  key={step}
-                  type="button"
-                  aria-label={`Move ${item} ${step === -1 ? 'up' : 'down'}`}
-                  aria-disabled={blocked}
-                  onClick={() => !blocked && move(i, i + step)}
-                  className="border-rule hover:bg-mist aria-disabled:text-rule grid min-h-12 w-11 place-items-center border-l aria-disabled:hover:bg-white"
-                >
-                  <Icon aria-hidden="true" className="size-5" />
-                </button>
-              )
-            })}
-          </li>
-        ))}
-      </ol>
-      <p aria-live="polite" className="sr-only">
-        {announcement}
-      </p>
-    </fieldset>
+    </>
   )
 }

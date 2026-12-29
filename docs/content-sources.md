@@ -9,7 +9,13 @@ Every stop in `src/data/quests.ts` lists the pages its story, challenge and acce
 
 ## What is invented
 
-The clerk's ledger, the river pilot and the band with the set list are fiction, and the app says so on every route page. Their text is in `src/data/storylines.ts` and only repeats facts that the stops state and source. The dates in the nudges for St. Nikolai (Cologne Cathedral 1880, Washington Monument 1884, Eiffel Tower 1889) are on the Wikipedia pages of those buildings.
+The three diaries and the people in them are fiction, and the app says so on every route page. Their text is in `src/data/storylines.ts`.
+
+## Details at the stops
+
+Each riddle is about something visible on site. **Nobody has checked them on site yet.** Most were checked against photos, mainly on Wikimedia Commons. These come from written descriptions only: the carillon at St. Nikolai, the winches in the Speicherstadt, the course of the path around the bunker and the steel of the palm trees at Park Fiction. A detail can be covered up, moved or restored, so walk the route before relying on them.
+
+The plaque at Deichstraße 25 says that the fire of 1842 broke out at No. 42. Other accounts say No. 44. The riddle asks what the plaque says, and the app mentions both.
 
 ## Corrections to the first release
 

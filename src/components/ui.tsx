@@ -51,3 +51,32 @@ export function TextLink({ className, ...props }: ComponentProps<'a'>) {
     />
   )
 }
+
+export function TextAnswer({
+  label,
+  value,
+  onChange,
+  numeric = false,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  numeric?: boolean
+}) {
+  return (
+    <label className="mt-4 block font-semibold">
+      {label}
+      <input
+        type="text"
+        inputMode={numeric ? 'numeric' : 'text'}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        maxLength={40}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="border-ink mt-1.5 block h-14 w-full border-2 bg-white px-4 text-xl font-bold"
+      />
+    </label>
+  )
+}
