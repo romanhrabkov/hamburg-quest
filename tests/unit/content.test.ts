@@ -20,6 +20,11 @@ describe('quest content', () => {
     expect(lat).toBeGreaterThan(south)
     expect(lat).toBeLessThan(north)
     expect(landmarkArt[id]).toBeDefined()
+    expect(stop.demoObservation.trim()).toBeTruthy()
+    if (stop.challenge.kind === 'entry') {
+      const words = stop.demoObservation.toLowerCase().split(/[^a-z0-9]+/)
+      for (const answer of stop.challenge.answers) expect(words).not.toContain(answer.toLowerCase())
+    }
     expect(questOfStop(id)).toBeDefined()
     expect(stop.sources.length).toBeGreaterThan(0)
     for (const source of stop.sources) expect(source.url).toMatch(/^https:\/\//)

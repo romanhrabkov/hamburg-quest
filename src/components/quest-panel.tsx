@@ -24,25 +24,26 @@ export function QuestPanel({ questId }: { questId: string }) {
 
   return (
     <article>
-      <div className="px-5 pt-3 pb-7 lg:px-7">
+      <div className="px-5 pt-1 sm:pt-3 pb-7 lg:px-7">
         <Link
           href="/explore"
           className="hover:text-magenta -ml-1 inline-flex min-h-11 items-center gap-1.5 pr-2 font-semibold"
         >
           <ArrowLeft aria-hidden="true" className="size-4" /> All routes
         </Link>
-        <h1 className="mt-1 flex items-center gap-3 text-3xl">
+        <h1 className="mt-1 flex items-center gap-3 text-2xl sm:text-3xl">
           <SeamarkIcon mark={quest.seamark} className="text-magenta size-7 shrink-0" />
           {quest.title}
         </h1>
-        <p className="text-slate mt-1.5">{quest.theme}</p>
+        <p className="text-slate mt-1.5 max-sm:text-sm [@media(max-height:42rem)]:hidden">
+          {quest.theme}
+        </p>
 
         {progress.complete ? (
           <Completion quest={quest} visits={visits} simulated={mode === 'demo'} />
         ) : (
           <>
-            <p className="story mt-5">{quest.intro}</p>
-            <div className="mt-5">
+            <div className="mt-3 sm:mt-5">
               <QuestFacts quest={quest} />
             </div>
             {progress.started && (
@@ -55,6 +56,7 @@ export function QuestPanel({ questId }: { questId: string }) {
               nextStopId={progress.nextStopId!}
               started={progress.started}
             />
+            <p className="story mt-5">{quest.intro}</p>
           </>
         )}
       </div>
@@ -138,7 +140,7 @@ function StartActions({
 
   if (mode === 'demo') {
     return (
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="mt-3 sm:mt-6 flex flex-col gap-3">
         <Button onClick={simulate}>
           {started ? `Continue at ${next.name}` : 'Start simulated walk'}
         </Button>
@@ -159,7 +161,7 @@ function StartActions({
   }
 
   return (
-    <div className="mt-6 flex flex-col gap-3">
+    <div className="mt-3 sm:mt-6 flex flex-col gap-3">
       <ButtonLink href={stopHref(quest.id, next.id)}>
         {started ? `Continue at ${next.name}` : `Start at ${next.name}`}
       </ButtonLink>

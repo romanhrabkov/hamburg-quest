@@ -23,7 +23,7 @@ export const questContent: QuestContent[] = [
     theme: 'Historic Hamburg and the Speicherstadt',
     seamark: 'can',
     summary:
-      'A fire took a quarter of the city in 1842. Walk from the town hall that replaced the lost one to the brick quarter that paid for everything after.',
+      'Follow the great fire of 1842 from the rebuilt town hall to the brick warehouses of Speicherstadt.',
     intro:
       'In May 1842 a fire that started in a cigar maker’s house burned for four days. This route begins at the town hall built after it, passes the street where it broke out, and ends among the warehouses and offices of the trading city that followed.',
     stops: [
@@ -36,6 +36,8 @@ export const questContent: QuestContent[] = [
           'Building a replacement took until 1886 to begin. A group of seven architects led by Martin Haller finished it in 1897, with a tower 112 metres high.',
         ],
         lookFor: 'The bird below the clock, seen from Rathausmarkt.',
+        demoObservation:
+          'Below the phoenix, a narrow tower rises from a long sloping roof. A row of windows runs beneath it.',
         challenge: {
           prompt: 'Look inside the gold medallion beneath the bird. What carries the little tower?',
           clue: 'Trace the low outline on either side of the tower.',
@@ -67,6 +69,7 @@ export const questContent: QuestContent[] = [
           'Bombing in July 1943 destroyed most of the church. The tower and parts of the walls were kept as a memorial against war.',
         ],
         lookFor: 'The rows of bells in the open part of the tower.',
+        demoObservation: 'From the musician’s seat, even the lowest bell is overhead.',
         challenge: {
           prompt:
             'Find the glass booth where the musician sits. Where is it in relation to the bells?',
@@ -99,6 +102,9 @@ export const questContent: QuestContent[] = [
           'It destroyed around 1,700 houses and 102 warehouses. 51 people died and an estimated 20,000 lost their homes. Even so, some of the street’s old merchants’ houses are still standing.',
         ],
         lookFor: 'The blue plaque at Deichstraße 25, Zum Brandanfang.',
+        demoObservation:
+          'Street puzzle: 38, 40, a burnt door, 44, 46. The fire then crossed the street to No. 25.',
+        demoClue: 'The numbers on this side of the street go up by two.',
         challenge: {
           prompt:
             'A diary says the fire started at No. 25. Which house number does the plaque give instead?',
@@ -127,6 +133,8 @@ export const questContent: QuestContent[] = [
           'The brick blocks stand on timber piles driven up to 12 metres into the ground. Coffee, tea, cocoa, spices and carpets came in by water on one side and left by road on the other. Since 2015 it has been a UNESCO World Heritage Site.',
         ],
         lookFor: 'A stack of large doors facing the canal.',
+        demoObservation:
+          'Each floor has a door directly above the one below. A pulley projects over the canal at the roofline.',
         challenge: {
           prompt:
             'A sack of coffee is waiting on a barge. How could a warehouse worker get it straight to the third floor?',
@@ -168,6 +176,7 @@ export const questContent: QuestContent[] = [
         lookFor:
           'The little building seen from Poggenmühlenbrücke. You can check in on the bridge.',
         viewpoint: [10.00205, 53.546],
+        demoObservation: 'Water runs along each of the two walls that meet at the point.',
         challenge: {
           prompt:
             'Imagine two paper boats heading towards the building, one to the left and one to the right. Which could sail alongside it?',
@@ -202,6 +211,8 @@ export const questContent: QuestContent[] = [
           'Höger drew the eastern corner to a point like the bow of a ship. The building was finished in 1924 and joined the World Heritage list together with the Speicherstadt in 2015.',
         ],
         lookFor: 'The bird on the sharp eastern corner above street level.',
+        demoObservation:
+          'Each wingtip reaches well above the bird’s head. They spread farther apart as they rise.',
         challenge: {
           prompt:
             'Rain has washed the wings off your sketch of the Chilehaus bird. How should you draw them?',
@@ -241,6 +252,7 @@ export const questContent: QuestContent[] = [
           'The first stone was laid in April 2007. The opening concert came almost ten years later, on 11 January 2017.',
         ],
         lookFor: 'The skyline on the approach, before you get too close to see the roof.',
+        demoObservation: 'Between the peaks the glass curves down and back up without a corner.',
         challenge: {
           prompt:
             'Trace the edge of the roof in the air. What does your finger draw between two neighbouring peaks?',
@@ -279,6 +291,7 @@ export const questContent: QuestContent[] = [
           'The tower is 132 metres high. Every day a trumpeter climbs it and plays a chorale from the platform, through four small windows.',
         ],
         lookFor: 'The bronze figures above the main entrance.',
+        demoObservation: 'The silhouette behind the shoulders looks like a bat in flight.',
         challenge: {
           prompt:
             'Follow Michael’s spear down to the fallen figure. What sticks out behind its shoulders?',
@@ -311,6 +324,8 @@ export const questContent: QuestContent[] = [
         ],
         lookFor:
           'The boy at the bow of the green sailing ship. Use the close-up in Sources if needed.',
+        demoObservation:
+          'Light and dark squares alternate in two rows. A light square in one row sits above a dark one in the other.',
         challenge: {
           prompt:
             'The harbour pilot’s sketch is missing the band on the boy’s cap. Which pattern belongs there?',
@@ -343,6 +358,9 @@ export const questContent: QuestContent[] = [
         ],
         lookFor:
           'The stone relief beside the door of the Pegelturm at the eastern end of the piers.',
+        demoObservation:
+          'Signal puzzle: “Harbour Ahead. Navigate Slowly.” The four words hide a four-letter name.',
+        demoClue: 'Take one capital letter from each word, in order.',
         challenge: {
           prompt:
             'The pilot wrote down a warning: “Wohr Di, wenn de Blanke ___ kummt”. Which name has the water washed away?',
@@ -368,6 +386,10 @@ export const questContent: QuestContent[] = [
         ],
         lookFor:
           'Check in at the north entrance before going down. Look for Tunnelmitte halfway across, or use the plaque photo in Sources.',
+        demoObservation:
+          'Depth puzzle: on a scale below high water, the tunnel floor lies halfway between 18 m and 24 m.',
+        demoClue:
+          'Count the metres between the two marks. Add half that distance to the smaller number.',
         challenge: {
           prompt: 'How many metres below mean high water does the plaque say you are?',
           clue: 'Look for the number beside METER on the plaque.',
@@ -406,6 +428,7 @@ export const questContent: QuestContent[] = [
           'The Sunday market outside goes back to 1703, when fishermen complained that their catch spoiled if they could not sell it on Sundays.',
         ],
         lookFor: 'The big arch under the dome on the river side.',
+        demoObservation: 'There is a pair of round panels on each side of the clock.',
         challenge: {
           prompt:
             'Find the clock in the arch. How many large round panels form its curved row, counting the clock itself?',
@@ -446,6 +469,8 @@ export const questContent: QuestContent[] = [
           'Part of the ground was later a zoo. A garden show in 1935 brought the name, and three international garden shows in 1953, 1963 and 1973 shaped the park you see now.',
         ],
         lookFor: 'The Japanese tea house beside the small lake in the Japanese Garden.',
+        demoObservation:
+          'The eaves look like the cut ends of thousands of reeds packed tightly together.',
         challenge: {
           prompt:
             'You’re drawing a gig poster. Which pencil strokes would capture the edge of the tea house roof?',
@@ -477,6 +502,8 @@ export const questContent: QuestContent[] = [
           'After the war it became home to ordinary tenants. In 2024 it gained extra storeys, a hotel and a roof garden of 1,400 square metres that is open to everyone.',
         ],
         lookFor: 'The planted walkway on the concrete walls. You can stay at street level.',
+        demoObservation:
+          'Imagine walking up the strip. You lose sight of the first street, but the path keeps climbing.',
         challenge: {
           prompt:
             'Follow the rising path with your eyes. Where does it go when it reaches the corner?',
@@ -508,6 +535,8 @@ export const questContent: QuestContent[] = [
           'The street outside is about 930 metres long. It takes its name from the Reepschläger who once worked here.',
         ],
         lookFor: 'The relief above the word POLIZEI on the brick facade.',
+        demoObservation:
+          'A tall tower stands in the middle of the shield, with a shorter one on either side.',
         challenge: {
           prompt: 'Two animals hold a shield. How many towers would you need to draw inside it?',
           clue: 'Start at the centre, then check both sides inside the shield.',
@@ -535,6 +564,7 @@ export const questContent: QuestContent[] = [
           'The square opened in 2008, on an idea from a local radio station. Its stainless steel outlines recall the band’s early days in Hamburg.',
         ],
         lookFor: 'The metal outlines around the edge of the square.',
+        demoObservation: 'Four figures stand together. Another musician stands a little apart.',
         challenge: {
           prompt:
             'The stage list has four names. Count every steel musician, including anyone standing apart. How many places do you need?',
@@ -563,6 +593,9 @@ export const questContent: QuestContent[] = [
         ],
         lookFor:
           'The memorial stone in the courtyard at Große Freiheit 39. If it’s closed, use the photo in Sources.',
+        demoObservation:
+          'Gig calendar: the opening night was on the 13th, in the month exactly eight places before December on the calendar.',
+        demoClue: 'Count forward one month from March. January is month 1.',
         challenge: {
           prompt:
             'One date on the stone is New Year’s Eve, the club’s last night. Which month did it open? Enter its name or number.',
@@ -592,6 +625,8 @@ export const questContent: QuestContent[] = [
           'The project was shown at documenta 11 in Kassel in 2002, before the park existed. It was built between 2003 and 2005.',
         ],
         lookFor: 'The lawn near the palm trees, seen from the side.',
+        demoObservation:
+          'A walker stays on the grass. Their head rises and falls several times against the horizon.',
         challenge: {
           prompt:
             'Look from the river to the grass. Which harbour shape does the outline of the lawn echo?',

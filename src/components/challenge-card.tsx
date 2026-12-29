@@ -12,17 +12,27 @@ import type {
   OrderChallenge,
   Visit,
 } from '@/lib/types'
+import { Medallion } from './art/medallion'
 import { useKeepFocus } from './use-keep-focus'
 import { Button } from './ui'
 
 interface Props {
+  observation?: string
+  medallion: boolean
   challenge: Challenge
   visit: Visit | undefined
   onReplay: () => void
   onAnswer: (correct: boolean) => void
 }
 
-export function ChallengeCard({ challenge, visit, onReplay, onAnswer }: Props) {
+export function ChallengeCard({
+  observation,
+  medallion,
+  challenge,
+  visit,
+  onReplay,
+  onAnswer,
+}: Props) {
   const section = useKeepFocus<HTMLElement>()
   return (
     <section
@@ -31,7 +41,7 @@ export function ChallengeCard({ challenge, visit, onReplay, onAnswer }: Props) {
       aria-labelledby="challenge"
       className="border-ink bg-water-pale border-y-2 outline-none px-5 py-6 lg:px-7"
     >
-      <h2 id="challenge" className="text-xl">
+      <h2 id="challenge" tabIndex={-1} className="scroll-mt-12 text-xl">
         Challenge
       </h2>
       {!visit ? (
@@ -46,7 +56,20 @@ export function ChallengeCard({ challenge, visit, onReplay, onAnswer }: Props) {
       ) : visit.solvedAt ? (
         <Solved challenge={challenge} visit={visit} />
       ) : (
-        <ChallengeForm challenge={challenge} onAnswer={onAnswer} />
+        <>
+          {observation && (
+            <div className="my-4 border-ink border-y py-3">
+              {medallion && <Medallion description={observation} />}
+              <details>
+                <summary className="cursor-pointer font-semibold min-h-11 py-2 underline">
+                  {medallion ? 'Describe the detail' : 'Explore this detail'}
+                </summary>
+                <p>{observation}</p>
+              </details>
+            </div>
+          )}
+          <ChallengeForm challenge={challenge} onAnswer={onAnswer} autoHint={!observation} />
+        </>
       )}
     </section>
   )
@@ -112,9 +135,11 @@ function wrongText(challenge: Challenge, answer: Answer): string {
 }
 
 function ChallengeForm({
+  autoHint,
   challenge,
   onAnswer,
 }: {
+  autoHint: boolean
   challenge: Challenge
   onAnswer: (correct: boolean) => void
 }) {
@@ -139,7 +164,7 @@ function ChallengeForm({
     }
     const correct = isCorrect(challenge, answer)
     if (!correct) {
-      setShowClue(true)
+      if (autoHint) setShowClue(true)
       setFeedback(
         challenge.kind === 'entry' ? 'Not quite. Try again.' : wrongText(challenge, answer),
       )

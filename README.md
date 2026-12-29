@@ -23,7 +23,7 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
 - **Three routes:** _Brick and fire_ (old town and Speicherstadt, 2.9 km), _Harbour marks_ (3.8 km) and _St. Pauli remix_ (3.7 km).
 - **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
 - **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
-- **Challenges** of three kinds: choose, estimate, and put in order. Wrong answers give a hint.
+- **Challenges:** choose an answer or enter a name or number. In a simulation, inspect the Rathaus detail or open a short observation or puzzle. Hints stay optional in this mode.
 - **Progress** that survives a refresh, eight achievements, and a reset that asks first.
 - **Works offline** after the first complete visit, including the map. This is covered by an automated test.
 - **Falls back gracefully:** blocked location, no WebGL, a failed map download and blocked storage each leave the routes usable.

@@ -28,9 +28,10 @@ export default function AboutPage() {
           <h2>Your data</h2>
           <p>
             There are no accounts, cookies, analytics or third-party map servers. Your progress is
-            kept in this browser and you can clear it in the logbook. Your position is requested
-            only after you press a location button, is used on your device to measure the distance
-            to a stop, and is forgotten when you close the page.
+            saved in this browser. If saving fails, keep the page open and use Retry saving. You can
+            clear progress in the logbook. Your position is requested only after you press a
+            location button, is used on your device to measure the distance to a stop, and is
+            forgotten when you leave the map or start a simulation.
           </p>
 
           <h2>Simulated walks</h2>

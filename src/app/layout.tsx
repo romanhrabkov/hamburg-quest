@@ -3,6 +3,7 @@ import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource-variable/source-serif-4/wght.css'
 import '@fontsource-variable/source-serif-4/wght-italic.css'
 import './globals.css'
+import { StorageNotice } from '@/components/storage-notice'
 import { DemoBar } from '@/components/demo-bar'
 import { ServiceWorker } from '@/components/service-worker'
 import { SiteHeader, TabBar } from '@/components/site-nav'
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SiteHeader />
         <DemoBar />
+        <StorageNotice />
         {children}
         <TabBar />
         <ServiceWorker />

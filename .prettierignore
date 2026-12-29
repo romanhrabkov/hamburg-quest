@@ -6,3 +6,4 @@ package-lock.json
 docs/initial-release
 playwright-report
 test-results
+.impeccable/critique/*__*.md

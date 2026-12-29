@@ -3,8 +3,9 @@
 import clsx from 'clsx'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import { Component, useState, type ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui'
+import { stopLocating } from '@/lib/location'
 import { getQuest, getStop } from '@/lib/quests'
 
 const ChartMap = dynamic(() => import('./chart-map'), { ssr: false })
@@ -26,6 +27,7 @@ class MapBoundary extends Component<{ onError: () => void; children: ReactNode }
 }
 
 export function MapStage({ children }: { children: ReactNode }) {
+  useEffect(() => stopLocating, [])
   const [, section, questId, stopId] = usePathname().split('/')
   const quest = section === 'quests' ? getQuest(questId) : undefined
   const stop = getStop(quest, stopId)

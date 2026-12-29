@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 /**
  * Many buttons here disappear once pressed, which would drop keyboard focus to
@@ -9,9 +9,10 @@ import { useEffect, useRef } from 'react'
  */
 export function useKeepFocus<T extends HTMLElement>() {
   const container = useRef<T>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = container.current!
-    let last: Node | null = null
+    // A keyboard user can focus the server-rendered button before hydration.
+    let last: Node | null = root.contains(document.activeElement) ? document.activeElement : null
     const remember = (event: FocusEvent) => {
       last = event.target as Node
     }

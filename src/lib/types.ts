@@ -54,6 +54,8 @@ export interface Stop {
   story: string[]
   /** Something to look for when standing there. */
   lookFor: string
+  demoObservation: string
+  demoClue?: string
   challenge: Challenge
   /** Only present when a published source backs the statement. */
   access?: { note: string; source: Source }

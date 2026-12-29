@@ -182,6 +182,8 @@ export default function ChartMap(props: ChartMapProps) {
       const element = marker.getElement()
       element.hidden = quest !== undefined && q.id !== quest.id
       element.style.display = element.hidden ? 'none' : ''
+      const position = s.id === stop?.id ? (s.viewpoint ?? s.position) : s.position
+      marker.setLngLat([position[0], position[1]])
       updateStopMarker(element, q, s, stopStatus(visits, s.id), s.id === stop?.id)
     }
   }, [quest, stop, visits])
@@ -212,7 +214,12 @@ export default function ChartMap(props: ChartMapProps) {
         duration: 700,
       })
     } else if (stop) {
-      map.flyTo({ center: [...stop.position], zoom: 15.8, animate, duration: 900 })
+      map.flyTo({
+        center: [...(stop.viewpoint ?? stop.position)],
+        zoom: 15.8,
+        animate,
+        duration: 900,
+      })
     } else {
       const points = quest ? routePoints(quest) : quests.flatMap(routePoints)
       map.fitBounds(boundsOf(points), { padding: routePadding(!quest), animate, duration: 900 })

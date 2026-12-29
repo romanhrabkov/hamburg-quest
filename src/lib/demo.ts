@@ -22,5 +22,6 @@ export function skipToLastStop(quest: Quest) {
   enterDemo()
   const earlier = quest.stops.slice(0, -1)
   progressActions.skipStops(earlier.map((stop) => stop.id))
-  placeWalker(quest, earlier.at(-1)!.position)
+  const previous = earlier.at(-1)!
+  placeWalker(quest, previous.viewpoint ?? previous.position)
 }

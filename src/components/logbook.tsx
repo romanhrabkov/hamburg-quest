@@ -34,7 +34,7 @@ export function Logbook() {
       <h1 data-focus-home tabIndex={-1} className="outline-none text-4xl lg:text-5xl">
         {simulated ? 'Simulated logbook' : 'Logbook'}
       </h1>
-      <p className="mt-3 max-w-2xl text-lg">
+      <p className="mt-3 max-w-2xl text-lg text-pretty">
         {empty
           ? 'Nothing logged yet. Reach a stop and solve its challenge, and it will appear here.'
           : `${solved} of ${allStops.length} stops solved, ${skipped ? `${skipped} skipped, ` : ''}${earned.size} of ${achievements.length} achievements earned.`}
@@ -78,14 +78,22 @@ export function Logbook() {
               {quest.stops.map((stop) => {
                 const status = stopStatus(visits, stop.id)
                 const done = status === 'done'
+                const pending = status === 'arrived'
                 return (
                   <li key={stop.id}>
-                    <Link href={stopHref(quest.id, stop.id)} className="group block">
+                    <Link
+                      href={stopHref(quest.id, stop.id) + (pending ? '#challenge' : '')}
+                      className="group block"
+                    >
                       <LandfallView
                         stopId={stop.id}
                         className={clsx(
                           'h-20 w-full border-2',
-                          done ? 'border-ink' : 'border-rule opacity-45 grayscale',
+                          done
+                            ? 'border-ink'
+                            : pending
+                              ? 'border-magenta'
+                              : 'border-rule opacity-45 grayscale',
                         )}
                       />
                       <span
@@ -95,7 +103,11 @@ export function Logbook() {
                         )}
                       >
                         {stop.name}
-                        {status === 'skipped' ? (
+                        {pending ? (
+                          <span className="block text-magenta mt-1">
+                            {simulated ? 'Simulated' : 'Visited'} · Resume challenge
+                          </span>
+                        ) : status === 'skipped' ? (
                           ' (skipped)'
                         ) : (
                           <span className="sr-only">{done ? ', solved' : ', not solved'}</span>

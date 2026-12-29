@@ -15,7 +15,7 @@ export function SiteFooter() {
           >
             OpenStreetMap contributors
           </TextLink>
-          , via Overture Maps.
+          , via Overture Maps.
         </p>
         <p>© 2025–2026 Roman Hrabkov. All rights reserved.</p>
         <p>

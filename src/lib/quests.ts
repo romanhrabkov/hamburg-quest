@@ -12,7 +12,12 @@ function assemble(content: QuestContent): Quest {
   const stops: Stop[] = content.stops.map((stop) => {
     const at = coordinates.find((c) => c.id === stop.id)
     if (!at) throw new Error(`No coordinates for stop "${stop.id}"`)
-    return { ...stop, position: [at.lng, at.lat] as LngLat }
+    // The route data includes the square approach as well as the tower centre.
+    const viewpoint =
+      stop.id === 'rathaus' && 'access' in at && at.access
+        ? ([at.access.lng, at.access.lat] as LngLat)
+        : stop.viewpoint
+    return { ...stop, viewpoint, position: [at.lng, at.lat] as LngLat }
   })
   return { ...content, stops, legs }
 }

@@ -26,6 +26,8 @@ const Rathaus = () => (
     <path d="M136 50h48v5h-48z" fill={ink.stoneDark} />
     <circle cx="160" cy="68" r="8" fill={ink.white} stroke={ink.line} strokeWidth="1.5" />
     <path d="M160 62v6h4" fill="none" stroke={ink.line} strokeWidth="1.5" />
+    <path d="M151 79l9 5 9-5-9 10z" fill={ink.line} />
+    <circle cx="160" cy="93" r="4" fill="#f6cf56" stroke={ink.line} />
     <path d={arches(147, 104, 2, 16, 10, 20)} fill={ink.line} />
     <path d="M150 170v-24a10 10 0 0 1 20 0v24z" fill={ink.line} />
     <path d="M140 50l5-14h30l5 14z" fill={ink.copper} />

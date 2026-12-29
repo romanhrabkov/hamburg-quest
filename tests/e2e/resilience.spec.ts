@@ -70,3 +70,24 @@ test('opens pages and the map offline after the first visit', async ({ page, con
   await page.getByRole('link', { name: 'St. Pauli remix' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'St. Pauli remix' })).toBeVisible()
 })
+
+test('a failed write can be retried without losing the current visit', async ({ page }) => {
+  await page.goto('/quests/brick-and-fire/rathaus')
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'hamburg-quest:progress') {
+        Storage.prototype.setItem = write
+        throw new DOMException('Full', 'QuotaExceededError')
+      }
+      write.call(this, key, value)
+    }
+  })
+  await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
+  await expect(page.getByText('Progress is temporary.')).toBeVisible()
+  await page.getByRole('button', { name: 'Retry saving' }).click()
+  await expect(page.getByText('Progress is temporary.')).toBeHidden()
+  await page.reload()
+  await expect(page.getByText('You marked this stop as visited')).toBeVisible()
+  await expect(page.getByText('Describe the detail')).toHaveCount(0)
+})

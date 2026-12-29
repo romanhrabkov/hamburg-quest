@@ -13,11 +13,15 @@ export const STORAGE_KEY = 'hamburg-quest:progress'
 const knownStops = new Set(allStops.map((stop) => stop.id))
 const listeners = new Set<() => void>()
 let state: ProgressState | undefined
+let storageFailed = false
 
 function load(): ProgressState {
   try {
-    return parseProgress(window.localStorage.getItem(STORAGE_KEY), knownStops)
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    storageFailed = false
+    return parseProgress(saved, knownStops)
   } catch {
+    storageFailed = true
     return emptyProgress // storage is blocked: keep progress for this visit only
   }
 }
@@ -49,13 +53,29 @@ function update(next: ProgressState) {
   state = next
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    storageFailed = false
   } catch {
+    storageFailed = true
     // Storage is full or blocked. The session still works from memory.
   }
   listeners.forEach((listener) => listener())
 }
 
+export function useStorageFailed() {
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      getSnapshot()
+      return storageFailed
+    },
+    () => false,
+  )
+}
+
 export const progressActions = {
+  retrySave() {
+    update(getSnapshot())
+  },
   setMode(mode: Mode) {
     if (mode === 'demo') stopLocating()
     const current = getSnapshot()

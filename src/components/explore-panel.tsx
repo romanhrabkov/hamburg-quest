@@ -7,7 +7,7 @@ import { questHref, quests } from '@/lib/quests'
 import { LandfallView } from './art/landfall'
 import { ProgressScale } from './progress-scale'
 import { QuestFacts } from './quest-facts'
-import { SeamarkIcon } from './seamark'
+import { SeamarkIcon, seamarkNames } from './seamark'
 
 export function ExplorePanel() {
   const { visits } = useProgress()
@@ -15,9 +15,22 @@ export function ExplorePanel() {
     <>
       <div className="px-5 pt-6 pb-5 lg:px-7 lg:pt-8">
         <h1 className="text-3xl">Explore Hamburg</h1>
-        <p className="text-slate mt-2">
-          Pick a route, or press any mark on the map to read about a place.
+        <p className="text-slate mt-2 text-pretty">
+          Zoom in to reveal overlapping stops. Choose a route to see its path.
         </p>
+        <nav aria-label="Map key" className="mt-3 grid grid-cols-3 gap-1">
+          {quests.map((q) => (
+            <Link
+              key={q.id}
+              href={questHref(q.id)}
+              className="hover:bg-mist flex flex-col items-center text-center text-sm font-semibold py-2"
+            >
+              <SeamarkIcon mark={q.seamark} className="text-magenta size-6" />
+              <span className="sr-only">{seamarkNames[q.seamark]} · </span>
+              {q.title}
+            </Link>
+          ))}
+        </nav>
       </div>
       <ul>
         {quests.map((quest) => {

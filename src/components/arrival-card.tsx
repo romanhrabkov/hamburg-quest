@@ -128,8 +128,8 @@ function RealArrival({ stop }: { stop: Stop }) {
       <p>
         {problem ?? (
           <>
-            <strong>Are you there?</strong> Your location is only used on this device to see how
-            close you are. It is not saved or sent anywhere.
+            <strong>Are you there?</strong> We check your distance on this device. Your location
+            stays private and is never saved.
           </>
         )}
       </p>

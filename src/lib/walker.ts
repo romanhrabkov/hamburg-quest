@@ -33,7 +33,8 @@ export function startWalk(quest: Quest, stopId: string, onArrive: () => void) {
   if (!stop) return
   cancelAnimationFrame(frame)
   const leg = quest.legs.find((l) => l.to === stopId)
-  const path = leg ? [...leg.path, stop.position] : [stop.position]
+  const arrival = stop.viewpoint ?? stop.position
+  const path = leg ? [...leg.path, arrival] : [arrival]
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const duration = leg && !reduced ? WALK_MS : 0
 

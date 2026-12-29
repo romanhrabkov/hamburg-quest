@@ -20,7 +20,10 @@ test('landing page leads to the map without a registration', async ({ page }) =>
 
 test('a quest can be chosen and a map marker opens its stop', async ({ page }) => {
   await page.goto('/explore')
-  await page.getByRole('link', { name: new RegExp(harbour.title) }).click()
+  await page
+    .getByRole('navigation', { name: 'Map key' })
+    .getByRole('link', { name: new RegExp(harbour.title) })
+    .click()
   await expect(page.getByRole('heading', { level: 1, name: harbour.title })).toBeVisible()
   await mapReady(page)
   const map = page.getByRole('region', { name: 'Map', exact: true })
@@ -191,7 +194,11 @@ test.describe('simulated walk', () => {
       [brick.stops.map((stop) => stop.id), harbour.stops.map((stop) => stop.id)] as const,
     )
     await page.reload()
-    await page.getByRole('button', { name: 'Restart Brick and fire simulation' }).click()
+    const restart = page.getByRole('button', { name: 'Restart Brick and fire simulation' })
+    await restart.click()
+    await page.getByRole('button', { name: 'Keep progress' }).click()
+    await restart.click()
+    await page.getByRole('button', { name: 'Restart simulation' }).click()
     await expect(page.getByText('Reached in a simulated walk')).toBeVisible()
     await expect(page.getByRole('radio').first()).toBeVisible()
     await page.goto('/logbook')
@@ -208,6 +215,8 @@ test.describe('simulated walk', () => {
     const wrong = page.getByRole('radio', { name: 'A gate between two turrets' })
     await wrong.check()
     await page.getByRole('button', { name: 'Check answer' }).click()
+    await expect(page.getByText(first.challenge.clue!)).toBeHidden()
+    await page.getByText('Hint', { exact: true }).click()
     await expect(page.getByText(first.challenge.clue!)).toBeVisible()
     await page.getByRole('button', { name: 'End simulation' }).click()
     await expect(page.getByText('You marked this stop as visited')).toBeVisible()
@@ -290,4 +299,44 @@ test('Wasserschloss accepts the view from Poggenmühlenbrücke', async ({ page, 
   await page.getByRole('button', { name: 'Use my location' }).click()
   await page.getByRole('button', { name: 'Check in' }).click()
   await expect(page.getByText('You were here, confirmed by GPS')).toBeVisible()
+})
+
+test('route facts precede a visible start and a pending demo resumes at its detail', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/quests/brick-and-fire')
+  await expect(page.getByText('10 flights · unverified')).toBeVisible()
+  const start = page.getByRole('link', { name: 'Start at Rathaus' })
+  await expect(start).toBeInViewport({ ratio: 1 })
+  if (isMobile) {
+    const bounds = await start.boundingBox()
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(page.viewportSize()!.height - 62)
+  }
+  await page.getByRole('button', { name: /Simulate the walk/ }).click()
+  await page.getByRole('button', { name: 'Enlarge medallion' }).press('Enter')
+  await expect(page.getByRole('button', { name: 'Show full medallion' })).toBeVisible()
+  await page.getByText('Describe the detail').click()
+  await expect(page.getByText(first.demoObservation)).toBeVisible()
+  await page.goto('/logbook')
+  await page.getByRole('link', { name: /Rathaus.*Resume challenge/ }).click()
+  await expect(page).toHaveURL(/rathaus#challenge$/)
+  await expect(page.getByRole('heading', { name: 'Challenge' })).toBeInViewport()
+  await solve(page, first)
+  await expect(page.getByRole('link', { name: /St. Nikolai Memorial/ })).toHaveCount(0)
+  await page.getByRole('button', { name: /Walk to St. Nikolai/ }).click()
+  await page.getByText('Explore this detail').click()
+  await expect(page.getByText(brick.stops[1]!.demoObservation)).toBeVisible()
+})
+
+test('leaving the map turns off the GPS watch', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 53.5505, longitude: 9.9926, accuracy: 10 })
+  await page.goto('/explore')
+  await page.getByRole('button', { name: 'Show my location' }).click()
+  await expect(page.getByRole('button', { name: 'Stop showing my location' })).toBeVisible()
+  await page.getByRole('link', { name: 'Logbook' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Logbook' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Show my location' })).toBeVisible()
 })
