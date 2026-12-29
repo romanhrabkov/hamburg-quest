@@ -118,23 +118,7 @@ function ChallengeForm({
       ) : (
         <Read challenge={challenge} value={(answer as string | null) ?? ''} onChange={change} />
       )}
-      {simulated ? (
-        <Note title="If you were standing there">{view}</Note>
-      ) : (
-        <details className="mt-3">
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
-            Closed, covered or hard to see?
-          </summary>
-          <p className="story">{view}</p>
-          <p className="mt-3">
-            If that is not enough, skip the question. You still get the diary page, but the stop
-            does not count as solved.
-          </p>
-          <Button variant="outline" className="mt-3 w-full" onClick={onSkip}>
-            Skip this question
-          </Button>
-        </details>
-      )}
+      {simulated && <Note title="If you were standing there">{view}</Note>}
       {(asked || hinted) && <Note title="Hint">{challenge.hint}</Note>}
       <p role="status" className={clsx('text-brick font-semibold', feedback && 'mt-4')}>
         {feedback}
@@ -151,6 +135,21 @@ function ChallengeForm({
         >
           Show a hint
         </Button>
+      )}
+      {!simulated && (
+        <details className="mt-3">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
+            Closed, covered or hard to see?
+          </summary>
+          <p className="story">{view}</p>
+          <p className="mt-3">
+            If that is not enough, skip the question. You still get the diary page, but the stop
+            does not count as solved.
+          </p>
+          <Button variant="outline" className="mt-3 w-full" onClick={onSkip}>
+            Skip this question
+          </Button>
+        </details>
       )}
     </form>
   )

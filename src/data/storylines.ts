@@ -48,7 +48,7 @@ export const storylines: Record<QuestId, StorylineContent> = {
       deichstrasse: {
         page: 'The plaque names a house. It names nobody to blame, and I am glad. We lost our workshop that week. The only word about it in the family papers is “rebuilt”.',
         line: 'Born as mud, then baked until we are hard,',
-        next: 'Cross the water to a quarter of tall brick houses that stand with their feet in the canal.',
+        next: 'Cross the water to a quarter of tall red warehouses that stand with their feet in the canal.',
       },
       speicherstadt: {
         page: 'Grandmother said he came home with coffee in his coat, just the smell of it. He worked under one of those hooks for thirty years and never once drank the good kind.',
@@ -150,7 +150,7 @@ export const storylines: Record<QuestId, StorylineContent> = {
     },
     clues: {
       'planten-un-blomen': {
-        page: 'Last day of the tour. The band slept until noon, so I came here. A straw roof, a lake, no amplifiers. I wrote down the silence, because nobody would have believed me.',
+        page: 'Last day of the tour. The band slept until noon, so I came here. A reed roof, a lake, no amplifiers. I wrote down the silence, because nobody would have believed me.',
         line: 'Nobody goes home, and nor do you.',
         next: 'Walk south-west to the biggest block of concrete in the neighbourhood. You will know it by the trees on top.',
       },
