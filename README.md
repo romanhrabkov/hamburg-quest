@@ -2,13 +2,15 @@
 
 Three self-guided walks past 18 Hamburg landmarks, with a short story and a small challenge at every stop. It runs in the browser, needs no account, and includes a simulated walk so you can try it from anywhere.
 
+**[Open the app](https://hamburg-quest.vercel.app)**
+
 ![Landing page: "Walk Hamburg by its landmarks" above a drawn skyline of the city](docs/screenshots/desktop-home.png)
 
 ## Try it in two minutes
 
 You do not have to be in Hamburg.
 
-1. [Start the app](#run-it-locally) and press **Not in Hamburg? Simulate a walk**.
+1. [Open the app](https://hamburg-quest.vercel.app) and press **Not in Hamburg? Simulate a walk**.
 2. Watch the marker walk to the first stop, then solve its challenge.
 3. Open **Harbour marks** on the Explore page and press **Skip to the last stop**.
 4. Solve that stop and open the finished route.
@@ -87,7 +89,7 @@ Decisions worth knowing about:
 
 ## Deployment
 
-The app is not deployed yet. It is ready for Vercel with default settings: import the repository, keep the detected Next.js preset, and use Node.js 22 or newer. `NEXT_PUBLIC_SITE_URL` is [optional](.env.example). Location and offline support need HTTPS, which Vercel provides.
+The app runs on Vercel at [hamburg-quest.vercel.app](https://hamburg-quest.vercel.app), and every push to `main` is published. To deploy a copy, import the repository, keep the detected Next.js preset, and use Node.js 22 or newer. `NEXT_PUBLIC_SITE_URL` is [optional](.env.example). Location and offline support need HTTPS, which Vercel provides.
 
 ## Privacy
 
