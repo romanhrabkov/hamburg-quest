@@ -13,11 +13,16 @@
 ### Changed
 
 - The history of a place moved below the riddle, into a section you can open.
+- New logo and app icons: an H drawn as a castle gate with a map pin, on a red shield.
 
 ### Fixed
 
 - Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.
 - Skipped stops advance the simulated route without counting as solved stops or earning achievements, including in existing logbooks.
+
+### Licence
+
+- All rights reserved from now on. The repository stays public to read. Third-party material keeps its own licences, listed in `THIRD-PARTY-NOTICES.md`.
 
 ## 1.0.0 (December 2026)
 

@@ -23,3 +23,7 @@ python -m venv .venv
 ## Privacy rules
 
 Do not store or send positions, and do not add third-party requests. An end-to-end test fails if any page contacts another server.
+
+## Licence
+
+This project is not open source, see [LICENSE](LICENSE). Outside pull requests are not accepted without an agreement with the author first.

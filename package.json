@@ -42,6 +42,7 @@
     "vitest": "^5.1.2"
   },
   "description": "Self-guided walking quests through Hamburg, on a self-hosted chart-style map.",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.12"
   }
