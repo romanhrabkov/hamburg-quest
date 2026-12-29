@@ -51,9 +51,9 @@ export const questContent: QuestContent[] = [
               nudge: 'A fair guess in a port, but this one stands on dry land.',
             },
             {
-              label: 'The mayor’s crown',
-              picture: 'crown',
-              nudge: 'Hamburg has had many mayors and no crown. Look again.',
+              label: 'The castle from Hamburg’s coat of arms',
+              picture: 'castle',
+              nudge: 'The coat of arms is further down the tower. Look inside the oval.',
             },
             { label: 'A long building with a tower', picture: 'old-hall' },
           ],
