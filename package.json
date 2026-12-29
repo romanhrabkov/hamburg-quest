@@ -1,34 +1,48 @@
 {
   "name": "hamburg-quest",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run worker && next dev",
+    "build": "npm run worker && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "worker": "node scripts/copy-map-worker.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "autoprefixer": "^10.4.21",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
     "clsx": "^2.1.1",
-    "framer-motion": "^11.3.19",
-    "leaflet": "^1.9.4",
-    "lucide-react": "^0.427.0",
-    "next": "^15.5.0",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-leaflet": "^4.2.1",
-    "tailwind-merge": "^2.4.0"
+    "lucide-react": "^1.96.0",
+    "maplibre-gl": "^6.23.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.12",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "^15.5.0",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0",
+    "vitest": "^5.1.2"
+  },
+  "description": "Self-guided walking quests through Hamburg, on a self-hosted chart-style map.",
+  "engines": {
+    "node": ">=22.12"
   }
 }
