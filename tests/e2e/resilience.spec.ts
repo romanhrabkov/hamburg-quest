@@ -1,15 +1,21 @@
 import { expect, test } from '@playwright/test'
 import { mapReady } from './helpers'
 
-test('a failed map keeps the routes usable and can be retried', async ({ page }) => {
-  await page.route('**/map/water.geojson', (route) => route.abort())
-  await page.goto('/quests/harbour-marks')
-  await expect(page.getByText('The map could not load')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Start at Elbphilharmonie/ })).toBeVisible()
-  await page.unroute('**/map/water.geojson')
-  await page.getByRole('button', { name: 'Try again' }).click()
-  await mapReady(page)
-  await expect(page.getByText('The map could not load')).toBeHidden()
+test.describe('map download', () => {
+  // On a slow machine the service worker can take over first and serve the map
+  // from its cache, so the failure this test sets up would never happen.
+  test.use({ serviceWorkers: 'block' })
+
+  test('a failed map keeps the routes usable and can be retried', async ({ page }) => {
+    await page.route('**/map/water.geojson', (route) => route.abort())
+    await page.goto('/quests/harbour-marks')
+    await expect(page.getByText('The map could not load')).toBeVisible()
+    await expect(page.getByRole('link', { name: /Start at Elbphilharmonie/ })).toBeVisible()
+    await page.unroute('**/map/water.geojson')
+    await page.getByRole('button', { name: 'Try again' }).click()
+    await mapReady(page)
+    await expect(page.getByText('The map could not load')).toBeHidden()
+  })
 })
 
 test('without WebGL the app falls back to the lists', async ({ page }) => {
