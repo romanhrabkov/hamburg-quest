@@ -114,7 +114,67 @@
   background-image: repeating-linear-gradient(135deg, var(--color-land) 0 10px, #efc23b 10px 20px);
 }
 
+.harbour-wake {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* A single harbour arrival. The unanimated SVG is the final frame. */
+  .harbour-sun {
+    animation: sunrise 1.8s cubic-bezier(0.22, 0.7, 0.28, 1) backwards;
+  }
+
+  .harbour-gulls {
+    animation: glide 2.8s ease-out backwards;
+  }
+
+  .harbour-ship {
+    animation: dock 3.2s cubic-bezier(0.22, 0.6, 0.3, 1) backwards;
+  }
+
+  .harbour-wake {
+    animation: wake 2.4s ease-out;
+  }
+
+  .harbour-ripples {
+    animation: drift 3.4s ease-out;
+  }
+
+  @keyframes sunrise {
+    from {
+      transform: translateY(122px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes glide {
+    from {
+      transform: translate(-126px, 42px);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dock {
+    from {
+      transform: translate(195px, 3px);
+    }
+  }
+
+  @keyframes wake {
+    from {
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateX(46px);
+    }
+  }
+
   .rise {
     animation: rise 0.35s ease-out both;
   }

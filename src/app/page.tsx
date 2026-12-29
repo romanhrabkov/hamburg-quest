@@ -35,7 +35,7 @@ export default function HomePage() {
           </p>
           <HeroActions />
         </div>
-        <Skyline className="block h-[32svh] min-h-56 w-full lg:h-[46svh]" />
+        <Skyline className="block h-[32svh] min-h-56 w-full lg:h-[clamp(14rem,100svh-30rem,46svh)]" />
       </section>
 
       <section aria-labelledby="routes" className="mx-auto max-w-7xl px-5 py-14 lg:px-10 lg:py-20">

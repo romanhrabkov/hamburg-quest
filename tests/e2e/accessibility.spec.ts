@@ -110,3 +110,24 @@ test('focus stays in place when a pressed button disappears', async ({ page }) =
   await page.getByRole('button', { name: 'Clear progress', exact: true }).press('Enter')
   await expect(page.getByRole('heading', { level: 1, name: 'Logbook' })).toBeFocused()
 })
+
+test('the harbour intro respects reduced motion and never blocks the map', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const ship = page.locator('.harbour-ship')
+  await expect(page.locator('.harbour-sun')).toHaveCount(1)
+  await expect(ship).toHaveCSS('animation-name', 'dock')
+  await expect(ship).toHaveCSS('animation-iteration-count', '1')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(
+    page
+      .locator('.harbour-sun, .harbour-ship, .harbour-gulls, .harbour-wake, .harbour-ripples')
+      .evaluateAll((nodes) =>
+        nodes.every((node) => getComputedStyle(node).animationName === 'none'),
+      ),
+  ).resolves.toBe(true)
+  await expect(page.locator('.harbour-wake')).toHaveCSS('opacity', '0')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.getByRole('link', { name: 'Open the map' }).press('Enter')
+  await expect(page).toHaveURL('/explore')
+})

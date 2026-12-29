@@ -73,12 +73,26 @@ export function Skyline({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
+      <circle className="harbour-sun" cx="1020" cy="142" r="79" fill={ink.skyPale} />
+      <g className="harbour-gulls" fill={ink.line}>
+        <path d="M862 102q17-6 28 3 8-14 28-14-17 5-26 21-12-10-30-10Z" />
+        <path d="M923 68q12-4 20 4 9-9 22-6-12 1-22 11-7-8-20-9Z" />
+        <path d="M934 119q11-7 20-2 5-9 17-11-10 5-15 16-10-5-22-3Z" />
+      </g>
       <path d="M-2000 300h6000v100h-6000z" fill={ink.water} />
       {ashore.map(landmark)}
       <path d="M-2000 300h6000v7h-6000z" fill={ink.line} />
       <path d="M-2000 346h6000v54h-6000z" fill={ink.waterDeep} />
-      {landmark('rickmer-rickmers')}
+      <g className="harbour-ship">
+        <path
+          className="harbour-wake"
+          d="M1010 332l152 2-152 3ZM1060 340l67 2-67 2Z"
+          fill={ink.glass}
+        />
+        {landmark('rickmer-rickmers')}
+      </g>
       <path
+        className="harbour-ripples"
         d="M60 326h120M300 334h70M470 322h150M720 336h90M900 324h170M1180 334h80M1330 322h130M1560 332h110M1780 324h120M150 368h160M480 378h90M700 366h180M1010 380h90M1240 368h150M1500 380h120M1720 366h160"
         stroke={ink.waterLight}
         strokeWidth="4"
