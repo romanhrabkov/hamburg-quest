@@ -190,6 +190,24 @@ describe('achievements', () => {
 })
 
 describe('skipped stops', () => {
+  it('keeps demo shortcuts separate from answers and achievements after reload', () => {
+    const demo = allStops.reduce<Visits>((visits, stop) => recordSkip(visits, stop.id), {})
+    expect(earnedAchievements(demo, quests, 'demo').size).toBe(0)
+    const id = allStops[0]!.id
+    expect(demo[id]?.solvedAt).toBeUndefined()
+    const legacy = { ...demo, [id]: { ...demo[id], solvedAt: new Date().toISOString() } }
+    const saved = JSON.stringify({ version: 1, mode: 'demo', visits: { demo: legacy } })
+    const restored = parseProgress(saved, new Set(allStops.map((stop) => stop.id))).visits.demo
+    expect(restored).toEqual(demo)
+    expect(stopStatus(restored, id)).toBe('skipped')
+    expect(questProgress(quests[0]!, restored)).toMatchObject({
+      done: 0,
+      complete: true,
+      nextStopId: undefined,
+    })
+    expect(earnedAchievements(restored, quests, 'demo').size).toBe(0)
+  })
+
   it('close a stop without counting as a first-try answer', () => {
     const quest = quests[0]!
     const visits = quest.stops.reduce((all, stop) => recordSkip(all, stop.id), {} as Visits)

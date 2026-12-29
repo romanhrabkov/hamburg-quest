@@ -90,7 +90,7 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}
       />
 
-      {visit?.solvedAt && (
+      {(visit?.solvedAt || visit?.skipped) && (
         <div className="rise flex flex-col gap-3 px-5 pt-6 lg:px-7">
           {progress.complete ? (
             <ButtonLink href={questHref(quest.id)}>See your finished route</ButtonLink>

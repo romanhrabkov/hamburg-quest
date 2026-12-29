@@ -149,10 +149,20 @@ test.describe('simulated walk', () => {
     await page.goBack()
     await page.getByRole('button', { name: 'Skip to the last stop' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Fischauktionshalle' })).toBeVisible()
+    await expect(page.getByText('Reached in a simulated walk')).toBeVisible()
+    await page.goto('/logbook')
+    await expect(
+      page.getByText(/0 of 18 stops solved, 5 skipped, 0 of 8 achievements/),
+    ).toBeVisible()
+    await page.goBack()
     await solve(page, harbour.stops.at(-1)!)
     await page.getByRole('link', { name: 'See your finished route' }).click()
     await expect(page.getByText('Simulated route complete')).toBeVisible()
     await expect(page.getByText(/1 solved and 5 skipped/)).toBeVisible()
+    await page.getByRole('link', { name: 'Open your logbook' }).click()
+    await expect(
+      page.getByText(/1 of 18 stops solved, 5 skipped, 1 of 8 achievements/),
+    ).toBeVisible()
   })
 })
 
