@@ -101,7 +101,7 @@ function wrongText(challenge: Challenge, answer: Answer): string {
       ? 'None of them is in the right place yet.'
       : `Not yet. ${right} of ${challenge.items.length} in the right place.`
   }
-  return 'Not that one. Have another go.'
+  return challenge.nudges[answer as number] ?? 'Not that one. Have another go.'
 }
 
 function ChallengeForm({

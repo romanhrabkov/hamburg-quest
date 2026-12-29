@@ -12,6 +12,7 @@ import { ArrivalCard } from './arrival-card'
 import { LandfallView } from './art/landfall'
 import { ChallengeCard } from './challenge-card'
 import { SeamarkIcon } from './seamark'
+import { StoryClue } from './storyline'
 import { Button, ButtonLink, TextLink } from './ui'
 
 export function StopPanel({ questId, stopId }: { questId: string; stopId: string }) {
@@ -48,7 +49,7 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         />
         <div className="px-5 pb-6 lg:px-7 lg:pt-6">
           <p className="text-slate font-semibold">
-            Stop {index + 1} of {quest.stops.length}
+            Stop {index + 1} of {quest.stops.length} in “{quest.storyline.title}”
           </p>
           <h1 className="mt-1 text-3xl">{stop.name}</h1>
           <p className="mt-1.5 text-lg">{stop.tagline}</p>
@@ -89,6 +90,8 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         visit={visit}
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}
       />
+
+      {visit?.solvedAt && <StoryClue quest={quest} stop={stop} visits={visits} />}
 
       {(visit?.solvedAt || visit?.skipped) && (
         <div className="rise flex flex-col gap-3 px-5 pt-6 lg:px-7">

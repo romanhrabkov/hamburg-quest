@@ -4,6 +4,7 @@ import { isCorrect, moveItem, scrambled } from '@/lib/challenge'
 import { distance, formatDistance, pointAlong } from '@/lib/geo'
 import { isAtStop } from '@/lib/location'
 import {
+  collectedLetters,
   recordSkip,
   solvedFirstTry,
   emptyProgress,
@@ -63,7 +64,7 @@ describe('arrival radius', () => {
 describe('challenges', () => {
   it('checks each kind of answer', () => {
     const base = { prompt: '', explanation: '' }
-    const choice = { ...base, kind: 'choice' as const, options: ['a', 'b'], answer: 1 }
+    const choice = { ...base, kind: 'choice' as const, options: ['a', 'b'], answer: 1, nudges: {} }
     expect(isCorrect(choice, 1)).toBe(true)
     expect(isCorrect(choice, 0)).toBe(false)
 
@@ -186,6 +187,18 @@ describe('achievements', () => {
     expect(earnedAchievements(solve(quest, 'self'), quests, 'real').has('boots-on-cobbles')).toBe(
       false,
     )
+  })
+})
+
+describe('storyline letters', () => {
+  it('come from solved stops only, in walking order', () => {
+    const quest = quests[0]!
+    const [first, second, third] = quest.stops.map((stop) => stop.id)
+    let visits: Visits = recordArrival({}, first!, 'simulated')
+    expect(collectedLetters(quest, visits).filter(Boolean)).toEqual([])
+    visits = recordSkip(recordAnswer(visits, first!, true), second!)
+    visits = recordAnswer(recordArrival(visits, third!, 'simulated'), third!, true)
+    expect(collectedLetters(quest, visits).slice(0, 4)).toEqual(['B', undefined, 'I', undefined])
   })
 })
 

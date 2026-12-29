@@ -7,19 +7,19 @@ import { skipToLastStop, walkTo } from '@/lib/demo'
 import { formatDistance } from '@/lib/geo'
 import { questProgress, solvedFirstTry, stopStatus } from '@/lib/progress'
 import { useProgress } from '@/lib/progress-store'
-import { getQuest, stopHref } from '@/lib/quests'
+import { formatMinutes, getQuest, routeMinutes, stopHref } from '@/lib/quests'
 import type { Quest, Visits } from '@/lib/types'
 import { LandfallView } from './art/landfall'
 import { ProgressScale } from './progress-scale'
 import { QuestFacts } from './quest-facts'
 import { SeamarkIcon } from './seamark'
+import { StoryFinale, StorylineIntro } from './storyline'
 import { Button, ButtonLink } from './ui'
 
 export function QuestPanel({ questId }: { questId: string }) {
   const quest = getQuest(questId)!
   const { mode, visits } = useProgress()
   const progress = questProgress(quest, visits)
-  const stairs = quest.legs.reduce((sum, leg) => sum + leg.stairs, 0)
 
   return (
     <article>
@@ -44,6 +44,7 @@ export function QuestPanel({ questId }: { questId: string }) {
             <div className="mt-5">
               <QuestFacts quest={quest} />
             </div>
+            <StorylineIntro quest={quest} visits={visits} />
             {progress.started && (
               <div className="mt-5">
                 <ProgressScale quest={quest} visits={visits} />
@@ -57,6 +58,8 @@ export function QuestPanel({ questId }: { questId: string }) {
           </>
         )}
       </div>
+
+      {!progress.started && <BeforeYouGo quest={quest} />}
 
       <h2 className="border-ink border-t-2 px-5 pt-5 pb-3 text-xl lg:px-7">Stops</h2>
       <ol>
@@ -99,20 +102,32 @@ export function QuestPanel({ questId }: { questId: string }) {
         })}
       </ol>
 
-      <div className="border-ink bg-mist mt-4 border-t-2 px-5 py-6 text-sm lg:px-7">
-        <h2 className="text-base">Before you go</h2>
-        <p className="mt-2">
-          Distances follow footpaths in OpenStreetMap. The mapped path includes{' '}
-          {stairs === 0
-            ? 'no steps'
-            : stairs === 1
-              ? 'one flight of steps'
-              : `${stairs} flights of steps`}
-          . Nobody has walked or checked this route for the app, so it may not be step-free, lit or
-          open at all times. Follow signs and closures on the ground.
-        </p>
-      </div>
+      {progress.started && <BeforeYouGo quest={quest} />}
     </article>
+  )
+}
+
+function BeforeYouGo({ quest }: { quest: Quest }) {
+  const stairs = quest.legs.reduce((sum, leg) => sum + leg.stairs, 0)
+  return (
+    <div className="border-ink bg-mist border-t-2 px-5 py-6 text-sm lg:px-7">
+      <h2 className="text-base">Before you go</h2>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        <li>Allow about {formatMinutes(routeMinutes(quest))}, and more if you like breaks.</li>
+        <li>Charge your phone. The map and GPS use battery.</li>
+        <li>Take water and comfortable shoes.</li>
+      </ul>
+      <p className="mt-3">
+        Distances follow footpaths in OpenStreetMap. The mapped path includes{' '}
+        {stairs === 0
+          ? 'no steps'
+          : stairs === 1
+            ? 'one flight of steps'
+            : `${stairs} flights of steps`}
+        . Nobody has walked or checked this route for the app, so it may not be step-free, lit or
+        open at all times. Follow signs and closures on the ground.
+      </p>
+    </div>
   )
 }
 
@@ -202,6 +217,7 @@ function Completion({
           <ProgressScale quest={quest} visits={visits} />
         </div>
       </div>
+      <StoryFinale quest={quest} visits={visits} />
       <div className="mt-4 flex flex-col gap-3">
         <ButtonLink href="/logbook">Open your logbook</ButtonLink>
         <ButtonLink href="/explore" variant="outline">

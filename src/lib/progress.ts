@@ -60,6 +60,10 @@ export function stopStatus(visits: Visits, stopId: string): StopStatus {
   return visit.solvedAt ? 'done' : 'arrived'
 }
 
+/** The letters earned on a route, in walking order. Skipped stops earn none. */
+export const collectedLetters = (quest: Quest, visits: Visits): (string | undefined)[] =>
+  quest.stops.map((stop) => (stopStatus(visits, stop.id) === 'done' ? stop.clue.letter : undefined))
+
 export interface QuestProgress {
   done: number
   total: number

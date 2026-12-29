@@ -8,6 +8,8 @@ Run the checks listed under [Tests](README.md#tests) before you open a pull requ
 2. Do not add opening hours, prices or accessibility promises. They go out of date, so link to the official page instead.
 3. Do not renumber or rename stop ids. Saved progress refers to them.
 
+The invented frame stories are in `src/data/storylines.ts`. They may only repeat facts that the stop itself states. The first letters of a route's six clues spell its word, so changing the order of stops changes the word.
+
 If you move a stop, edit `src/data/stop-coordinates.json` and rebuild the routes:
 
 ```bash

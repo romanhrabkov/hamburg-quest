@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- Each route has its own storyline: _The unfinished ledger_, _The seventh mark_ and _The torn set list_. Every solved stop adds a line and a letter, the six letters spell a word, and the word opens an ending. Skipped stops give no letter.
+- A solved stop says why the next one continues the story.
+- Every wrong option in a multiple-choice challenge has its own nudge.
+- "Before you go" lists time, battery and water, and comes before the stops until a route is started.
+
 ### Fixed
 
 - Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.

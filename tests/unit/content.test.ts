@@ -30,6 +30,11 @@ describe('quest content', () => {
       if (challenge.kind === 'choice') {
         expect(challenge.options[challenge.answer]).toBeDefined()
         expect(new Set(challenge.options).size).toBe(challenge.options.length)
+        const wrong = challenge.options.flatMap((_, i) => (i === challenge.answer ? [] : [i]))
+        expect(Object.keys(challenge.nudges).map(Number)).toEqual(wrong)
+        for (const nudge of Object.values(challenge.nudges)) {
+          expect(nudge).not.toContain(challenge.options[challenge.answer])
+        }
       } else if (challenge.kind === 'order') {
         expect(new Set(challenge.items).size).toBe(challenge.items.length)
       } else {
@@ -40,6 +45,19 @@ describe('quest content', () => {
       }
     },
   )
+
+  it('gives every route its own storyline', () => {
+    expect(quests.map((quest) => quest.storyline.word)).toEqual(['BRICKS', 'BEACON', 'ENCORE'])
+    expect(new Set(quests.map((quest) => quest.storyline.title)).size).toBe(quests.length)
+    for (const { stops, storyline } of quests) {
+      for (const [i, { clue }] of stops.entries()) {
+        expect(clue.title[0]).toBe(clue.letter)
+        // Every stop but the last leads on to the next one.
+        expect(Boolean(clue.bridge)).toBe(i < stops.length - 1)
+      }
+      expect(storyline.premise.join(' ').toUpperCase()).not.toContain(storyline.word)
+    }
+  })
 
   it.each(quests.map((quest) => [quest.id, quest] as const))(
     '%s has walking paths that join its stops in order',

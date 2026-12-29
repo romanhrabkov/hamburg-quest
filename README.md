@@ -21,6 +21,7 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
 ## What it does
 
 - **Three routes:** _Brick and fire_ (old town and Speicherstadt, 2.9 km), _Harbour marks_ (3.8 km) and _St. Pauli remix_ (3.7 km).
+- **A storyline for each route:** every solved stop adds a line and a letter, and the six letters open an ending. The frame stories are invented and labelled as such; the facts at the stops are sourced.
 - **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
 - **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
 - **Challenges** of three kinds: choose, estimate, and put in order. Wrong answers give a hint.
@@ -72,7 +73,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, MapLibre GL 6, Vi
 src/
   app/          pages, manifest, and the file list for offline use
   components/   panels, map, drawn landmarks
-  data/         quests, coordinates and calculated walking routes
+  data/         quests, storylines, coordinates and calculated walking routes
   lib/          progress, location, simulated walker, achievements
 public/map/     map data as GeoJSON
 public/sw.js    offline cache

@@ -17,6 +17,8 @@ export interface ChoiceChallenge extends ChallengeBase {
   kind: 'choice'
   options: string[]
   answer: number
+  /** A nudge for each wrong option, by its index. Must not name the answer. */
+  nudges: Record<number, string>
 }
 
 /** Put events or items in order. `items` is stored in the correct order. */
@@ -39,6 +41,25 @@ export interface EstimateChallenge extends ChallengeBase {
 
 export type Challenge = ChoiceChallenge | OrderChallenge | EstimateChallenge
 
+/** What a solved stop adds to the route's storyline. */
+export interface Clue {
+  /** One letter of the route's word. It is also the first letter of `title`. */
+  letter: string
+  title: string
+  entry: string
+  /** Why the next stop continues the story. The last stop has none. */
+  bridge?: string
+}
+
+/** The invented frame story that ties the stops of one route together. */
+export interface Storyline {
+  title: string
+  premise: string[]
+  /** Spelled by the clues, in walking order. */
+  word: string
+  finale: { title: string; text: string[] }
+}
+
 export interface Stop {
   id: string
   name: string
@@ -52,6 +73,7 @@ export interface Stop {
   access?: { note: string; source: Source }
   sources: Source[]
   position: LngLat
+  clue: Clue
 }
 
 export interface Leg {
@@ -70,6 +92,7 @@ export interface Quest {
   seamark: Seamark
   summary: string
   intro: string
+  storyline: Storyline
   stops: Stop[]
   legs: Leg[]
 }

@@ -3,9 +3,9 @@ import type { Quest, Source, Stop } from '@/lib/types'
 
 export type QuestId = keyof typeof stopCoordinates
 
-export type QuestContent = Omit<Quest, 'id' | 'stops' | 'legs'> & {
+export type QuestContent = Omit<Quest, 'id' | 'stops' | 'legs' | 'storyline'> & {
   id: QuestId
-  stops: Omit<Stop, 'position'>[]
+  stops: Omit<Stop, 'position' | 'clue'>[]
 }
 
 const wikipedia = (title: string, lang: 'en' | 'de' = 'en'): Source => ({
@@ -70,6 +70,11 @@ export const questContent: QuestContent[] = [
             'The Eiffel Tower',
           ],
           answer: 1,
+          nudges: {
+            0: 'Close, but Cologne’s towers were only finished in 1880.',
+            2: 'Too late. The Washington Monument was finished in 1884.',
+            3: 'Right country, wrong building. The Eiffel Tower came in 1889.',
+          },
           explanation:
             'Rouen Cathedral was completed in 1876 and took the title. The other three came later.',
         },
@@ -123,6 +128,11 @@ export const questContent: QuestContent[] = [
             'Moor ships for free',
           ],
           answer: 2,
+          nudges: {
+            0: 'The free port had special rules for goods, not for crews.',
+            1: 'Height was not the privilege. Think about what lay inside.',
+            3: 'Close to the water, but the privilege was for the cargo, not the ship.',
+          },
           explanation:
             'Duty was only due once goods left the free zone. That zone was dissolved in 2013.',
         },
@@ -157,6 +167,11 @@ export const questContent: QuestContent[] = [
             'The coffee smell was thought unhealthy',
           ],
           answer: 0,
+          nudges: {
+            1: 'Those floors were built to carry heavy goods. A wardrobe was no problem.',
+            2: 'A fair worry in a district built in water, but not the reason. Think about what lay in the warehouses.',
+            3: 'Nobody minded the coffee. Think about who else might want it.',
+          },
           explanation:
             'With untaxed goods behind every wall, a district without residents was easier to guard against contraband.',
         },
@@ -260,6 +275,11 @@ export const questContent: QuestContent[] = [
             'One for each church that stood here',
           ],
           answer: 2,
+          nudges: {
+            0: 'It is not about the verses. Think about where the sound goes.',
+            1: 'It is not about the time. Think about who should hear it.',
+            3: 'Count again: this is the third church on the site, and there are four windows.',
+          },
           explanation: 'North, east, south and west each get their turn.',
         },
         access: {
@@ -312,6 +332,11 @@ export const questContent: QuestContent[] = [
             'The rise and fall of the tide',
           ],
           answer: 3,
+          nudges: {
+            0: 'Ice would trouble a floating pier too. Look at what the gauge on the tower measures.',
+            1: 'The bank stays where it is. Something else here does not.',
+            2: 'A wake is over in a minute. This keeps coming back, day and night.',
+          },
           explanation:
             'The harbour is tidal. Pontoons have kept the landing stage level with the ships since the 1869 to 1871 extension.',
         },
@@ -373,6 +398,11 @@ export const questContent: QuestContent[] = [
             'Taxes went up at nine',
           ],
           answer: 1,
+          nudges: {
+            0: 'The tide does not keep to half past eight. Think about the day of the week.',
+            2: 'It was not about the gates. Think about the day of the week.',
+            3: 'No tax involved. Where were people expected on a Sunday morning?',
+          },
           explanation:
             'Trade was allowed before the Sunday service, not during it. The market still packs up at half past nine.',
         },
@@ -454,6 +484,11 @@ export const questContent: QuestContent[] = [
           prompt: 'What did the Reepschläger make that needed such a long, straight track?',
           options: ['Ship’s rope', 'Sails', 'Wooden masts', 'Anchor chain'],
           answer: 0,
+          nudges: {
+            1: 'Cloth needs a wide floor, not a long, narrow track.',
+            2: 'A mast is long, but not as long as a street.',
+            3: 'Chain is forged link by link. This was twisted.',
+          },
           explanation:
             'They were rope makers. A heavy rope for a ship needed a walk of about 400 metres to be laid out and twisted.',
         },
@@ -478,6 +513,11 @@ export const questContent: QuestContent[] = [
             'A record on a turntable',
           ],
           answer: 3,
+          nudges: {
+            0: 'Round and musical, so you are close. This one spins.',
+            1: 'The harbour is near, but think of music.',
+            2: 'Right shape, right subject. This one spins.',
+          },
           explanation: 'A spinning record, which suits a square opened for a band.',
         },
         sources: [wikipedia('The_Beatles_in_Hamburg')],
@@ -524,6 +564,11 @@ export const questContent: QuestContent[] = [
             'A road tunnel entrance',
           ],
           answer: 2,
+          nudges: {
+            0: 'The plans were for the slope, not for the water below it.',
+            1: 'Not a stadium. Think of what usually fills an empty plot in a city.',
+            3: 'Nothing underground. Think of what usually fills an empty plot in a city.',
+          },
           explanation:
             'Residents argued that the neighbourhood needed open space more than new blocks.',
         },

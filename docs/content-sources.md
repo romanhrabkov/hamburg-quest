@@ -7,6 +7,10 @@ Every stop in `src/data/quests.ts` lists the pages its story, challenge and acce
 - **Routes and distances:** shortest walks on the OpenStreetMap path network, calculated by `scripts/build-map-data.py`. Nobody has walked them for this project.
 - **Durations:** walking at 4.5 km/h plus eight minutes per stop, rounded to a quarter of an hour.
 
+## What is invented
+
+The clerk's ledger, the river pilot and the band with the set list are fiction, and the app says so on every route page. Their text is in `src/data/storylines.ts` and only repeats facts that the stops state and source. The dates in the nudges for St. Nikolai (Cologne Cathedral 1880, Washington Monument 1884, Eiffel Tower 1889) are on the Wikipedia pages of those buildings.
+
 ## Corrections to the first release
 
 | Prototype                                                                    | Now                                                           |

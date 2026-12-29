@@ -29,6 +29,7 @@ export async function simulateQuest(page: Page, quest: Quest) {
     await expect(page.getByRole('heading', { level: 1, name: stop.name })).toBeVisible()
     await expect(page.getByText('Reached in a simulated walk')).toBeVisible()
     await solve(page, stop)
+    await expect(page.getByText(stop.clue.entry)).toBeVisible()
     const next = quest.stops[i + 1]
     if (next) await page.getByRole('button', { name: `Walk to ${next.name}` }).click()
   }

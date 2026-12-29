@@ -114,12 +114,29 @@ test('wrong answers give a hint and can be corrected', async ({ page }) => {
   await expect(page.getByText('Solved after 2 tries.')).toBeVisible()
 })
 
+test('a wrong choice gets its own nudge, and a solved stop leads on', async ({ page }) => {
+  const stop = brick.stops[1]!
+  await page.goto(`/quests/${brick.id}`)
+  await expect(page.getByRole('heading', { name: brick.storyline.title })).toBeVisible()
+  await page.goto(`/quests/${brick.id}/${stop.id}`)
+  await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
+  await page.getByRole('radio', { name: 'The Eiffel Tower' }).check()
+  await page.getByRole('button', { name: 'Check answer' }).click()
+  await expect(page.getByText(/The Eiffel Tower came in 1889/)).toBeVisible()
+  await expect(page.getByText(stop.clue.entry)).toBeHidden()
+  await solve(page, stop)
+  await expect(page.getByText(stop.clue.entry)).toBeVisible()
+  await expect(page.getByText(stop.clue.bridge!)).toBeVisible()
+})
+
 test.describe('simulated walk', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
   test('completes a quest, survives a refresh, and can be reset', async ({ page }) => {
     await simulateQuest(page, brick)
     await expect(page.getByText('Simulated route complete')).toBeVisible()
+    await expect(page.getByRole('heading', { name: brick.storyline.finale.title })).toBeVisible()
+    await expect(page.getByText('Your six letters spell bricks.')).toBeVisible()
     await page.reload()
     await expect(page.getByText('Simulated route complete')).toBeVisible()
 
@@ -159,6 +176,9 @@ test.describe('simulated walk', () => {
     await page.getByRole('link', { name: 'See your finished route' }).click()
     await expect(page.getByText('Simulated route complete')).toBeVisible()
     await expect(page.getByText(/1 solved and 5 skipped/)).toBeVisible()
+    // Skipped stops give no letter, so the ending stays closed.
+    await expect(page.getByRole('heading', { name: 'Some letters are missing' })).toBeVisible()
+    await expect(page.getByText(harbour.storyline.finale.text[0]!)).toBeHidden()
     await page.getByRole('link', { name: 'Open your logbook' }).click()
     await expect(
       page.getByText(/1 of 18 stops solved, 5 skipped, 1 of 8 achievements/),
