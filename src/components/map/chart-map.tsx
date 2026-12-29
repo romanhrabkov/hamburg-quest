@@ -100,7 +100,7 @@ function addRouteLayers(map: MapLibreMap) {
 export default function ChartMap(props: ChartMapProps) {
   const { quest, stop, expanded, onToggleExpanded, onReady, onError } = props
   const router = useRouter()
-  const { visits } = useProgress()
+  const { visits, mode } = useProgress()
   const location = useLocation()
   const walk = useWalk()
 
@@ -332,13 +332,15 @@ export default function ChartMap(props: ChartMapProps) {
           <MapButton label="Zoom in" onClick={() => zoom(1)} icon={Plus} />
           <MapButton label="Zoom out" onClick={() => zoom(-1)} icon={Minus} />
         </div>
-        <MapButton
-          bordered
-          label={located ? 'Stop showing my location' : 'Show my location'}
-          pressed={located}
-          onClick={located || location.status === 'asking' ? stopLocating : startLocating}
-          icon={location.status === 'denied' ? LocateOff : LocateFixed}
-        />
+        {mode === 'real' && (
+          <MapButton
+            bordered
+            label={located ? 'Stop showing my location' : 'Show my location'}
+            pressed={located}
+            onClick={located || location.status === 'asking' ? stopLocating : startLocating}
+            icon={location.status === 'denied' ? LocateOff : LocateFixed}
+          />
+        )}
         <MapButton
           bordered
           label={quest ? 'Show the whole route' : 'Show all routes'}

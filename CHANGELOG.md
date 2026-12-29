@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.
+- Skipped stops advance the simulated route without counting as solved stops or earning achievements, including in existing logbooks.
+
 ## 1.0.0 (December 2026)
 
 ### Added

@@ -36,6 +36,7 @@ const statusText: Record<StopStatus, string> = {
   open: 'not visited',
   arrived: 'visited, challenge open',
   done: 'solved',
+  skipped: 'skipped',
 }
 
 export function updateStopMarker(
