@@ -110,7 +110,7 @@ export interface Visit {
   arrivedAt: string
   wrongAnswers: number
   solvedAt?: string
-  /** Closed by skipping ahead in a simulated walk. */
+  /** Closed without an answer: a place that was shut, or a jump in a simulated walk. */
   skipped?: boolean
 }
 

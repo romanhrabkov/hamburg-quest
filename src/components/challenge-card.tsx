@@ -17,9 +17,10 @@ interface Props {
   simulated: boolean
   visit: Visit | undefined
   onAnswer: (correct: boolean) => void
+  onSkip: () => void
 }
 
-export function ChallengeCard({ challenge, view, simulated, visit, onAnswer }: Props) {
+export function ChallengeCard({ challenge, view, simulated, visit, onAnswer, onSkip }: Props) {
   const section = useKeepFocus<HTMLElement>()
   return (
     <section
@@ -45,6 +46,7 @@ export function ChallengeCard({ challenge, view, simulated, visit, onAnswer }: P
           simulated={simulated}
           hinted={visit.wrongAnswers > 0}
           onAnswer={onAnswer}
+          onSkip={onSkip}
         />
       )}
     </section>
@@ -67,7 +69,9 @@ function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
       <p className="mt-2">{challenge.explanation}</p>
       <p className="text-slate mt-3 text-sm">
         {visit.skipped
-          ? 'Skipped in the simulated walk.'
+          ? visit.via === 'simulated'
+            ? 'Skipped in the simulated walk.'
+            : 'Skipped. The diary page is yours all the same.'
           : solvedFirstTry(visit)
             ? 'Solved on the first try.'
             : `Solved after ${visit.wrongAnswers + 1} tries.`}
@@ -82,10 +86,10 @@ function ChallengeForm({
   simulated,
   hinted,
   onAnswer,
-}: Pick<Props, 'challenge' | 'view' | 'simulated'> & {
+  onSkip,
+}: Omit<Props, 'visit'> & {
   /** After a wrong answer the hint opens by itself. */
   hinted: boolean
-  onAnswer: (correct: boolean) => void
 }) {
   const [answer, setAnswer] = useState<Answer | null>(null)
   const [feedback, setFeedback] = useState('')
@@ -122,6 +126,13 @@ function ChallengeForm({
             Closed, covered or hard to see?
           </summary>
           <p className="story">{view}</p>
+          <p className="mt-3">
+            If that is not enough, skip the question. You still get the diary page, but the stop
+            does not count as solved.
+          </p>
+          <Button variant="outline" className="mt-3 w-full" onClick={onSkip}>
+            Skip this question
+          </Button>
         </details>
       )}
       {(asked || hinted) && <Note title="Hint">{challenge.hint}</Note>}

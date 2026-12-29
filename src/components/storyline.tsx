@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { BookOpen, Compass } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { inPlace, matches, sketchOf } from '@/lib/challenge'
-import { pagesFound } from '@/lib/progress'
+import { hasPage, pagesFound } from '@/lib/progress'
 import { progressActions } from '@/lib/progress-store'
 import type { Quest, Stop, Visits } from '@/lib/types'
 import { Picture } from './art/pictures'
@@ -12,7 +12,7 @@ import { OrderList } from './order-list'
 import { Button, TextAnswer } from './ui'
 import { useKeepFocus } from './use-keep-focus'
 
-/** One drawing and one letter for every solved stop. */
+/** One drawing and one letter for every page. */
 const Album = ({ quest, visits }: { quest: Quest; visits: Visits }) => (
   <div>
     <p className="font-semibold">
@@ -28,10 +28,10 @@ const Album = ({ quest, visits }: { quest: Quest; visits: Visits }) => (
           key={id}
           className={clsx(
             'border-ink border-2 text-center font-bold',
-            visits[id]?.solvedAt ? 'bg-white' : 'border-dashed',
+            hasPage(visits[id]) ? 'bg-white' : 'border-dashed',
           )}
         >
-          {visits[id]?.solvedAt ? (
+          {hasPage(visits[id]) ? (
             <>
               <Picture id={sketchOf(challenge)} className="block aspect-4/3 w-full" />
               <span className="border-ink text-magenta block border-t-2">{clue.line[0]}</span>

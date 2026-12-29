@@ -43,7 +43,7 @@ export function recordAnswer(
   return { ...visits, [stopId]: next }
 }
 
-/** Simulated walks only: close a stop without playing it. */
+/** Close a stop without answering. A stop nobody has reached counts as simulated. */
 export function recordSkip(visits: Visits, stopId: string, now = new Date()): Visits {
   if (visits[stopId]?.solvedAt || visits[stopId]?.skipped) return visits
   const arrived = recordArrival(visits, stopId, 'simulated', now)
@@ -63,9 +63,15 @@ export function stopStatus(visits: Visits, stopId: string): StopStatus {
   return visit.solvedAt ? 'done' : 'arrived'
 }
 
-/** Diary pages are given for solved stops only. Skipped stops leave a gap. */
+/**
+ * A solved stop gives its diary page. So does one skipped on a real walk, because
+ * a closed gate must not end the route. Skipping ahead in a simulation gives none.
+ */
+export const hasPage = (visit: Visit | undefined): boolean =>
+  Boolean(visit?.solvedAt || (visit?.skipped && visit.via !== 'simulated'))
+
 export const pagesFound = (quest: Quest, visits: Visits): number =>
-  quest.stops.filter((stop) => stopStatus(visits, stop.id) === 'done').length
+  quest.stops.filter((stop) => hasPage(visits[stop.id])).length
 
 export interface QuestProgress {
   done: number
@@ -103,7 +109,7 @@ function parseVisits(value: unknown, mode: Mode, knownStops: ReadonlySet<string>
     const via = methods.find((method) => method === raw.via)
     if (!via || (via === 'simulated') !== (mode === 'demo')) continue
     // Older versions also stored a solved timestamp for skipped stops.
-    const skipped = mode === 'demo' && raw.skipped === true
+    const skipped = raw.skipped === true
     visits[stopId] = {
       via,
       arrivedAt: raw.arrivedAt,

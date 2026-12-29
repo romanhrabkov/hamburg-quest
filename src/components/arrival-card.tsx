@@ -43,7 +43,9 @@ export function ArrivalCard({
           <MapPin aria-hidden="true" className="stamp text-magenta size-7 shrink-0" />
           <span>
             <strong className="block">
-              {visit.skipped ? 'Skipped in the simulated walk' : arrivalText[visit.via]}
+              {visit.skipped && visit.via === 'simulated'
+                ? 'Skipped in the simulated walk'
+                : arrivalText[visit.via]}
             </strong>
             <span className="text-sm">{dateFormat.format(new Date(visit.arrivedAt))}</span>
           </span>

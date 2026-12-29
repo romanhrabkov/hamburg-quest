@@ -68,6 +68,16 @@ export const progressActions = {
     const visits = recordAnswer(current.visits[current.mode], stopId, correct)
     update({ ...current, visits: { ...current.visits, [current.mode]: visits } })
   },
+  /** For a stop that is closed or covered. Only after arriving, and never undone. */
+  skip(stopId: string) {
+    const current = getSnapshot()
+    const visits = current.visits[current.mode]
+    if (!visits[stopId]) return
+    update({
+      ...current,
+      visits: { ...current.visits, [current.mode]: recordSkip(visits, stopId) },
+    })
+  },
   solveRiddle(questId: string) {
     const current = getSnapshot()
     const solved = current.riddles[current.mode]

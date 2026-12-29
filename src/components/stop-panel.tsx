@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Footprints } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { walkTo } from '@/lib/demo'
-import { pagesFound, questProgress } from '@/lib/progress'
+import { hasPage, pagesFound, questProgress } from '@/lib/progress'
 import { progressActions, useProgress } from '@/lib/progress-store'
 import { getQuest, getStop, questHref, stopHref } from '@/lib/quests'
 import { ArrivalCard } from './arrival-card'
@@ -69,9 +69,10 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         simulated={mode === 'demo'}
         visit={visit}
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}
+        onSkip={() => progressActions.skip(stop.id)}
       />
 
-      {visit?.solvedAt && <DiaryPage quest={quest} stop={stop} visits={visits} />}
+      {hasPage(visit) && <DiaryPage quest={quest} stop={stop} visits={visits} />}
 
       {(visit?.solvedAt || visit?.skipped) && (
         <div className="rise flex flex-col gap-3 px-5 pt-6 lg:px-7">

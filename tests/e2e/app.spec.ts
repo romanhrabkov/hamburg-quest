@@ -141,6 +141,25 @@ test('a typed stop has a hint on request and a description for closed places', a
   await solve(page, stop)
 })
 
+test('a closed stop can be skipped without ending the route', async ({ page }) => {
+  for (const [i, stop] of brick.stops.entries()) {
+    await page.goto(`/quests/${brick.id}/${stop.id}`)
+    await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
+    if (i !== 1) {
+      await solve(page, stop)
+      continue
+    }
+    await page.getByText('Closed, covered or hard to see?').click()
+    await page.getByRole('button', { name: 'Skip this question' }).click()
+    await expect(page.getByText(/^Skipped\. The diary page/)).toBeVisible()
+    await expect(page.getByText(stop.clue.page)).toBeVisible()
+  }
+  await page.getByRole('link', { name: 'Solve the final riddle' }).click()
+  await expect(page.getByText('5 solved and 1 skipped.')).toBeVisible()
+  await solveRiddle(page, brick)
+  await expect(page.getByText(brick.storyline.finale.text[0]!)).toBeVisible()
+})
+
 test.describe('simulated walk', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } })
 

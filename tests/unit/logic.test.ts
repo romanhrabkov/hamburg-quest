@@ -202,7 +202,16 @@ describe('achievements', () => {
 })
 
 describe('diary pages', () => {
-  it('come from solved stops only', () => {
+  it('come from stops skipped on a real walk too, and survive a reload', () => {
+    const id = quest.stops[0]!.id
+    const visits = recordSkip(recordArrival({}, id, 'self'), id)
+    expect(pagesFound(quest, visits)).toBe(1)
+    expect(questProgress(quest, visits).done).toBe(0)
+    const saved = JSON.stringify({ version: 1, mode: 'real', visits: { real: visits } })
+    expect(parseProgress(saved, new Set([id])).visits.real).toEqual(visits)
+  })
+
+  it('are not given for stops skipped in a simulation', () => {
     const [first, second, third] = quest.stops.map((stop) => stop.id)
     let visits: Visits = recordArrival({}, first!, 'simulated')
     expect(pagesFound(quest, visits)).toBe(0)
