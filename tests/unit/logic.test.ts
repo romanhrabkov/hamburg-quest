@@ -1,0 +1,205 @@
+import { describe, expect, it } from 'vitest'
+import { earnedAchievements } from '@/lib/achievements'
+import { isCorrect, moveItem, scrambled } from '@/lib/challenge'
+import { distance, formatDistance, pointAlong } from '@/lib/geo'
+import { isAtStop } from '@/lib/location'
+import {
+  recordSkip,
+  solvedFirstTry,
+  emptyProgress,
+  parseProgress,
+  questProgress,
+  recordAnswer,
+  recordArrival,
+  stopStatus,
+} from '@/lib/progress'
+import { allStops, quests } from '@/lib/quests'
+import type { ArrivalMethod, LngLat, Quest, Visits } from '@/lib/types'
+
+const quest = quests[0]!
+const known = new Set(allStops.map((stop) => stop.id))
+
+const solve = (quest: Quest, via: ArrivalMethod, visits: Visits = {}) =>
+  quest.stops.reduce(
+    (all, stop) => recordAnswer(recordArrival(all, stop.id, via), stop.id, true),
+    visits,
+  )
+
+describe('geo', () => {
+  it('measures distance in metres', () => {
+    // One thousandth of a degree of latitude is about 111 metres everywhere.
+    expect(distance([10, 53.55], [10, 53.551])).toBeCloseTo(111.2, 0)
+    // A degree of longitude shrinks with the cosine of the latitude.
+    expect(distance([10, 53.55], [10.001, 53.55])).toBeCloseTo(66.1, 0)
+  })
+
+  it('finds points along a path', () => {
+    const path: LngLat[] = [
+      [10, 53],
+      [10, 53.1],
+      [10, 53.2],
+    ]
+    expect(pointAlong(path, -1)).toEqual([10, 53])
+    expect(pointAlong(path, 0.75)[1]).toBeCloseTo(53.15, 5)
+    expect(pointAlong(path, 2)).toEqual([10, 53.2])
+    expect(pointAlong([[1, 2]], 0.5)).toEqual([1, 2])
+  })
+
+  it('formats distances', () => {
+    expect(formatDistance(264)).toBe('260 m')
+    expect(formatDistance(3815)).toBe('3.8 km')
+  })
+})
+
+describe('arrival radius', () => {
+  it('allows for poor accuracy, but only up to a point', () => {
+    expect(isAtStop(80, 0)).toBe(true)
+    expect(isAtStop(120, 10)).toBe(false)
+    expect(isAtStop(120, 45)).toBe(true)
+    expect(isAtStop(500, 2000)).toBe(false)
+  })
+})
+
+describe('challenges', () => {
+  it('checks each kind of answer', () => {
+    const base = { prompt: '', explanation: '' }
+    const choice = { ...base, kind: 'choice' as const, options: ['a', 'b'], answer: 1 }
+    expect(isCorrect(choice, 1)).toBe(true)
+    expect(isCorrect(choice, 0)).toBe(false)
+
+    const range = { min: 0, max: 100, step: 1, unit: 'm' }
+    const estimate = { ...base, ...range, kind: 'estimate' as const, answer: 50, tolerance: 5 }
+    expect(isCorrect(estimate, 55)).toBe(true)
+    expect(isCorrect(estimate, 56)).toBe(false)
+
+    const order = { ...base, kind: 'order' as const, hint: '', items: ['a', 'b', 'c'] }
+    expect(isCorrect(order, ['a', 'b', 'c'])).toBe(true)
+    expect(isCorrect(order, ['b', 'a', 'c'])).toBe(false)
+  })
+
+  it('never starts an ordering challenge solved', () => {
+    for (const items of [
+      ['a', 'b'],
+      ['a', 'b', 'c'],
+      ['a', 'b', 'c', 'd'],
+    ]) {
+      expect(scrambled(items)).not.toEqual(items)
+      expect(scrambled(items).toSorted()).toEqual(items)
+    }
+  })
+
+  it('moves items without going out of range', () => {
+    expect(moveItem(['a', 'b', 'c'], 0, 1)).toEqual(['b', 'a', 'c'])
+    expect(moveItem(['a', 'b'], 0, -1)).toEqual(['a', 'b'])
+  })
+})
+
+describe('progress', () => {
+  it('goes from open to arrived to done', () => {
+    let visits: Visits = {}
+    expect(stopStatus(visits, 'rathaus')).toBe('open')
+    visits = recordAnswer(visits, 'rathaus', true)
+    expect(stopStatus(visits, 'rathaus')).toBe('open') // no answers before arriving
+    visits = recordArrival(visits, 'rathaus', 'self')
+    expect(stopStatus(visits, 'rathaus')).toBe('arrived')
+    visits = recordAnswer(visits, 'rathaus', false)
+    visits = recordAnswer(visits, 'rathaus', true)
+    expect(stopStatus(visits, 'rathaus')).toBe('done')
+    expect(visits.rathaus?.wrongAnswers).toBe(1)
+  })
+
+  it('keeps the first arrival', () => {
+    const first = recordArrival({}, 'rathaus', 'gps')
+    expect(recordArrival(first, 'rathaus', 'self')).toBe(first)
+  })
+
+  it('points to the first unsolved stop, even after a skipped one', () => {
+    const second = quest.stops[1]!.id
+    const visits = recordAnswer(recordArrival({}, second, 'self'), second, true)
+    expect(questProgress(quest, visits)).toMatchObject({
+      done: 1,
+      started: true,
+      complete: false,
+      nextStopId: quest.stops[0]!.id,
+    })
+    expect(questProgress(quest, solve(quest, 'self'))).toMatchObject({
+      complete: true,
+      nextStopId: undefined,
+    })
+  })
+})
+
+describe('saved progress', () => {
+  it('survives a round trip', () => {
+    const state = {
+      ...emptyProgress,
+      visits: { real: solve(quest, 'gps'), demo: solve(quest, 'simulated') },
+    }
+    expect(parseProgress(JSON.stringify(state), known)).toEqual(state)
+  })
+
+  it.each([null, '', 'not json', '[]', '{"version":2}', '{"version":1,"visits":3}'])(
+    'falls back to empty for %j',
+    (json) => expect(parseProgress(json, known)).toEqual(emptyProgress),
+  )
+
+  it('drops unknown stops, broken entries and visits filed under the wrong mode', () => {
+    const arrivedAt = new Date().toISOString()
+    const json = JSON.stringify({
+      version: 1,
+      mode: 'real',
+      visits: {
+        real: {
+          rathaus: { via: 'gps', arrivedAt, wrongAnswers: 0 },
+          atlantis: { via: 'gps', arrivedAt, wrongAnswers: 0 },
+          michel: { via: 'gps', arrivedAt: 'yesterday' },
+          chilehaus: { via: 'simulated', arrivedAt, wrongAnswers: 0 },
+        },
+        demo: { davidwache: { via: 'gps', arrivedAt, wrongAnswers: 0 } },
+      },
+    })
+    const { visits } = parseProgress(json, known)
+    expect(Object.keys(visits.real)).toEqual(['rathaus'])
+    expect(visits.demo).toEqual({})
+  })
+})
+
+describe('achievements', () => {
+  it('starts with none', () => {
+    expect(earnedAchievements({}, quests, 'real').size).toBe(0)
+  })
+
+  it('rewards a flawless GPS walk of one quest', () => {
+    expect([...earnedAchievements(solve(quest, 'gps'), quests, 'real')]).toEqual([
+      'first-landfall',
+      'heritage-explorer',
+      'true-bearing',
+      'boots-on-cobbles',
+    ])
+  })
+
+  it('cannot give the GPS achievement for simulated or self-reported visits', () => {
+    const simulated = quests.reduce<Visits>((all, q) => solve(q, 'simulated', all), {})
+    const earned = earnedAchievements(simulated, quests, 'demo')
+    expect(earned.has('full-chart')).toBe(true)
+    expect(earned.has('boots-on-cobbles')).toBe(false)
+    expect(earnedAchievements(solve(quest, 'self'), quests, 'real').has('boots-on-cobbles')).toBe(
+      false,
+    )
+  })
+})
+
+describe('skipped stops', () => {
+  it('close a stop without counting as a first-try answer', () => {
+    const quest = quests[0]!
+    const visits = quest.stops.reduce((all, stop) => recordSkip(all, stop.id), {} as Visits)
+    expect(quest.stops.some((stop) => solvedFirstTry(visits[stop.id]))).toBe(false)
+    expect(earnedAchievements(visits, quests, 'demo').has('true-bearing')).toBe(false)
+  })
+
+  it('never overwrite a stop that was solved by answering', () => {
+    const id = allStops[0]!.id
+    const solved = recordAnswer(recordArrival({}, id, 'simulated'), id, true)
+    expect(recordSkip(solved, id)).toBe(solved)
+  })
+})
