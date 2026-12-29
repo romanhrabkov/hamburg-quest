@@ -26,7 +26,7 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
       className="border-ink bg-water-pale border-y-2 outline-none px-5 py-6 lg:px-7"
     >
       <h2 id="challenge" className="text-xl">
-        The riddle
+        The question
       </h2>
       {!visit ? (
         <p className="mt-2 flex items-center gap-2.5">
@@ -128,14 +128,14 @@ function Choice({
   return (
     <fieldset>
       <legend className="story">{challenge.prompt}</legend>
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
+      <div className="mt-4 grid gap-2.5">
         {challenge.options.map((option, i) => (
           <label
             key={option.label}
-            className="border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex cursor-pointer flex-col border-2 bg-white font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+            className="border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex cursor-pointer items-stretch border-2 bg-white font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
           >
-            <span className="border-ink block border-b-2 bg-white p-2.5">
-              <Picture id={option.picture} className="mx-auto block h-24 w-full" />
+            <span className="border-ink grid w-28 shrink-0 place-items-center border-r-2 bg-white p-2">
+              <Picture id={option.picture} className="block h-18 w-full" />
             </span>
             <span className="flex min-h-12 flex-1 items-center gap-2.5 px-3 py-2 leading-tight">
               <input

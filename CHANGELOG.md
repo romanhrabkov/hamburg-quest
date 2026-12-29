@@ -5,9 +5,9 @@
 ### Added
 
 - Every stop now works the same way: find one detail on the building, solve a riddle about it, get a diary page, and get a hint to the next stop. The next stop's name stays hidden until you reach it.
-- Riddles are answered by looking. You pick one of four drawings, or type a word or number that is written on the spot. They replace the sliders, the timelines and the text quizzes.
+- Questions are answered by looking. They are one plain sentence with three drawn answers, or ask for a word or number to find on the spot. They replace the sliders, the timelines and the text quizzes.
 - Each route has its own invented diary: _The unfinished diary_, _The pilot's apprentice_ and _The roadie's diary_. The six pages hold the lines of a final riddle to put in order and solve. Skipped stops give no page.
-- Every wrong picture has its own nudge, and a detail that is hard to find has two hints.
+- Every wrong answer has its own reply, and a detail that is hard to find has two hints.
 - "Before you go" lists time, battery and water, and comes before the stops until a route is started.
 
 ### Changed

@@ -13,7 +13,7 @@ The three diaries and the people in them are fiction, and the app says so on eve
 
 ## Details at the stops
 
-Each riddle is about something visible on site. **Nobody has checked them on site yet.** Most were checked against photos, mainly on Wikimedia Commons. These come from written descriptions only: the carillon at St. Nikolai, the winches in the Speicherstadt, the course of the path around the bunker and the steel of the palm trees at Park Fiction. A detail can be covered up, moved or restored, so walk the route before relying on them.
+Each riddle is about something visible on site. **Nobody has checked them on site yet.** Most were checked against photos, mainly on Wikimedia Commons. These come from written descriptions only: the glass cabin under the bells at St. Nikolai, the winches in the Speicherstadt, the course of the path around the bunker, the number of figures on Beatles-Platz and the steel of the palm trees at Park Fiction. A detail can be covered up, moved or restored, so walk the route before relying on them.
 
 The plaque at Deichstraße 25 says that the fire of 1842 broke out at No. 42. Other accounts say No. 44. The riddle asks what the plaque says, and the app mentions both.
 

@@ -82,9 +82,11 @@ test('a stop can be solved with the keyboard alone', async ({ page, isMobile }) 
   await tabTo('I’m here, mark as visited', 'button')
   await page.keyboard.press('Enter')
   await expect(page.getByText('You marked this stop as visited')).toBeVisible()
-  await tabTo('Organ pipes', 'radio')
+  await tabTo('For the person who plays the bells', 'radio')
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown')
-  await expect(page.getByRole('radio', { name: 'Bells' })).toBeChecked()
+  await expect(
+    page.getByRole('radio', { name: 'For the person who plays the bells' }),
+  ).toBeChecked()
   await tabTo('Check answer', 'button')
   await page.keyboard.press('Enter')
   await expect(page.getByText('Solved on the first try.')).toBeVisible()

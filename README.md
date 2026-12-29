@@ -24,7 +24,7 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
 - **A lost diary for each route:** find the detail, solve its riddle, get a diary page and a hint to the next stop. The six pages hold the lines of one final riddle. The diaries are invented and labelled as such; the facts at the stops are sourced.
 - **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
 - **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
-- **Riddles you solve by looking:** pick the drawing that matches the building, or type a word or number that is written on it. Every wrong picture has its own nudge.
+- **Questions you answer by looking:** a short, plain question about the thing in front of you, with three drawn answers, or a word or number to find on the spot. Every wrong answer gets its own reply.
 - **Progress** that survives a refresh, eight achievements, and a reset that asks first.
 - **Works offline** after the first complete visit, including the map. This is covered by an automated test.
 - **Falls back gracefully:** blocked location, no WebGL, a failed map download and blocked storage each leave the routes usable.

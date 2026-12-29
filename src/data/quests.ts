@@ -37,29 +37,29 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Stand on Rathausmarkt and find the clock on the tower. Go down the tower from the clock, slowly, until something looks as if it is about to take off.',
-          hint: 'It sits between the clock and the big coat of arms, on top of a small golden oval.',
-          view: 'A dark bronze bird stands on a ledge with its wings wide open. Flames lick up around it. Under it, a golden oval shows the town hall.',
+            'Stand on Rathausmarkt and find the clock on the tower. Go down from the clock until you meet a big dark bird with open wings.',
+          hint: 'It sits between the clock and the big coat of arms. Right under the bird is a small golden oval.',
+          view: 'The bird is a phoenix. The golden oval under it shows a long building with a thin tower, and a ribbon with the word “Resurgam”.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'I burned with this city in 1842, and I got up again. Which one am I?',
+          prompt: 'There is a golden oval under the bird. What is in it?',
           options: [
             {
-              label: 'Swan',
-              picture: 'swan',
-              nudge: 'No flames there. Look at what the creature is standing in.',
+              label: 'A ship in full sail',
+              picture: 'ship',
+              nudge: 'A fair guess in a port, but this one stands on dry land.',
             },
-            { label: 'Phoenix', picture: 'phoenix' },
-            { label: 'Lion', picture: 'lion', nudge: 'This one can fly.' },
             {
-              label: 'Dolphin',
-              picture: 'dolphin',
-              nudge: 'Wrong element. This one has to do with fire.',
+              label: 'The mayor’s crown',
+              picture: 'crown',
+              nudge: 'Hamburg has had many mayors and no crown. Look again.',
             },
+            { label: 'A long building with a tower', picture: 'old-hall' },
           ],
-          answer: 1,
-          explanation: 'The phoenix on the tower is there to remember the Great Fire of May 1842.',
+          answer: 2,
+          explanation:
+            'The ribbon above it says “Resurgam”, Latin for “I shall rise again”. The bird is a phoenix, put there to remember the Great Fire of 1842.',
         },
         sources: [
           wikipedia('Hamburger_Rathaus', 'de'),
@@ -77,30 +77,29 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Stand where the nave used to be and look back at the tower. High up, in its open side, hangs something that belongs in a church tower.',
-          hint: 'Look into the first level of the tower, above the glass cabin.',
-          view: 'Rows of bells of every size hang in the open side of the tower. Below them is a small glass cabin for the person who plays them.',
+            'Stand where the nave used to be and look back at the tower. Rows of bells hang in its open side. Find the small glass cabin below them.',
+          hint: 'Look into the first level of the tower, under the lowest row of bells.',
+          view: 'Below the bells is a glass cabin with a keyboard inside. Cables run from the keyboard up to the 51 bells.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'There are 51 of us, and it takes only one person to play us all. What are we?',
+          prompt: 'What is the glass cabin for?',
           options: [
+            { label: 'For the person who plays the bells', picture: 'bell-player' },
             {
-              label: 'Organ pipes',
-              picture: 'organ',
-              nudge: 'The organ is gone. We hang, we don’t stand.',
+              label: 'For selling tickets',
+              picture: 'ticket',
+              nudge: 'Nobody could reach that ticket window. Look at what hangs above it.',
             },
             {
-              label: 'Flags',
-              picture: 'flag',
-              nudge: 'We make a sound, and we need no wind for it.',
+              label: 'For looking at the harbour',
+              picture: 'telescope',
+              nudge: 'It faces the wrong way. Look at what hangs above it.',
             },
-            { label: 'Lanterns', picture: 'lantern', nudge: 'You hear us before you see us.' },
-            { label: 'Bells', picture: 'bells' },
           ],
-          answer: 3,
+          answer: 0,
           explanation:
-            'The carillon was dedicated in July 1993. The last bell of the old church melted in the bombing of 1943.',
+            'One person plays all 51 bells from a keyboard. The carillon was dedicated in July 1993. The last bell of the old church melted in the bombing of 1943.',
         },
         access: {
           note: 'A lift inside the tower goes to a viewing platform at about 75 metres.',
@@ -129,7 +128,7 @@ export const questContent: QuestContent[] = [
         challenge: {
           kind: 'read',
           prompt:
-            'The inn has the name, but the fire did not start here. Read the plaque. In which house number did it break out?',
+            'The house is called “where the fire began”, but the plaque tells a different story. In which house number did the fire break out?',
           label: 'House number',
           accepted: ['42'],
           numeric: true,
@@ -156,31 +155,29 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Pick a warehouse and follow its column of loading doors, floor by floor, up to the gable. Under a little roof at the very top, something is waiting for work.',
-          hint: 'Stay on the bridge or across the street and look at the highest point of the facade.',
-          view: 'Above the top door a small copper roof sticks out from the wall. Beneath it is the end of a winch.',
+            'Stop on a bridge and look at one warehouse from the ground to the gable. There is a door on every floor, one above the other, and no stairs or balcony outside.',
+          hint: 'Look for a column of doors in the middle of a facade, with a little roof at the very top.',
+          view: 'The doors sit exactly above each other. Under a small copper roof at the very top is the end of a winch.',
         },
         challenge: {
           kind: 'choice',
-          prompt:
-            'I carried every sack to every floor and never took the stairs. What hangs from me?',
+          prompt: 'Who used the doors on the upper floors?',
           options: [
-            { label: 'A hook', picture: 'hook' },
-            { label: 'A lantern', picture: 'lantern', nudge: 'I lift, I don’t light.' },
             {
-              label: 'An anchor',
-              picture: 'anchor',
-              nudge: 'Close to the water, but I pull things up, not down.',
+              label: 'Workers in a hurry to get home',
+              picture: 'swimmer',
+              nudge: 'It is a long way down, and the canal is cold.',
             },
+            { label: 'Sacks of coffee', picture: 'hook' },
             {
-              label: 'A bell',
-              picture: 'bells',
-              nudge: 'I never made much noise. I had sacks to move.',
+              label: 'Seagulls, for their coffee break',
+              picture: 'gull',
+              nudge: 'Close. The coffee part is right.',
             },
           ],
-          answer: 0,
+          answer: 1,
           explanation:
-            'Goods were hoisted from boats on one side and carts on the other, straight to the right floor.',
+            'A winch under the little roof lifted the goods from boats and carts straight to the right floor.',
         },
         sources: [
           wikipedia('Speicherstadt'),
@@ -197,40 +194,36 @@ export const questContent: QuestContent[] = [
       {
         id: 'wasserschloss',
         name: 'Wasserschloss',
-        tagline: 'The little castle where two canals meet',
+        tagline: 'The little castle among the warehouses',
         story: [
           'Between the towering warehouses stands one building on a scale for people. The Wasserschloss, or water castle, went up between 1905 and 1907 with workshops and rooms for harbour workers.',
           'It was the only place in the warehouse district where anyone was allowed to live.',
         ],
         detail: {
           where:
-            'Stand on Poggenmühlenbrücke and look at the little castle. Then look at the water to its left, and the water to its right.',
-          hint: 'Imagine you are a gull right above the building. What does the water do when it reaches it?',
-          view: 'The building stands on a point of land. The canal comes towards you from both sides of it and joins in front of the bridge.',
+            'Stand on Poggenmühlenbrücke and look at the little castle. Then look at the water on its left and the water on its right.',
+          hint: 'Imagine you are a seagull right above the building. Where does the water go when it reaches it?',
+          view: 'The building stands on a point of land. The canal splits in front of it and goes past on both sides.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'Draw me as a gull would see me. Which plan is right?',
+          prompt: 'What does the castle look like to a seagull?',
           options: [
             {
-              label: 'The canal runs past',
-              picture: 'canal-straight',
-              nudge: 'There is water on more than one side.',
+              label: 'It has a moat all around, for the dragon',
+              picture: 'canal-moat',
+              nudge: 'No dragon, and no water at the back either.',
             },
+            { label: 'It stands on the tip where the water splits', picture: 'canal-fork' },
             {
-              label: 'The canal stops here',
+              label: 'The canal ends at its front door',
               picture: 'canal-end',
               nudge: 'A boat could get past, on either side.',
             },
-            { label: 'Two canals meet here', picture: 'canal-fork' },
-            {
-              label: 'Water all around',
-              picture: 'canal-moat',
-              nudge: 'Nearly, but you can walk in from behind without a bridge.',
-            },
           ],
-          answer: 2,
-          explanation: 'The castle stands on the tip between two canals.',
+          answer: 1,
+          explanation:
+            'The castle stands on the tip between two canals. People could live here, and nowhere else in the warehouse district.',
         },
         sources: [
           {
@@ -253,26 +246,29 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Find the sharp eastern corner, where the building turns into the bow of a ship. Every ship needs a figurehead, so look for the one here.',
-          hint: 'It sits right at the tip. Follow the edge of the corner with your eyes.',
-          view: 'A heavy dark bird with a hooked beak sits at the point of the building, like the figurehead of a ship.',
+            'Find the sharp eastern corner, where the building turns into the bow of a ship. A dark creature sits right at the tip.',
+          hint: 'Follow the edge of the corner with your eyes, above the ground floor.',
+          view: 'A heavy dark bird with a hooked beak and a thick collar sits at the point of the building.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'I came from the Andes and I lead a ship that never sails. Which one am I?',
+          prompt: 'Who is on lookout at the bow?',
           options: [
-            { label: 'Seahorse', picture: 'seahorse', nudge: 'I have never been in the water.' },
-            { label: 'Condor', picture: 'condor' },
-            { label: 'Lion', picture: 'lion', nudge: 'I have a beak.' },
             {
-              label: 'Dolphin',
-              picture: 'dolphin',
-              nudge: 'A good figurehead for most ships, but I live in the mountains.',
+              label: 'A pigeon that ate too much',
+              picture: 'pigeon',
+              nudge: 'Plenty of those down here. The one up there has a hooked beak.',
             },
+            {
+              label: 'A seagull waiting for chips',
+              picture: 'gull',
+              nudge: 'It has been waiting since 1924. Look at the beak again.',
+            },
+            { label: 'A condor from the Andes', picture: 'condor' },
           ],
-          answer: 1,
+          answer: 2,
           explanation:
-            'The Andean condor is the heraldic bird of Chile, the country that paid for the building.',
+            'The condor is the heraldic bird of Chile. The man who paid for the building made his money there.',
         },
         sources: [
           {
@@ -297,7 +293,7 @@ export const questContent: QuestContent[] = [
       {
         id: 'elbphilharmonie',
         name: 'Elbphilharmonie',
-        tagline: 'A glass wave on a brick warehouse',
+        tagline: 'A concert hall on top of a warehouse',
         story: [
           'The brick base is Kaispeicher A, a warehouse from the 1960s. The Swiss architects Herzog & de Meuron kept its walls and set a concert hall on top, wrapped in 1,100 glass elements, many of them curved.',
           'The first stone was laid in April 2007. The opening concert came almost ten years later, on 11 January 2017.',
@@ -310,28 +306,23 @@ export const questContent: QuestContent[] = [
         },
         challenge: {
           kind: 'choice',
-          prompt: 'Trace the edge of the roof against the sky. Which line did your finger draw?',
+          prompt: 'What did your finger just draw?',
           options: [
-            {
-              label: 'Saw teeth',
-              picture: 'roof-saw',
-              nudge: 'Too straight. Your finger should have moved in curves.',
-            },
-            {
-              label: 'Steps',
-              picture: 'roof-steps',
-              nudge: 'No corners up there. Try again, more slowly.',
-            },
             { label: 'Waves', picture: 'roof-waves' },
             {
-              label: 'A dome',
-              picture: 'roof-dome',
-              nudge: 'More than one high point. Count the peaks.',
+              label: 'A saw that a builder forgot',
+              picture: 'roof-saw',
+              nudge: 'They took ten years, but they did collect their tools. Look for curves.',
+            },
+            {
+              label: 'Stairs for very tall people',
+              picture: 'roof-steps',
+              nudge: 'No steps up there. Try again, more slowly.',
             },
           ],
-          answer: 2,
+          answer: 0,
           explanation:
-            'People see waves in it, or sails. The brick below is an old warehouse with a flat top.',
+            'Some people see waves, others see sails. The brick below is an old warehouse with a flat top.',
         },
         access: {
           note: 'Wheelchair users can reach the Plaza with the “B” lifts at the Elbphilharmonie Shop entrance.',
@@ -359,29 +350,29 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Go to the main door under the tower. Above it somebody with wings and a long lance has just won a fight.',
-          hint: 'It is the green bronze group over the west door. Look at what the feet are standing on.',
-          view: 'The archangel Michael raises his lance. Under his feet a horned figure lies on its back.',
+            'Go to the main door under the tower. Above it stands an angel with a long lance. Somebody is lying under the angel’s feet.',
+          hint: 'It is the green bronze group over the west door. Look at the head and the wings of the one below.',
+          view: 'The archangel Michael raises his lance. Under his feet lies a figure with horns and pointed wings.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'The winner is easy to spot. Who lost?',
+          prompt: 'Who is lying there?',
           options: [
+            {
+              label: 'A sailor who overslept',
+              picture: 'boy',
+              nudge: 'Sailors don’t have wings like that.',
+            },
             { label: 'The devil', picture: 'devil' },
             {
-              label: 'A king',
-              picture: 'crown',
-              nudge: 'No crown down there. Look at the head again.',
-            },
-            { label: 'A lion', picture: 'lion', nudge: 'It has horns, not a mane.' },
-            {
-              label: 'A sea monster',
-              picture: 'seahorse',
-              nudge: 'This fight took place on land. Or a good deal lower.',
+              label: 'The tower trumpeter, out of breath',
+              picture: 'trumpet',
+              nudge: 'A trumpeter does play up on the tower every day, but not lying down.',
             },
           ],
-          answer: 0,
-          explanation: 'The church is named after the archangel, who is shown defeating Satan.',
+          answer: 1,
+          explanation:
+            'The church is named after the archangel Michael, who is shown defeating the devil.',
         },
         access: {
           note: 'There is a lift to the viewing platform, but reaching it takes 52 steps on foot.',
@@ -399,26 +390,29 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Stand on the quay at the front of the ship and look up at the bow, just under the long spar. Somebody is leaning out over the water.',
-          hint: 'The figure is painted white and looks straight ahead, past the ship’s name.',
-          view: 'A round-cheeked child in a sailor suit and a cap leans forward from the bow.',
+            'Stand on the quay at the front of the ship and look up at the bow. A white boy leans out over the water under the long spar. Look at the top of his head.',
+          hint: 'He is the figurehead, just in front of the ship’s name.',
+          view: 'The boy has curls, round cheeks and a dark sailor’s cap with a chequered band.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'Most ships chose somebody frightening or beautiful. Who leads this one?',
+          prompt: 'What is he wearing on his head?',
           options: [
             {
-              label: 'A mermaid',
-              picture: 'mermaid',
-              nudge: 'Look at the clothes. And there are legs.',
+              label: 'A crown. It is his ship, after all',
+              picture: 'crown',
+              nudge: 'It was named after him, but he was never that grand.',
             },
-            { label: 'A sea eagle', picture: 'condor', nudge: 'No wings. Look for a cap.' },
-            { label: 'A lion', picture: 'lion', nudge: 'Much less dangerous.' },
-            { label: 'A boy in a sailor suit', picture: 'boy' },
+            {
+              label: 'A seagull that likes the view',
+              picture: 'gull',
+              nudge: 'Possible, if you are lucky. What is under the seagull?',
+            },
+            { label: 'A cap with a chequered band', picture: 'cap' },
           ],
-          answer: 3,
+          answer: 2,
           explanation:
-            'He is Rickmer, the shipyard owner’s grandson. The ship was named after him.',
+            'The boy is Rickmer, the shipyard owner’s grandson. The ship is named after him.',
         },
         sources: [
           {
@@ -449,13 +443,13 @@ export const questContent: QuestContent[] = [
         challenge: {
           kind: 'read',
           prompt:
-            'The stone warns you about somebody. “Watch out when the Blanke … comes.” What is his first name?',
+            'The stone says: watch out when the Blanke … comes. Who should you watch out for?',
           label: 'Name on the stone',
-          accepted: ['Hans'],
+          accepted: ['Hans', 'Blanke Hans', 'Blanker Hans'],
           numeric: false,
           nudge: 'That is not what the stone says. It is a short name, right after “Blanke”.',
           explanation:
-            'Blanke Hans is an old name for the North Sea in a storm surge. The gauge on the other side of the tower shows how high the water is today.',
+            'Blanke Hans is not a person. It is an old name for the North Sea in a storm surge. The gauge on the other side of the tower shows how high the water is today.',
         },
         sources: [wikipedia('Blanker_Hans', 'de'), wikipedia('St._Pauli-Landungsbrücken', 'de')],
       },
@@ -476,7 +470,7 @@ export const questContent: QuestContent[] = [
         challenge: {
           kind: 'read',
           prompt:
-            'You are standing under a river. How many metres below high water, according to the sign?',
+            'There is a river above your head. How many metres below high water are you, according to the sign?',
           label: 'Metres',
           accepted: ['21'],
           numeric: true,
@@ -509,33 +503,27 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Stand on the river side and find the middle door, right under the dome. Above it is the biggest window of the hall.',
-          hint: 'Step back towards the water. The window fills the gable and has wheels of glass in it.',
-          view: 'A wide window sits in the gable above the door. Its bottom edge is straight, its top is one big curve, and round wheels are set into it.',
+            'Stand on the river side and find the middle door, right under the dome. Look at the big window above it.',
+          hint: 'Step back towards the water until you see the whole window.',
+          view: 'The window has a straight bottom edge and one big curve on top. Round wheels of glass are set into it.',
         },
         challenge: {
           kind: 'choice',
-          prompt:
-            'The hall was built for fish, but it dressed up like a church. Which window did it put over the door?',
+          prompt: 'What shape is the window?',
           options: [
+            { label: 'A half circle, like a slice of lemon', picture: 'window-half' },
             {
-              label: 'Pointed',
-              picture: 'window-pointed',
-              nudge: 'That would be a real church. This one has no point.',
-            },
-            { label: 'A half circle', picture: 'window-half' },
-            {
-              label: 'Square',
-              picture: 'window-square',
-              nudge: 'Only the lower edge is straight.',
-            },
-            {
-              label: 'A full circle',
+              label: 'A round porthole',
               picture: 'window-round',
-              nudge: 'There are circles in it, but look at the whole outline.',
+              nudge: 'There are circles inside it, but look at the whole outline.',
+            },
+            {
+              label: 'A pointed church window',
+              picture: 'window-pointed',
+              nudge: 'People did come here early on Sundays, but not to pray.',
             },
           ],
-          answer: 1,
+          answer: 0,
           explanation:
             'The window decoration was rebuilt from old black and white photographs in the restoration.',
         },
@@ -570,24 +558,27 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Find the lake in the Japanese garden. A small house stands on its bank, with a wooden deck over the water.',
-          hint: 'It is the tea house, right by the water.',
-          view: 'The tea house has white walls and dark wood. Its roof is thick, grey-brown and soft at the edges, like a hat pulled down low.',
+            'Find the lake in the Japanese garden. A small tea house stands on its bank. Look at the roof.',
+          hint: 'It has white walls, dark wood and a deck over the water.',
+          view: 'The roof is one thick, grey-brown layer, soft at the edges, like a hat pulled down low. It is thatch.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'No tiles and no copper on this one. Which roof is it?',
+          prompt: 'What is the roof made of?',
           options: [
-            { label: 'Thatch', picture: 'house-thatch' },
             {
-              label: 'Stacked roofs',
-              picture: 'house-pagoda',
-              nudge: 'Only one roof here, and a humble one.',
+              label: 'Drumsticks that fell off the stage',
+              picture: 'drumsticks',
+              nudge: 'Close, but thinner, and from a lake instead of a band.',
             },
-            { label: 'An onion dome', picture: 'house-onion', nudge: 'Wrong end of the map.' },
-            { label: 'A flat roof', picture: 'house-flat', nudge: 'Rain has to run off this one.' },
+            {
+              label: 'Red tiles, in three layers',
+              picture: 'house-pagoda',
+              nudge: 'You are thinking of a pagoda. This roof is simpler.',
+            },
+            { label: 'Reeds, tied into a thick layer', picture: 'house-thatch' },
           ],
-          answer: 0,
+          answer: 2,
           explanation: 'The tea house has stood by the lake since 1990.',
         },
         sources: [
@@ -609,7 +600,7 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Look at the concrete from the street, then look for the green line that leads to the garden on top.',
+            'Look at the concrete from the street and find the planted path that leads to the garden on top.',
           hint: 'It starts near the ground, and you will not see all of it from one side.',
           view: 'A planted path hangs on the outside of the building. It climbs along one wall, turns the corner and goes on along the next.',
         },
@@ -618,23 +609,18 @@ export const questContent: QuestContent[] = [
           prompt: 'How does the path get to the roof?',
           options: [
             {
-              label: 'Straight up a ladder',
+              label: 'Straight up one wall, like a ladder',
               picture: 'path-ladder',
-              nudge: 'People walk up here, quite slowly.',
+              nudge: 'People walk up here, quite slowly. Follow the plants.',
             },
+            { label: 'Around the outside of the building', picture: 'path-around' },
             {
-              label: 'In a glass lift',
-              picture: 'path-lift',
-              nudge: 'Look for something with plants on it.',
-            },
-            { label: 'Around the outside', picture: 'path-around' },
-            {
-              label: 'Up one long ramp',
+              label: 'On one long ramp from the park',
               picture: 'path-ramp',
-              nudge: 'It does climb, but it does not leave the building.',
+              nudge: 'It never leaves the building. Follow the plants.',
             },
           ],
-          answer: 2,
+          answer: 1,
           explanation:
             'It is called the Bergpfad, the mountain path. The walls behind it were built by forced labourers in 1942.',
         },
@@ -650,21 +636,27 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Find the framed ceramic panel on the brick wall with the word “POLIZEI WACHE” under it. Two animals are holding a shield.',
-          hint: 'Look at the shield itself, not at the animals or the helmet above it.',
-          view: 'On the shield is a wall with three towers and a gate, the arms of Hamburg.',
+            'Find the framed ceramic panel on the brick wall with the words “POLIZEI WACHE” under it. Two animals are holding a shield.',
+          hint: 'Look at the shield itself, below the helmet and between the animals.',
+          view: 'On the shield is a wall with three towers and a gate.',
         },
         challenge: {
           kind: 'choice',
-          prompt:
-            'Every police station here works for the same boss. What is on the boss’s shield?',
+          prompt: 'What are they guarding on the shield?',
           options: [
-            { label: 'A ship', picture: 'ship', nudge: 'You would think so in a port, but no.' },
-            { label: 'A key', picture: 'key', nudge: 'The gate is there. The key is not.' },
-            { label: 'An anchor', picture: 'anchor', nudge: 'Look for something built of stone.' },
-            { label: 'A castle', picture: 'castle' },
+            {
+              label: 'Three beers, taken as evidence',
+              picture: 'beer',
+              nudge: 'Somebody drank the evidence. What is built of stone?',
+            },
+            { label: 'A castle with three towers', picture: 'castle' },
+            {
+              label: 'The crown of the king of the Reeperbahn',
+              picture: 'crown',
+              nudge: 'He must have taken it home. What is built of stone?',
+            },
           ],
-          answer: 3,
+          answer: 1,
           explanation:
             'The castle is the coat of arms of Hamburg. The ceramics are by Richard Kuöhl.',
         },
@@ -680,40 +672,28 @@ export const questContent: QuestContent[] = [
       {
         id: 'beatles-platz',
         name: 'Beatles-Platz',
-        tagline: 'Five steel outlines at the corner of Große Freiheit',
+        tagline: 'A steel band at the corner of Große Freiheit',
         story: [
           'The Beatles came to Hamburg in August 1960 and played here on and off until the end of 1962. In one stretch at the Top Ten Club they were on stage for 92 nights in a row.',
-          'The square opened in 2008, on an idea from a local radio station. Its stainless steel outlines show five musicians, as the band was when it arrived.',
+          'The square opened in 2008, on an idea from a local radio station. Its stainless steel outlines show the band as it was when it arrived.',
         ],
         detail: {
           where:
-            'Stand in the middle of the square, next to the steel figures, and turn around once. Look at the ground, not at the band.',
-          hint: 'The paving is dark and round, and there are rings and song titles in it.',
-          view: 'Dark paving fills a circle 29 metres wide. Song titles are engraved in it, and the steel band stands at its edge.',
+            'The square is a giant record, and a steel band is standing on its edge. Walk around the figures.',
+          hint: 'You can look right through them: only their outlines are made of steel. One stands a little apart.',
+          view: 'Four steel outlines stand together, and a fifth stands a little apart.',
         },
         challenge: {
-          kind: 'choice',
-          prompt: 'You are standing on a picture. Of what?',
-          options: [
-            {
-              label: 'A coin',
-              picture: 'coin',
-              nudge: 'Musicians rarely see that much money. Think of what they made.',
-            },
-            { label: 'A record', picture: 'record' },
-            {
-              label: 'A clock',
-              picture: 'clock',
-              nudge: 'It turns, but it does not tell the time.',
-            },
-            {
-              label: 'A compass',
-              picture: 'compass',
-              nudge: 'It turns, but it will not take you home.',
-            },
-          ],
-          answer: 1,
-          explanation: 'The whole square is a record, and you were the needle.',
+          kind: 'read',
+          prompt:
+            'Everybody knows how many Beatles there were. Count the ones here anyway. How many are there?',
+          label: 'Steel musicians',
+          accepted: ['5', 'five'],
+          numeric: true,
+          nudge:
+            'That may be what everybody says. Count again, and look for somebody standing apart.',
+          explanation:
+            'There were five when they came to Hamburg. The one standing apart is Stuart Sutcliffe.',
         },
         sources: [wikipedia('Beatles-Platz', 'de'), wikipedia('The_Beatles_in_Hamburg')],
       },
@@ -727,20 +707,27 @@ export const questContent: QuestContent[] = [
         ],
         detail: {
           where:
-            'Go into the courtyard at Große Freiheit 39 and find the black stone with the club’s name. Something is drawn right under it.',
-          hint: 'The stone leans against a brick wall in the back yard. The drawing is in gold lines.',
-          view: '“Star-Club” is written at the top with a star. Below it, drawn in thin gold lines, is an electric guitar. Then come the names.',
+            'Go into the courtyard at Große Freiheit 39 and find the black stone with the club’s name. Something is drawn in gold under it.',
+          hint: 'The stone leans against a brick wall in the back yard.',
+          view: '“Star-Club” is written at the top with a star. Below it, in thin gold lines, is an electric guitar. Then come the names of the acts.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'Many bands, many instruments. Which one did they put on the stone?',
+          prompt: 'What is drawn on the stone?',
           options: [
-            { label: 'A microphone', picture: 'microphone', nudge: 'This one has strings.' },
-            { label: 'A saxophone', picture: 'saxophone', nudge: 'You don’t blow into this one.' },
             { label: 'An electric guitar', picture: 'guitar' },
-            { label: 'A trumpet', picture: 'trumpet', nudge: 'The neck is much longer.' },
+            {
+              label: 'The bill for the last round',
+              picture: 'coin',
+              nudge: 'That one is still open. Look for strings.',
+            },
+            {
+              label: 'A saxophone',
+              picture: 'saxophone',
+              nudge: 'Good idea, wrong instrument. This one has strings.',
+            },
           ],
-          answer: 2,
+          answer: 0,
           explanation: 'The names under the guitar are the acts that played here.',
         },
         sources: [
@@ -758,23 +745,29 @@ export const questContent: QuestContent[] = [
           'The project was shown at documenta 11 in Kassel in 2002, before the park existed. It was built between 2003 and 2005.',
         ],
         detail: {
-          where:
-            'Look for the trees that are green all year and never grow a centimetre. Knock on one.',
-          hint: 'They stand on their own little island, and they sound like metal.',
-          view: 'Three tall trees with long, curved leaves stand above the harbour. Trunk and leaves are painted steel.',
+          where: 'Find the palm trees above the harbour. Go up to one and knock on it.',
+          hint: 'They stand on their own little island in the park.',
+          view: 'It sounds like metal. The trunk and the long, curved leaves are painted steel.',
         },
         challenge: {
           kind: 'choice',
-          prompt: 'What did the neighbours plant that no gardener could?',
+          prompt: 'What are the palms made of?',
           options: [
-            { label: 'Firs', picture: 'fir', nudge: 'Too northern. Think of a holiday.' },
-            { label: 'Palm trees', picture: 'palm' },
-            { label: 'Cacti', picture: 'cactus', nudge: 'Right climate, wrong plant.' },
-            { label: 'Oaks', picture: 'oak', nudge: 'Too heavy, and too real.' },
+            {
+              label: 'Wood, like any decent palm',
+              picture: 'log',
+              nudge: 'In a Hamburg winter? Knock again.',
+            },
+            {
+              label: 'Plastic, blown up for the summer',
+              picture: 'beach-ball',
+              nudge: 'They stay up all year. Knock again.',
+            },
+            { label: 'Steel', picture: 'steel' },
           ],
-          answer: 1,
+          answer: 2,
           explanation:
-            'The three palms are made of steel. The waves in the lawn next to them are a flying carpet.',
+            'A real palm would not last long up here. The waves in the lawn next to them are a flying carpet.',
         },
         sources: [
           {

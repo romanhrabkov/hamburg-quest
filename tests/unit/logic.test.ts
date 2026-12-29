@@ -66,8 +66,8 @@ describe('challenges', () => {
 
   it('checks a chosen picture', () => {
     const options = [
-      { label: 'a', picture: 'lion' as const },
-      { label: 'b', picture: 'phoenix' as const },
+      { label: 'a', picture: 'gull' as const },
+      { label: 'b', picture: 'condor' as const },
     ]
     const choice = { ...base, kind: 'choice' as const, options, answer: 1 }
     expect(isCorrect(choice, 1)).toBe(true)

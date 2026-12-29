@@ -40,8 +40,8 @@ describe('quest content', () => {
         return
       }
       const right = challenge.options[challenge.answer]!
-      expect(new Set(challenge.options.map((option) => option.label)).size).toBe(4)
-      expect(new Set(challenge.options.map((option) => option.picture)).size).toBe(4)
+      expect(new Set(challenge.options.map((option) => option.label)).size).toBe(3)
+      expect(new Set(challenge.options.map((option) => option.picture)).size).toBe(3)
       for (const option of challenge.options) {
         expect(pictureIds).toContain(option.picture)
         expect(Boolean(option.nudge)).toBe(option !== right)

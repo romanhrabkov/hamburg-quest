@@ -39,101 +39,12 @@ const windowIn = (d: string, bars: string) => (
     <path d={bars} {...stroke} strokeWidth="2" />
   </>
 )
-const trunk = <path d="M45 44h6v22h-6z" fill={ink.brickDark} />
-
 const drawings = {
-  phoenix: (
-    <>
-      <path
-        d="M22 66q-6-12 4-20 1 7 6 8 0-10 8-14 0 9 8 12 5-5 6-12 8 5 7 14 5-2 6-8 9 9 3 20z"
-        fill={ink.brickLight}
-        {...outline}
-      />
-      <path
-        d="M48 52Q38 44 40 32 24 34 12 12q14 6 28 10 2-8 8-12l8-2-4 6q5 3 4 8 14-4 28-10-12 22-28 20 2 12-8 20z"
-        fill={ink.sootDark}
-      />
-    </>
-  ),
-  swan: (
-    <>
-      <path d="M8 58h80v8H8z" fill={ink.water} />
-      <path
-        d="M24 58q-8-12 0-18V22q0-10 9-10 8 0 9 8l-6 1q-1-3-3-3-3 0-3 5v14q18-10 46-3-4 24-26 24z"
-        fill={white}
-        {...outline}
-      />
-      <path d="m41 17 10 5-9 2z" fill={ink.brickLight} />
-    </>
-  ),
-  lion: (
-    <>
-      <path d="M44 40h30q6 2 6 10v16h-8V54H54v12h-8zM76 44q12-2 8-16" fill={ink.sky} {...outline} />
-      <circle cx="34" cy="32" r="20" fill={ink.brickLight} {...outline} />
-      <circle cx="33" cy="33" r="12" fill={ink.sky} />
-      <path d="M28 30v1M38 30v1M33 36v3M28 41q5 3 10 0" {...stroke} strokeWidth="2.5" />
-    </>
-  ),
-  dolphin: (
-    <>
-      <path
-        d="M10 40q14-24 44-20l10-8-1 11q18 9 16 28l9 8-20 1q3-16-14-21-20-4-30 5-8 1-14-4z"
-        fill={ink.water}
-        {...outline}
-      />
-      <circle cx="28" cy="34" r="2" fill={line} />
-    </>
-  ),
-  bells: (
-    <>
-      <path d="M8 8h80v6H8z" fill={ink.brickDark} />
-      <path d="M22 14v6M50 14v6M76 14v6" {...stroke} />
-      <path d="M12 46q4-4 4-14 0-12 8-12t8 12q0 10 4 14z" fill={ink.sky} {...outline} />
-      <path d="M36 58q5-6 5-20 0-18 10-18t10 18q0 14 5 20z" fill={ink.sky} {...outline} />
-      <path d="M67 40q3-3 3-11 0-9 6-9t6 9q0 8 3 11z" fill={ink.sky} {...outline} />
-      <path d="M24 47v3M51 59v4M76 41v3" {...stroke} strokeWidth="5" />
-    </>
-  ),
-  lantern: (
-    <>
-      <path d="M48 4v10" {...stroke} />
-      <path d="M34 22 48 12l14 10z" fill={ink.sootDark} {...outline} />
-      <path d="M36 22h24l-4 34H40z" fill={ink.skyPale} {...outline} />
-      <path d="M48 32q7 8 0 14-7-6 0-14z" fill={ink.brickLight} />
-      <path d="M36 56h24v6H36z" fill={ink.sootDark} />
-    </>
-  ),
-  flag: (
-    <>
-      <path d="M26 6v60" {...stroke} strokeWidth="4" />
-      <path d="M28 10q16-6 26 2t26 0v30q-14 8-26 0t-26 2z" fill={ink.brickLight} {...outline} />
-    </>
-  ),
-  organ: (
-    <>
-      <path
-        d="M18 28h9v26h-9zM31 18h9v36h-9zM44 8h9v46h-9zM57 18h9v36h-9zM70 28h9v26h-9z"
-        fill={ink.steel}
-        {...outline}
-      />
-      <path d="M12 54h72v12H12z" fill={ink.brickDark} />
-    </>
-  ),
   hook: (
     <>
       <path d="M30 4h36v8H30z" fill={ink.copper} {...outline} />
       <circle cx="48" cy="20" r="7" fill={ink.steel} {...outline} />
       <path d="M48 27v13q11 2 11 12a11 11 0 0 1-22 0" {...stroke} strokeWidth="5" />
-    </>
-  ),
-  anchor: (
-    <>
-      <circle cx="48" cy="12" r="6" {...stroke} strokeWidth="4" />
-      <path
-        d="M48 18v44M34 28h28M22 42q2 20 26 20t26-20M22 42l-5 8M22 42l8 5M74 42l5 8M74 42l-8 5"
-        {...stroke}
-        strokeWidth="5"
-      />
     </>
   ),
   'canal-fork': canal(
@@ -143,12 +54,6 @@ const drawings = {
         fill={ink.water}
       />
       <path d="M72 36 96 10v52z" fill={ink.copper} {...outline} />
-    </>,
-  ),
-  'canal-straight': canal(
-    <>
-      <path d="M0 36h96v24H0z" fill={ink.water} />
-      <path d="M34 10h28v22H34z" fill={ink.copper} {...outline} />
     </>,
   ),
   'canal-end': canal(
@@ -173,19 +78,8 @@ const drawings = {
       <path d="M39 24q8 5 16 1l-1 5q-7 3-14 0z" fill={white} />
     </>
   ),
-  seahorse: (
-    <>
-      <path
-        d="M36 18q2-10 12-10 12 1 13 14 1 8-4 13 8 8 3 18-5 11-15 11-10-1-9-9 1-6 7-5 5 1 3 6 6-1 5-7-1-5-8-9-9-7-3-18l2-4-14 5-1-4z"
-        fill={ink.brickLight}
-        {...outline}
-      />
-      <circle cx="46" cy="17" r="2" fill={line} />
-    </>
-  ),
   'roof-waves': roofline('M14 46V22Q24 34 34 20 46 32 56 14 68 26 82 6v40z'),
   'roof-saw': roofline('M14 46V26l17-14v14l17-14v14l17-14v14l17-14v34z'),
-  'roof-dome': roofline('M14 46V36h10q2-28 24-28t24 28h10v10z'),
   'roof-steps': roofline('M14 46V36h14V26h14V14h12v12h14v10h14v10z'),
   devil: (
     <>
@@ -220,20 +114,11 @@ const drawings = {
       <path d="M43 34v1M53 34v1M43 42q5 3 10 0" {...stroke} strokeWidth="2.5" />
     </>
   ),
-  mermaid: (
-    <>
-      <path d="M36 14q0-10 11-10t11 11l5 25H32z" fill={ink.brickLight} {...outline} />
-      <circle cx="47" cy="16" r="7" fill={ink.stone} />
-      <path d="M40 26h14l2 16H38z" fill={ink.stone} />
-      <path d="M38 40h18q3 16 18 14l10-8-2 18-14-4q-22 4-30-20z" fill={ink.copper} {...outline} />
-    </>
-  ),
   'window-half': windowIn(
     'M18 52a30 30 0 0 1 60 0z',
     'M34 52a14 14 0 0 1 28 0M48 38V22M36 43 25 32M60 43l11-11',
   ),
   'window-pointed': windowIn('M32 60V34q2-18 16-26 14 8 16 26v26z', 'M48 8v52M32 38h32'),
-  'window-square': windowIn('M26 14h44v44H26z', 'M48 14v44M26 36h44'),
   'window-round': windowIn('M48 10a26 26 0 1 1 0 52 26 26 0 1 1 0-52z', 'M48 10v52M22 36h52'),
   'house-thatch': house(
     <>
@@ -248,10 +133,6 @@ const drawings = {
       {...outline}
     />,
   ),
-  'house-onion': house(
-    <path d="M30 42q-10-14 4-22Q46 14 48 3q2 11 14 17 14 8 4 22z" fill={ink.copper} {...outline} />,
-  ),
-  'house-flat': house(<path d="M18 34h60v8H18z" fill={ink.steel} {...outline} />),
   'path-around': bunker(
     <path
       d="M14 62 82 50M82 50 14 40M14 40 82 29M82 29 60 20"
@@ -262,12 +143,6 @@ const drawings = {
   ),
   'path-ladder': bunker(
     <path d="M42 66V22M54 66V22M42 58h12M42 48h12M42 38h12M42 28h12" {...stroke} />,
-  ),
-  'path-lift': bunker(
-    <>
-      <path d="M72 10h14v56H72z" fill={ink.glass} {...outline} />
-      <path d="M74 34h10v14H74z" fill={ink.sootDark} />
-    </>,
   ),
   'path-ramp': bunker(<path d="M72 22 94 66H72z" fill={ink.steel} {...outline} />),
   castle: (
@@ -281,38 +156,11 @@ const drawings = {
       <path d="M48 5v8M44 9h8" {...stroke} strokeWidth="2.5" />
     </>
   ),
-  key: (
-    <>
-      <circle cx="26" cy="36" r="13" {...stroke} strokeWidth="6" />
-      <path d="M40 36h42M70 36v13M80 36v10" {...stroke} strokeWidth="6" />
-    </>
-  ),
-  record: (
-    <>
-      <circle cx="48" cy="36" r="31" fill={ink.sootDark} />
-      <circle cx="48" cy="36" r="24" {...stroke} stroke={ink.soot} strokeWidth="2" />
-      <circle cx="48" cy="36" r="17" {...stroke} stroke={ink.soot} strokeWidth="2" />
-      <circle cx="48" cy="36" r="10" fill={ink.brickLight} />
-      <circle cx="48" cy="36" r="2" fill={white} />
-    </>
-  ),
   coin: (
     <>
       <circle cx="48" cy="36" r="30" fill={ink.sky} {...outline} />
       <circle cx="48" cy="36" r="23" {...stroke} strokeWidth="2" />
       <path d="M44 28l6-5v26M43 49h14" {...stroke} strokeWidth="4" />
-    </>
-  ),
-  clock: (
-    <>
-      <circle cx="48" cy="36" r="30" fill={white} {...outline} strokeWidth="4" />
-      <path d="M48 18v18l12 8M48 9v4M48 59v4M21 36h4M71 36h4" {...stroke} />
-    </>
-  ),
-  compass: (
-    <>
-      <circle cx="48" cy="36" r="30" fill={white} {...outline} />
-      <path d="m48 8 7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill={ink.magenta} />
     </>
   ),
   guitar: (
@@ -325,13 +173,6 @@ const drawings = {
         {...outline}
       />
       <path d="m28 48 8 8M34 43l8 8" {...stroke} />
-    </>
-  ),
-  microphone: (
-    <>
-      <path d="m44 30 10 10-30 28-6-6z" fill={ink.sootDark} />
-      <circle cx="58" cy="25" r="17" fill={ink.steel} {...outline} />
-      <path d="m47 14 22 22M42 24l17 17M58 8l16 17" {...stroke} strokeWidth="1.5" />
     </>
   ),
   saxophone: (
@@ -353,36 +194,159 @@ const drawings = {
       <path d="M26 40q-4 18 14 18t16-18" {...stroke} strokeWidth="4" />
     </>
   ),
-  palm: (
+  'old-hall': (
     <>
-      <path d="M46 66q-2-24 2-42" {...stroke} stroke={ink.brickDark} strokeWidth="6" />
+      <ellipse cx="48" cy="36" rx="44" ry="32" fill={ink.glass} stroke={ink.sky} strokeWidth="4" />
+      <path d="M16 38h30v18H16zM46 32h32v24H46z" fill={ink.sky} {...outline} />
+      <path d="m64 32v-10l4-14 4 14v10z" fill={ink.sky} {...outline} />
+      <path d="M22 48h4m4 0h4m4 0h4m10 0h4m4 0h4m4 0h4m-20-8h4m4 0h4m4 0h4" {...stroke} />
+    </>
+  ),
+  'bell-player': (
+    <>
+      <path d="M10 6h76" {...stroke} strokeWidth="4" />
+      {[22, 48, 74].map((x) => (
+        <path
+          key={x}
+          d={`M${x - 8} 24q3-2 3-9a5 5 0 0 1 10 0q0 7 3 9z`}
+          fill={ink.sky}
+          {...outline}
+        />
+      ))}
+      <path d="M22 34h52v32H22z" fill={ink.glass} {...outline} />
+      <circle cx="40" cy="43" r="5" fill={ink.stone} {...outline} />
+      <path d="M33 66q0-16 7-16t8 16z" fill={ink.brick} {...outline} />
+      <path d="m45 54 12 1" {...stroke} />
+      <path d="M56 54h12v12H56z" fill={ink.stoneDark} {...outline} />
+    </>
+  ),
+  ticket: (
+    <>
+      <path d="M12 20h72v10a6 6 0 0 0 0 12v10H12V42a6 6 0 0 0 0-12z" fill={ink.sky} {...outline} />
+      <path d="M64 20v32" {...stroke} strokeWidth="2" strokeDasharray="3 5" />
+      <path d="M24 31h28M24 41h20" {...stroke} />
+    </>
+  ),
+  telescope: (
+    <>
+      <path d="m48 40-16 26M48 40l16 26M48 40v26" {...stroke} />
+      <path d="m18 40 34-18 6 11-34 18z" fill={ink.copper} {...outline} />
+      <path d="m52 20 22-12 9 17-22 12z" fill={ink.sky} {...outline} />
+    </>
+  ),
+  gull: (
+    <>
+      <path d="M38 54v12M50 54v12" stroke={ink.brickLight} strokeWidth="3" />
       <path
-        d="M48 24Q30 4 12 24q18-6 36 0zM48 24Q66 4 84 24q-18-6-36 0zM48 24Q24 20 18 46q12-16 30-22zM48 24q24-4 30 22-12-16-30-22zM48 24Q44 6 58 3q-4 10-10 21z"
-        fill={ink.leaf}
+        d="M22 24a11 11 0 0 1 21 0q2 8 12 9l33 11-24 4q-8 8-20 8-20 0-21-20z"
+        fill={ink.white}
+        {...outline}
+      />
+      <path d="M40 38q14-2 40 6-14 8-28 4-10-3-12-10z" fill={ink.stoneDark} {...outline} />
+      <path d="m22 24-14 5 14 3z" fill={ink.sky} {...outline} />
+      <circle cx="31" cy="23" r="2" fill={line} />
+    </>
+  ),
+  swimmer: (
+    <>
+      <path d="M58 2h26v46H58z" fill={ink.brick} {...outline} />
+      <path d="M58 10h14v20H58z" fill={ink.sootDark} />
+      <circle cx="22" cy="40" r="6" fill={ink.stone} {...outline} />
+      <path d="M27 36 46 20M22 47l-9 5M36 28l-16-2" {...stroke} strokeWidth="5" />
+      <path d="M4 54q8-6 16 0t16 0 16 0 16 0 16 0 8-2v18H4z" fill={ink.water} {...outline} />
+    </>
+  ),
+  pigeon: (
+    <>
+      <path d="M40 60v6M52 60v6" stroke={ink.brickLight} strokeWidth="3" />
+      <path
+        d="M30 18a9 9 0 0 1 18 0q0 8 14 12 12 4 26 14l-18 4q-6 13-24 13-22 0-22-20 0-12 6-15z"
+        fill={ink.stoneDark}
+        {...outline}
+      />
+      <path d="M30 26q8 6 18-1" stroke={ink.copper} strokeWidth="5" fill="none" />
+      <path d="m30 17-8 3 8 2z" fill={ink.sootDark} />
+      <circle cx="38" cy="16" r="2" fill={line} />
+    </>
+  ),
+  cap: (
+    <>
+      <path d="M14 34Q12 10 48 10t34 24z" fill={ink.sootDark} {...outline} />
+      <path d="M20 34h56v18H20z" fill={ink.white} {...outline} />
+      <path
+        d="M20 34h8v9h-8zM36 34h8v9h-8zM52 34h8v9h-8zM68 34h8v9h-8zM28 43h8v9h-8zM44 43h8v9h-8zM60 43h8v9h-8z"
+        fill={line}
+      />
+    </>
+  ),
+  beer: (
+    <>
+      {[6, 36, 66].map((x) => (
+        <g key={x}>
+          <path d={`M${x + 18} 34h6v18h-6`} {...stroke} />
+          <path d={`M${x} 28h18v36H${x}z`} fill={ink.sky} {...outline} />
+          <path
+            d={`M${x - 2} 30a5 5 0 0 1 4-9 7 7 0 0 1 13 0 5 5 0 0 1 5 9z`}
+            fill={ink.white}
+            {...outline}
+          />
+        </g>
+      ))}
+    </>
+  ),
+  drumsticks: (
+    <>
+      <path
+        d="m14 62 58-46M82 62 24 16"
+        stroke={ink.stoneDark}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <ellipse
+        cx="75"
+        cy="13"
+        rx="8"
+        ry="5"
+        transform="rotate(-38 75 13)"
+        fill={ink.stoneMid}
+        {...outline}
+      />
+      <ellipse
+        cx="21"
+        cy="13"
+        rx="8"
+        ry="5"
+        transform="rotate(38 21 13)"
+        fill={ink.stoneMid}
         {...outline}
       />
     </>
   ),
-  cactus: (
+  log: (
     <>
-      <path d="M48 66V12M48 46H30V28M48 38h18V20" {...stroke} strokeWidth="16" />
-      <path d="M48 66V12M48 46H30V28M48 38h18V20" {...stroke} stroke={ink.leaf} strokeWidth="11" />
+      <path d="M22 22h54q12 14 0 28H22z" fill={ink.brickLight} {...outline} />
+      <ellipse cx="22" cy="36" rx="10" ry="14" fill={ink.stoneMid} {...outline} />
+      <ellipse cx="22" cy="36" rx="5" ry="7" {...stroke} strokeWidth="2" />
+      <path d="M42 30h22M50 42h24" {...stroke} strokeWidth="2" />
     </>
   ),
-  oak: (
+  'beach-ball': (
     <>
-      {trunk}
+      <circle cx="48" cy="38" r="28" fill={ink.white} {...outline} />
+      <path d="M48 10q-24 28 0 56-28 0-28-28t28-28z" fill={ink.brickLight} {...outline} />
+      <path d="M48 10q24 28 0 56 28 0 28-28T48 10z" fill={ink.water} {...outline} />
+    </>
+  ),
+  steel: (
+    <>
       <path
-        d="M24 48q-14-4-8-16-2-14 14-14 6-14 20-11 14-4 18 9 16 0 12 15 8 14-8 17z"
-        fill={ink.leaf}
+        d="m24 20 10-8h48l-10 8zM72 20l10-8v10l-10 8zM72 56l10-8v10l-10 8z"
+        fill={ink.stoneDark}
         {...outline}
       />
-    </>
-  ),
-  fir: (
-    <>
-      {trunk}
-      <path d="m48 4 13 17h-6l14 16h-7l14 17H20l14-17h-7l14-16h-6z" fill={ink.leafDark} />
+      <path d="M24 20h48v10H54v26h18v10H24V56h18V30H24z" fill={ink.steel} {...outline} />
+      <circle cx="32" cy="25" r="1.5" fill={line} />
+      <circle cx="64" cy="25" r="1.5" fill={line} />
     </>
   ),
 } satisfies Record<string, ReactNode>
