@@ -1,48 +1,51 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/source-serif-4/wght.css'
+import '@fontsource-variable/source-serif-4/wght-italic.css'
 import './globals.css'
-import ErrorBoundary from '@/components/ErrorBoundary'
-import OfflineIndicator from '@/components/OfflineIndicator'
+import { DemoBar } from '@/components/demo-bar'
+import { ServiceWorker } from '@/components/service-worker'
+import { SiteHeader, TabBar } from '@/components/site-nav'
 
-const inter = Inter({ subsets: ['latin'] })
+const description =
+  'Three self-guided walks past 18 Hamburg landmarks, with a story and a small challenge at every stop. No account, no tracking, and a simulated walk to try from anywhere.'
 
 export const metadata: Metadata = {
-  title: 'Hamburg Quest - Interactive City Exploration',
-  description: 'Discover Hamburg through interactive quests, stories, and location-based challenges.',
-  keywords: 'Hamburg, exploration, quest, interactive map, tourism, local stories',
-  authors: [{ name: 'Hamburg Quest Team' }],
-  manifest: '/manifest.json',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : 'http://localhost:3000'),
+  ),
+  title: { default: 'Hamburg Quest', template: '%s | Hamburg Quest' },
+  description,
+  applicationName: 'Hamburg Quest',
+  openGraph: { title: 'Hamburg Quest', description, type: 'website', locale: 'en' },
+  twitter: { card: 'summary_large_image' },
 }
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: '#0ea5e9',
+  viewportFit: 'cover',
+  themeColor: '#f6cf56',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="format-detection" content="telephone=no" />
-      </head>
-      <body className={inter.className}>
-        <ErrorBoundary>
-          <div id="root">
-            {children}
-            <OfflineIndicator />
-          </div>
-        </ErrorBoundary>
+      <body className="flex min-h-svh flex-col pb-[calc(var(--spacing-tabs)+env(safe-area-inset-bottom))] lg:pb-0">
+        <a
+          href="#content"
+          className="bg-ink sr-only z-50 px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <DemoBar />
+        {children}
+        <TabBar />
+        <ServiceWorker />
       </body>
     </html>
   )

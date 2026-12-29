@@ -1,0 +1,34 @@
+import type { Challenge } from './types'
+
+export type Answer = number | string[]
+
+export function isCorrect(challenge: Challenge, answer: Answer): boolean {
+  switch (challenge.kind) {
+    case 'choice':
+      return answer === challenge.answer
+    case 'estimate':
+      return (
+        typeof answer === 'number' && Math.abs(answer - challenge.answer) <= challenge.tolerance
+      )
+    case 'order':
+      return (
+        Array.isArray(answer) &&
+        answer.length === challenge.items.length &&
+        challenge.items.every((item, i) => item === answer[i])
+      )
+  }
+}
+
+/** A stable starting order that is never the solution. */
+export function scrambled(items: string[]): string[] {
+  const rotated = [...items.slice(2), ...items.slice(0, 2)]
+  return rotated.every((item, i) => item === items[i]) ? [...items].reverse() : rotated
+}
+
+export function moveItem<T>(items: T[], from: number, to: number): T[] {
+  if (to < 0 || to >= items.length) return items
+  const next = [...items]
+  const [item] = next.splice(from, 1)
+  next.splice(to, 0, item!)
+  return next
+}
