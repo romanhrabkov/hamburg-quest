@@ -16,12 +16,13 @@ export const storylines: Record<QuestId, StorylineContent> = {
   'brick-and-fire': {
     title: 'The unfinished diary',
     premise: [
-      'Somebody walked this route before you, with a diary. Their family had laid walls in this city for generations, and they wanted to see what was left of the work.',
-      'The pages came loose and stayed behind, one at every stop. Each has a line of a riddle on its back. Find the detail, solve what it asks, and the page is yours.',
+      '“In our family, houses were drawn twice. First on paper, and after the fire from memory.”',
+      'That is how the diary begins. Its writer’s family had worked on this city for generations. The pages came loose along the route, one at every stop. Answer the question at a stop and you get the page, with a line of a riddle on the back.',
     ],
+    album: 'The sketchbook',
     acrostic: 'BRICKS',
     riddle: {
-      question: 'Six lines, one voice. Who is speaking?',
+      question: 'Six lines, six first letters, one last word for the diary. Who is speaking?',
       accepted: ['bricks', 'brick', 'a brick', 'the bricks'],
       nudge:
         'Read it again. It starts as mud, goes through fire, and you have walked past millions of it.',
@@ -47,7 +48,7 @@ export const storylines: Record<QuestId, StorylineContent> = {
       deichstrasse: {
         page: 'The plaque names a house. It names nobody to blame, and I am glad. We lost our workshop that week. The only word about it in the family papers is “rebuilt”.',
         line: 'Born as mud, then baked until we are hard,',
-        next: 'Cross the water to a quarter where the houses stand with their feet in the canal and wear a hoist under every gable.',
+        next: 'Cross the water to a quarter of tall brick houses that stand with their feet in the canal.',
       },
       speicherstadt: {
         page: 'Grandmother said he came home with coffee in his coat, just the smell of it. He worked under one of those hooks for thirty years and never once drank the good kind.',
@@ -68,12 +69,13 @@ export const storylines: Record<QuestId, StorylineContent> = {
   'harbour-marks': {
     title: 'The pilot’s apprentice',
     premise: [
-      'An apprentice followed an old river pilot along the Elbe for a year and kept a diary. The pilot never explained anything. They pointed at things and said: look.',
-      'The diary has been taken apart, one page for every mark on the shore. Find the detail the pilot pointed at, solve what it asks, and you get the page with a line of the pilot’s last riddle.',
+      '“The pilot has lost the page with the marks of the shore. Help me to know the harbour, even if every name disappears.”',
+      'The diary belongs to an apprentice who followed an old river pilot for a year. Every answer puts one mark back on the page, and gives you a line of the pilot’s last riddle.',
     ],
+    album: 'The pilot’s page',
     acrostic: 'BEACON',
     riddle: {
-      question: 'The pilot’s last riddle. What is it?',
+      question: 'Six lines, six first letters. What is the pilot’s last mark?',
       accepted: [
         'beacon',
         'a beacon',
@@ -128,12 +130,13 @@ export const storylines: Record<QuestId, StorylineContent> = {
   'st-pauli-remix': {
     title: 'The roadie’s diary',
     premise: [
-      'A roadie carried amplifiers for a band nobody remembers and kept a diary on the road. The last tour ended here, in St. Pauli.',
-      'The pages are scattered over six places. Find the detail, solve what it asks, and you get a page with one line of the song the band never wrote down.',
+      '“Six stops until the concert. I have an empty poster and a pencil. Collect textures, signs and names on the way.”',
+      'The diary belongs to a roadie of a band that few people know. Every answer adds one drawing to the poster, and gives you a line of a song that the band never wrote down.',
     ],
+    album: 'The poster',
     acrostic: 'ENCORE',
     riddle: {
-      question: 'The song never says its own name. What is it about?',
+      question: 'Six lines, six first letters. What is the last word on the poster?',
       accepted: ['encore', 'an encore', 'the encore', 'encores'],
       nudge:
         'It comes after the end, and only if people make enough noise. The first letters of the six lines may help.',

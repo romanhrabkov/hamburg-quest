@@ -3,18 +3,46 @@
 import clsx from 'clsx'
 import { BookOpen, Compass } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { inPlace, matches } from '@/lib/challenge'
+import { inPlace, matches, sketchOf } from '@/lib/challenge'
 import { pagesFound } from '@/lib/progress'
 import { progressActions } from '@/lib/progress-store'
 import type { Quest, Stop, Visits } from '@/lib/types'
+import { Picture } from './art/pictures'
 import { OrderList } from './order-list'
 import { Button, TextAnswer } from './ui'
 import { useKeepFocus } from './use-keep-focus'
 
-const PageCount = ({ quest, visits }: { quest: Quest; visits: Visits }) => (
-  <p className="text-slate text-sm font-semibold">
-    {pagesFound(quest, visits)} of {quest.stops.length} diary pages found
-  </p>
+/** One drawing and one letter for every solved stop. */
+const Album = ({ quest, visits }: { quest: Quest; visits: Visits }) => (
+  <div>
+    <p className="font-semibold">
+      {quest.storyline.album}
+      <span className="text-slate text-sm">
+        {' · '}
+        {pagesFound(quest, visits)} of {quest.stops.length} diary pages found
+      </span>
+    </p>
+    <ul aria-hidden="true" className="mt-2 grid grid-cols-6 gap-1.5">
+      {quest.stops.map(({ id, challenge, clue }) => (
+        <li
+          key={id}
+          className={clsx(
+            'border-ink border-2 text-center font-bold',
+            visits[id]?.solvedAt ? 'bg-white' : 'border-dashed',
+          )}
+        >
+          {visits[id]?.solvedAt ? (
+            <>
+              <Picture id={sketchOf(challenge)} className="block aspect-4/3 w-full" />
+              <span className="border-ink text-magenta block border-t-2">{clue.line[0]}</span>
+            </>
+          ) : (
+            <span className="text-slate grid h-full min-h-14 place-items-center">?</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
 )
 
 export function StorylineIntro({ quest, visits }: { quest: Quest; visits: Visits }) {
@@ -30,7 +58,7 @@ export function StorylineIntro({ quest, visits }: { quest: Quest; visits: Visits
         ))}
       </div>
       <div className="mt-4">
-        <PageCount quest={quest} visits={visits} />
+        <Album quest={quest} visits={visits} />
       </div>
       <p className="text-slate mt-1 text-sm">
         The diary is invented. The places and details are real, and each stop lists its sources.
@@ -55,10 +83,10 @@ export function DiaryPage({ quest, stop, visits }: { quest: Quest; stop: Stop; v
         <p className="story mt-2 italic">{page}</p>
         <p className="border-ink mt-4 border-2 border-dashed bg-white px-4 py-3">
           <span className="text-slate block text-sm font-semibold">On the back of the page</span>
-          <span className="story font-semibold">{line}</span>
+          <span className="story first-letter:text-magenta block font-semibold">{line}</span>
         </p>
-        <div className="mt-3">
-          <PageCount quest={quest} visits={visits} />
+        <div className="mt-4">
+          <Album quest={quest} visits={visits} />
         </div>
       </section>
       {next && (
@@ -109,6 +137,9 @@ export function FinalRiddle({
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          <div className="mt-5">
+            <Album quest={quest} visits={visits} />
+          </div>
         </>
       ) : complete ? (
         <RiddleForm quest={quest} />
@@ -125,7 +156,7 @@ export function FinalRiddle({
 const RiddleText = ({ lines, className }: { lines: string[]; className?: string }) => (
   <p className={clsx('story mt-3', className)}>
     {lines.map((line) => (
-      <span key={line} className="block">
+      <span key={line} className="first-letter:text-magenta block first-letter:font-bold">
         {line}
       </span>
     ))}

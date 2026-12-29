@@ -27,32 +27,33 @@ describe('quest content', () => {
   })
 
   it.each(allStops.map((stop) => [stop.id, stop.challenge] as const))(
-    '%s has a solvable riddle with a nudge for every wrong answer',
+    '%s has a solvable question',
     (_, challenge) => {
       if (challenge.kind === 'read') {
         expect(challenge.accepted.length).toBeGreaterThan(0)
         for (const answer of challenge.accepted) {
           expect(isCorrect(challenge, answer)).toBe(true)
-          for (const text of [challenge.prompt, challenge.nudge]) {
+          for (const text of [challenge.prompt, challenge.hint]) {
             expect(text).not.toMatch(new RegExp(`\\b${answer}\\b`, 'i'))
           }
         }
         return
       }
       const right = challenge.options[challenge.answer]!
+      expect(challenge.hint).not.toContain(right.label)
       expect(new Set(challenge.options.map((option) => option.label)).size).toBe(3)
       expect(new Set(challenge.options.map((option) => option.picture)).size).toBe(3)
       for (const option of challenge.options) {
         expect(pictureIds).toContain(option.picture)
-        expect(Boolean(option.nudge)).toBe(option !== right)
-        expect(option.nudge ?? '').not.toContain(right.label)
       }
     },
   )
 
   it('draws no picture that is never used', () => {
     const used = allStops.flatMap(({ challenge }) =>
-      challenge.kind === 'choice' ? challenge.options.map((option) => option.picture) : [],
+      challenge.kind === 'choice'
+        ? challenge.options.map((option) => option.picture)
+        : [challenge.sketch],
     )
     expect(new Set(used)).toEqual(new Set(pictureIds))
   })

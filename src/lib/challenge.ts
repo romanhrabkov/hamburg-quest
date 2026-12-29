@@ -30,3 +30,7 @@ export function moveItem<T>(items: T[], from: number, to: number): T[] {
   next.splice(to, 0, item!)
   return next
 }
+
+/** The drawing a solved stop adds to the album. */
+export const sketchOf = (challenge: Challenge) =>
+  challenge.kind === 'choice' ? challenge.options[challenge.answer]!.picture : challenge.sketch

@@ -11,7 +11,6 @@ import { getQuest, getStop, questHref, stopHref } from '@/lib/quests'
 import { ArrivalCard } from './arrival-card'
 import { LandfallView } from './art/landfall'
 import { ChallengeCard } from './challenge-card'
-import { DetailCard } from './detail-card'
 import { SeamarkIcon } from './seamark'
 import { DiaryPage } from './storyline'
 import { Button, ButtonLink, TextLink } from './ui'
@@ -64,10 +63,10 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         </div>
       </div>
 
-      <DetailCard detail={stop.detail} arrived={Boolean(visit)} simulated={mode === 'demo'} />
-
       <ChallengeCard
         challenge={stop.challenge}
+        view={stop.view}
+        simulated={mode === 'demo'}
         visit={visit}
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}
       />

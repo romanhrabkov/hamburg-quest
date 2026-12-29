@@ -35,32 +35,21 @@ export const questContent: QuestContent[] = [
           'Hamburg lost its old town hall in the fire of 1842. It stood by the Trostbrücke and was blown up on the first evening to stop the flames. The blast came too late and the fire went straight through the rubble.',
           'Building a replacement took until 1886 to begin. A group of seven architects led by Martin Haller finished it in 1897, with a tower 112 metres high.',
         ],
-        detail: {
-          where:
-            'Stand on Rathausmarkt and find the clock on the tower. Go down from the clock until you meet a big dark bird with open wings.',
-          hint: 'It sits between the clock and the big coat of arms. Right under the bird is a small golden oval.',
-          view: 'The bird is a phoenix. The golden oval under it shows a long building with a thin tower, and a ribbon with the word “Resurgam”.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'There is a golden oval under the bird. What is in it?',
+          prompt:
+            'Stand on Rathausmarkt, facing the tower. Let your eyes travel from the clock down to the bird. Another tower is hiding in the golden oval below it. What does that tower stand on?',
           options: [
-            {
-              label: 'A ship in full sail',
-              picture: 'ship',
-              nudge: 'A fair guess in a port, but this one stands on dry land.',
-            },
-            {
-              label: 'The castle from Hamburg’s coat of arms',
-              picture: 'castle',
-              nudge: 'The coat of arms is further down the tower. Look inside the oval.',
-            },
-            { label: 'A long building with a tower', picture: 'old-hall' },
+            { label: 'A city gate, between two other towers', picture: 'tower-gate' },
+            { label: 'The roof of a long building', picture: 'tower-roof' },
+            { label: 'A rock in the middle of the sea', picture: 'tower-rock' },
           ],
-          answer: 2,
+          answer: 1,
+          hint: 'Follow the lower edge of the picture. What stretches out on both sides of the tower?',
           explanation:
-            'The ribbon above it says “Resurgam”, Latin for “I shall rise again”. The bird is a phoenix, put there to remember the Great Fire of 1842.',
+            'Look at the oval once more. The ribbon in it says “Resurgam”: “I shall rise again”. Now look at the bird: a phoenix, above a city that was rebuilt after the fire.',
         },
+        view: 'The golden oval shows a long building. A thin tower rises from its roof, with a ribbon beside it. Above the oval sits a dark bird with open wings.',
         sources: [
           wikipedia('Hamburger_Rathaus', 'de'),
           wikipedia('Hamburg_City_Hall'),
@@ -75,32 +64,21 @@ export const questContent: QuestContent[] = [
           'The medieval St. Nikolai burned in 1842. Its successor got a tower of 147 metres, and when that was finished in 1874 no building on Earth was taller.',
           'Bombing in July 1943 destroyed most of the church. The tower and parts of the walls were kept as a memorial against war.',
         ],
-        detail: {
-          where:
-            'Stand where the nave used to be and look back at the tower. Rows of bells hang in its open side. Find the small glass cabin below them.',
-          hint: 'Look into the first level of the tower, under the lowest row of bells.',
-          view: 'Below the bells is a glass cabin with a keyboard inside. Cables run from the keyboard up to the 51 bells.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What is the glass cabin for?',
+          prompt:
+            'Find the rows of bells in the open part of the tower. Where among all that metal is the musician’s glass cabin hiding?',
           options: [
-            { label: 'For the person who plays the bells', picture: 'bell-player' },
-            {
-              label: 'For selling tickets',
-              picture: 'ticket',
-              nudge: 'Nobody could reach that ticket window. Look at what hangs above it.',
-            },
-            {
-              label: 'For looking at the harbour',
-              picture: 'telescope',
-              nudge: 'It faces the wrong way. Look at what hangs above it.',
-            },
+            { label: 'Right below the bells', picture: 'cabin-below' },
+            { label: 'Between the rows', picture: 'cabin-between' },
+            { label: 'Beside the bells', picture: 'cabin-beside' },
           ],
           answer: 0,
+          hint: 'Look for the place where the metal frame with the bells ends.',
           explanation:
-            'One person plays all 51 bells from a keyboard. The carillon was dedicated in July 1993. The last bell of the old church melted in the bombing of 1943.',
+            'From this cabin one person can play the whole carillon. If it is quiet here, stay for a minute.',
         },
+        view: 'Rows of bells hang in a metal frame in the open side of the tower. The frame ends above a small glass cabin.',
         access: {
           note: 'A lift inside the tower goes to a viewing platform at about 75 metres.',
           source: wikipedia('St._Nicholas_Church,_Hamburg'),
@@ -119,23 +97,19 @@ export const questContent: QuestContent[] = [
           'At about one in the morning on 5 May 1842, fire broke out here in the house of the cigar maker Eduard Cohen. Nobody ever established why.',
           'It destroyed around 1,700 houses and 102 warehouses. 51 people died and an estimated 20,000 lost their homes. Even so, some of the street’s old merchants’ houses are still standing.',
         ],
-        detail: {
-          where:
-            'Look for the house called “Zum Brandanfang”, “where the fire began”. A blue plaque hangs beside its old stone doorway.',
-          hint: 'It is No. 25. On the plaque, look for a number near the words “war im Haus Deichstraße”.',
-          view: 'The plaque says, in German, that the fire of 1842 reached the east side of the street with this house. It goes on: “Er war im Haus Deichstraße 42 ausgebrochen.”',
-        },
         challenge: {
           kind: 'read',
           prompt:
-            'The house is called “where the fire began”, but the plaque tells a different story. In which house number did the fire break out?',
+            'The diary says: “The fire started here, at No. 25.” Find the blue plaque by the door of “Zum Brandanfang”. Which number does it want you to write instead?',
           label: 'House number',
           accepted: ['42'],
           numeric: true,
-          nudge:
-            'Not that number. The plaque has several, so find the one that follows “Deichstraße”.',
-          explanation: 'The plaque says No. 42, across the street. Other accounts say No. 44.',
+          sketch: 'plaque',
+          hint: 'Never mind the number above the door. Look for a two-digit number in the text on the blue plaque.',
+          explanation:
+            'The name of No. 25 really does mean “where the fire began”. We are writing down the plaque’s version. Other accounts say No. 44.',
         },
+        view: 'The plaque says, in German, that the fire of 1842 reached the east side of the street with this house. It goes on: “Er war im Haus Deichstraße 42 ausgebrochen.”',
         sources: [
           {
             label: 'Photo of the plaque at Deichstraße 25 (Wikimedia Commons)',
@@ -153,32 +127,21 @@ export const questContent: QuestContent[] = [
           'When Hamburg joined the German customs union it was allowed to keep a free port, where goods could be stored and moved without paying duty. The Speicherstadt was built for that, between 1883 and 1927. More than 20,000 people had to leave their homes to make room.',
           'The brick blocks stand on timber piles driven up to 12 metres into the ground. Coffee, tea, cocoa, spices and carpets came in by water on one side and left by road on the other. Since 2015 it has been a UNESCO World Heritage Site.',
         ],
-        detail: {
-          where:
-            'Stop on a bridge and look at one warehouse from the ground to the gable. There is a door on every floor, one above the other, and no stairs or balcony outside.',
-          hint: 'Look for a column of doors in the middle of a facade, with a little roof at the very top.',
-          view: 'The doors sit exactly above each other. Under a small copper roof at the very top is the end of a winch.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'Who used the doors on the upper floors?',
+          prompt:
+            'The diary has one short order: “Coffee to the third!” Find a column of large doors right above the water. How do you get a sack to the third floor without taking it into the first?',
           options: [
-            {
-              label: 'Workers in a hurry to get home',
-              picture: 'swimmer',
-              nudge: 'It is a long way down, and the canal is cold.',
-            },
-            { label: 'Sacks of coffee', picture: 'hook' },
-            {
-              label: 'Seagulls, for their coffee break',
-              picture: 'gull',
-              nudge: 'Close. The coffee part is right.',
-            },
+            { label: 'Roll it up a ramp', picture: 'sack-ramp' },
+            { label: 'Carry it up stairs on the outside', picture: 'sack-stairs' },
+            { label: 'Pull it straight up to the door on a rope', picture: 'sack-rope' },
           ],
-          answer: 1,
+          answer: 2,
+          hint: 'Let your eyes run from the top door to the bottom one. Is there anything in between that a load would catch on?',
           explanation:
-            'A winch under the little roof lifted the goods from boats and carts straight to the right floor.',
+            'The doors sit one above the other. A winch could deliver a load straight to the right floor.',
         },
+        view: 'Large doors sit exactly above each other, one on every floor, right above the water. Nothing sticks out of the wall between them. At the very top, under a small roof, is the end of a winch.',
         sources: [
           wikipedia('Speicherstadt'),
           {
@@ -199,32 +162,21 @@ export const questContent: QuestContent[] = [
           'Between the towering warehouses stands one building on a scale for people. The Wasserschloss, or water castle, went up between 1905 and 1907 with workshops and rooms for harbour workers.',
           'It was the only place in the warehouse district where anyone was allowed to live.',
         ],
-        detail: {
-          where:
-            'Stand on Poggenmühlenbrücke and look at the little castle. Then look at the water on its left and the water on its right.',
-          hint: 'Imagine you are a seagull right above the building. Where does the water go when it reaches it?',
-          view: 'The building stands on a point of land. The canal splits in front of it and goes past on both sides.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What does the castle look like to a seagull?',
+          prompt:
+            'Stand on Poggenmühlenbrücke and look at the Wasserschloss. Imagine two paper boats setting off from the bridge, one to the left of the building and one to the right. Which of them can sail along the wall without running aground?',
           options: [
-            {
-              label: 'It has a moat all around, for the dragon',
-              picture: 'canal-moat',
-              nudge: 'No dragon, and no water at the back either.',
-            },
-            { label: 'It stands on the tip where the water splits', picture: 'canal-fork' },
-            {
-              label: 'The canal ends at its front door',
-              picture: 'canal-end',
-              nudge: 'A boat could get past, on either side.',
-            },
+            { label: 'Only the left one', picture: 'boat-left' },
+            { label: 'Both', picture: 'boat-both' },
+            { label: 'Only the right one', picture: 'boat-right' },
           ],
           answer: 1,
+          hint: 'Find both corners of the building and see where the water goes on behind them.',
           explanation:
-            'The castle stands on the tip between two canals. People could live here, and nowhere else in the warehouse district.',
+            'From the bridge you can see two canals wrap around a narrow point of land. Now you could draw it on a map.',
         },
+        view: 'The building stands on a narrow point of land that faces the bridge. There is water along its left wall and along its right wall, and it goes on behind both corners.',
         sources: [
           {
             label: 'hamburg.com: Speicherstadt',
@@ -244,32 +196,21 @@ export const questContent: QuestContent[] = [
           'Henry B. Sloman made his fortune shipping saltpetre from Chile. In the early 1920s he hired the architect Fritz Höger to turn it into an office building, and named it after the country that had paid for it.',
           'Höger drew the eastern corner to a point like the bow of a ship. The building was finished in 1924 and joined the World Heritage list together with the Speicherstadt in 2015.',
         ],
-        detail: {
-          where:
-            'Find the sharp eastern corner, where the building turns into the bow of a ship. A dark creature sits right at the tip.',
-          hint: 'Follow the edge of the corner with your eyes, above the ground floor.',
-          view: 'A heavy dark bird with a hooked beak and a thick collar sits at the point of the building.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'Who is on lookout at the bow?',
+          prompt:
+            'Find the bird on the sharp corner of the Chilehaus. Rain has washed its head off the sketch. How would you draw it back in?',
           options: [
-            {
-              label: 'A pigeon that ate too much',
-              picture: 'pigeon',
-              nudge: 'Plenty of those down here. The one up there has a hooked beak.',
-            },
-            {
-              label: 'A seagull waiting for chips',
-              picture: 'gull',
-              nudge: 'It has been waiting since 1924. Look at the beak again.',
-            },
-            { label: 'A condor from the Andes', picture: 'condor' },
+            { label: 'A hooked beak and a wide collar', picture: 'beak-hooked' },
+            { label: 'A long straight beak and a thin neck', picture: 'beak-long' },
+            { label: 'A broad flat beak and a smooth neck', picture: 'beak-flat' },
           ],
-          answer: 2,
+          answer: 0,
+          hint: 'Look at the tip of the beak, then at the place where the head meets the shoulders.',
           explanation:
-            'The condor is the heraldic bird of Chile. The man who paid for the building made his money there.',
+            'It is a condor. On a building that looks like the bow of a ship, it stands for Chile. And what is the ship itself made of? Keep that thought for the end.',
         },
+        view: 'A heavy dark bird sits at the point of the building. The tip of its beak curves down, and a thick collar runs around its neck.',
         sources: [
           {
             label: 'NDR: Chilehaus (German)',
@@ -298,32 +239,21 @@ export const questContent: QuestContent[] = [
           'The brick base is Kaispeicher A, a warehouse from the 1960s. The Swiss architects Herzog & de Meuron kept its walls and set a concert hall on top, wrapped in 1,100 glass elements, many of them curved.',
           'The first stone was laid in April 2007. The opening concert came almost ten years later, on 11 January 2017.',
         ],
-        detail: {
-          where:
-            'Walk back until you can see where the glass ends and the sky begins. Follow that line with your finger from one side to the other.',
-          hint: 'The quay by the old harbour basin on the city side gives you enough distance.',
-          view: 'The top edge of the glass rises and falls in long curves, with sharp peaks where two curves meet.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What did your finger just draw?',
+          prompt:
+            'The pilot used to draw the outlines of buildings, to know them again from the water. Trace the edge of the glass roof in the air with your finger. What line does the pencil leave between two neighbouring peaks?',
           options: [
-            { label: 'Waves', picture: 'roof-waves' },
-            {
-              label: 'A saw that a builder forgot',
-              picture: 'roof-saw',
-              nudge: 'They took ten years, but they did collect their tools. Look for curves.',
-            },
-            {
-              label: 'Stairs for very tall people',
-              picture: 'roof-steps',
-              nudge: 'No steps up there. Try again, more slowly.',
-            },
+            { label: 'A flat step', picture: 'line-step' },
+            { label: 'A sharp V', picture: 'line-v' },
+            { label: 'A smooth dip', picture: 'line-dip' },
           ],
-          answer: 0,
+          answer: 2,
+          hint: 'Follow the line where the glass meets the sky. How does the pencil change direction at the lowest point?',
           explanation:
-            'Some people see waves, others see sails. The brick below is an old warehouse with a flat top.',
+            'The peaks are sharp, but between them the line bends gently. You can recognise a wave like that from far away.',
         },
+        view: 'The top edge of the glass runs in long, soft curves. Where two curves meet there is a sharp peak.',
         access: {
           note: 'Wheelchair users can reach the Plaza with the “B” lifts at the Elbphilharmonie Shop entrance.',
           source: {
@@ -348,32 +278,20 @@ export const questContent: QuestContent[] = [
           'This is the third church on the site. Lightning destroyed the first in 1750. The second caught fire in 1906 while workers were soldering on the tower. The present one, a reconstruction, was completed in 1912.',
           'The tower is 132 metres high. Every day a trumpeter climbs it and plays a chorale from the platform, through four small windows.',
         ],
-        detail: {
-          where:
-            'Go to the main door under the tower. Above it stands an angel with a long lance. Somebody is lying under the angel’s feet.',
-          hint: 'It is the green bronze group over the west door. Look at the head and the wings of the one below.',
-          view: 'The archangel Michael raises his lance. Under his feet lies a figure with horns and pointed wings.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'Who is lying there?',
+          prompt:
+            'Find Michael above the main door and use his lance as an arrow. What can you see behind the shoulders of the fallen figure?',
           options: [
-            {
-              label: 'A sailor who overslept',
-              picture: 'boy',
-              nudge: 'Sailors don’t have wings like that.',
-            },
-            { label: 'The devil', picture: 'devil' },
-            {
-              label: 'The tower trumpeter, out of breath',
-              picture: 'trumpet',
-              nudge: 'A trumpeter does play up on the tower every day, but not lying down.',
-            },
+            { label: 'Fins', picture: 'fins' },
+            { label: 'Sharp wings', picture: 'sharp-wings' },
+            { label: 'The rim of a round shield', picture: 'round-shield' },
           ],
           answer: 1,
-          explanation:
-            'The church is named after the archangel Michael, who is shown defeating the devil.',
+          hint: 'The figure on top has wings too. Concentrate on the outline at Michael’s feet.',
+          explanation: 'Both figures have wings. The one below is the defeated devil.',
         },
+        view: 'The archangel Michael raises his lance. A figure lies at his feet, and behind its shoulders rise two wings that end in sharp points.',
         access: {
           note: 'There is a lift to the viewing platform, but reaching it takes 52 steps on foot.',
           source: wikipedia('Hauptkirche_Sankt_Michaelis_(Hamburg)', 'de'),
@@ -388,32 +306,21 @@ export const questContent: QuestContent[] = [
           'Built in Bremerhaven in 1896, this three-master first carried rice and bamboo from Hong Kong. She was named after the shipyard owner’s grandson.',
           'Sold and renamed Max, she worked the saltpetre run to Chile until Portugal seized her in the Azores during the First World War. She later trained Portuguese naval cadets. In 1983 a Hamburg association brought her home and gave her the first name back.',
         ],
-        detail: {
-          where:
-            'Stand on the quay at the front of the ship and look up at the bow. A white boy leans out over the water under the long spar. Look at the top of his head.',
-          hint: 'He is the figurehead, just in front of the ship’s name.',
-          view: 'The boy has curls, round cheeks and a dark sailor’s cap with a chequered band.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What is he wearing on his head?',
+          prompt:
+            'Find the smallest member of the crew, on the bow of the green sailing ship. The pilot has lost the sample of the band on his cap. Which pattern do we need?',
           options: [
-            {
-              label: 'A crown. It is his ship, after all',
-              picture: 'crown',
-              nudge: 'It was named after him, but he was never that grand.',
-            },
-            {
-              label: 'A seagull that likes the view',
-              picture: 'gull',
-              nudge: 'Possible, if you are lucky. What is under the seagull?',
-            },
-            { label: 'A cap with a chequered band', picture: 'cap' },
+            { label: 'Chequered squares', picture: 'band-check' },
+            { label: 'Two parallel stripes', picture: 'band-stripes' },
+            { label: 'A row of small stars', picture: 'band-stars' },
           ],
-          answer: 2,
+          answer: 0,
+          hint: 'From the quay, look at the light and dark patches just above the boy’s forehead.',
           explanation:
-            'The boy is Rickmer, the shipyard owner’s grandson. The ship is named after him.',
+            'The boy on the bow is the grandson of the shipyard’s owner. Now let your eyes move from the small white figure to the huge green hull.',
         },
+        view: 'A white figure of a boy leans out from the bow. Around his dark cap, just above the forehead, runs a band of small light and dark squares.',
         sources: [
           {
             label: 'NDR: Rickmer Rickmers (German)',
@@ -434,23 +341,19 @@ export const questContent: QuestContent[] = [
           'The first wooden landing stage was built here in 1839 for steamships. The long stone terminal behind the pier dates from 1907 to 1909.',
           'At its eastern end stands the Pegelturm, a tower that shows the water level on its river side. Its bell does not count the hours like a church. It strikes the pattern of a ship’s bell, every half hour.',
         ],
-        detail: {
-          where:
-            'Go to the clock tower at the eastern end and find its door on the land side. A warning in Low German is carved in the stone next to it.',
-          hint: 'It starts with “Wohr Di”, which means “watch out”. The name you need comes after “Blanke”.',
-          view: 'The letters are cut deep into the stone: “Wohr Di, wenn de Blanke Hans kummt.”',
-        },
         challenge: {
           kind: 'read',
           prompt:
-            'The stone says: watch out when the Blanke … comes. Who should you watch out for?',
-          label: 'Name on the stone',
-          accepted: ['Hans', 'Blanke Hans', 'Blanker Hans'],
+            'Find the warning in the stone by the door of the clock tower. The pilot copied it as “Wohr Di, wenn de Blanke ____ kummt”. Which name did the water wash away?',
+          label: 'The missing name',
+          accepted: ['Hans'],
           numeric: false,
-          nudge: 'That is not what the stone says. It is a short name, right after “Blanke”.',
+          sketch: 'storm-wave',
+          hint: 'Find the word “Blanke” and copy the next four letters.',
           explanation:
-            'Blanke Hans is not a person. It is an old name for the North Sea in a storm surge. The gauge on the other side of the tower shows how high the water is today.',
+            'It is an old name for the North Sea in a storm. Now you know why it was carved right beside the water.',
         },
+        view: 'The letters are cut deep into the stone: “Wohr Di, wenn de Blanke Hans kummt.”',
         sources: [wikipedia('Blanker_Hans', 'de'), wikipedia('St._Pauli-Landungsbrücken', 'de')],
       },
       {
@@ -461,22 +364,19 @@ export const questContent: QuestContent[] = [
           'Opened on 7 September 1911, the tunnel gave dockworkers a dry way to the shipyards on the south bank. Two tubes, each six metres wide, lie about 24 metres below the surface.',
           'There are no ramps. People, carts and later cars went down by lift. Motor traffic is no longer allowed. The west tube reopened in May 2026 after a restoration that began in 2019, and walking through is free.',
         ],
-        detail: {
-          where:
-            'Go down and walk to the middle of the tunnel. Look for a tiled sign on the wall that starts with “Tunnelmitte”.',
-          hint: 'It is black lettering in a black frame. The last line ends with “unter Mittl. Hochwasser”, below mean high water.',
-          view: 'The sign reads: “Tunnelmitte. Fahrbahnhöhe −15,8 m Hmbg. Null. = 21 Meter unter Mittl. Hochwasser.”',
-        },
         challenge: {
           kind: 'read',
           prompt:
-            'There is a river above your head. How many metres below high water are you, according to the sign?',
+            'Find the sign “Tunnelmitte” in the middle of the tunnel. You are under the Elbe. How many metres below high water is the road, according to the sign?',
           label: 'Metres',
-          accepted: ['21'],
-          numeric: true,
-          nudge: 'The sign has two numbers. You want the one in the last line.',
-          explanation: 'The roadway is 21 metres below mean high water here. Ships pass overhead.',
+          accepted: ['21', '21 m', '21 metres', '21 meter'],
+          numeric: false,
+          sketch: 'tunnel',
+          hint: 'There are two numbers in metres. You want the one in the last line, next to “Hochwasser”, high water.',
+          explanation:
+            'Now look at the ceramic reliefs along the walls. Which one would you choose as the emblem of a path under a river?',
         },
+        view: 'The sign reads: “Tunnelmitte. Fahrbahnhöhe −15,8 m Hmbg. Null. = 21 Meter unter Mittl. Hochwasser.”',
         access: {
           note: 'Passenger lifts run around the clock, but single lifts can be out of service. Check before relying on them.',
           source: {
@@ -501,32 +401,21 @@ export const questContent: QuestContent[] = [
           'Altona was once a rival city with its own harbour, and this auction hall of 1895 to 1896 helped it sell more fish than Hamburg. Hamburg answered with a hall of its own. That one was demolished in 1971. This one was restored in 1984.',
           'The Sunday market outside goes back to 1703, when fishermen complained that their catch spoiled if they could not sell it on Sundays.',
         ],
-        detail: {
-          where:
-            'Stand on the river side and find the middle door, right under the dome. Look at the big window above it.',
-          hint: 'Step back towards the water until you see the whole window.',
-          view: 'The window has a straight bottom edge and one big curve on top. Round wheels of glass are set into it.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What shape is the window?',
+          prompt:
+            'Stand on the Elbe side, facing the middle door under the dome. Imagine a perfect reflection of the big window, right below its bottom edge. What shape do the window and its reflection make together?',
           options: [
-            { label: 'A half circle, like a slice of lemon', picture: 'window-half' },
-            {
-              label: 'A round porthole',
-              picture: 'window-round',
-              nudge: 'There are circles inside it, but look at the whole outline.',
-            },
-            {
-              label: 'A pointed church window',
-              picture: 'window-pointed',
-              nudge: 'People did come here early on Sundays, but not to pray.',
-            },
+            { label: 'A diamond', picture: 'shape-diamond' },
+            { label: 'A circle', picture: 'shape-circle' },
+            { label: 'A rectangle', picture: 'shape-rectangle' },
           ],
-          answer: 0,
+          answer: 1,
+          hint: 'Trace the outer frame. Leave out the small wheels inside for now.',
           explanation:
-            'The window decoration was rebuilt from old black and white photographs in the restoration.',
+            'The big frame is a half circle. With its reflection it closes into a full one. The last outline for the pilot’s album is done.',
         },
+        view: 'The frame of the window has a straight bottom edge and one big, even curve on top. Small wheels of glass sit inside it.',
         sources: [
           {
             label: 'Photo of the hall from the river (Wikimedia Commons)',
@@ -556,31 +445,21 @@ export const questContent: QuestContent[] = [
           'The park counts its age from a plane tree planted in November 1821 for the new botanical garden. The tree still stands near Dammtor.',
           'Part of the ground was later a zoo. A garden show in 1935 brought the name, and three international garden shows in 1953, 1963 and 1973 shaped the park you see now.',
         ],
-        detail: {
-          where:
-            'Find the lake in the Japanese garden. A small tea house stands on its bank. Look at the roof.',
-          hint: 'It has white walls, dark wood and a deck over the water.',
-          view: 'The roof is one thick, grey-brown layer, soft at the edges, like a hat pulled down low. It is thatch.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What is the roof made of?',
+          prompt:
+            'Find the tea house in the Japanese garden. The poster needs the texture of the edge of its roof. Which kind of line would show it?',
           options: [
-            {
-              label: 'Drumsticks that fell off the stage',
-              picture: 'drumsticks',
-              nudge: 'Close, but thinner, and from a lake instead of a band.',
-            },
-            {
-              label: 'Red tiles, in three layers',
-              picture: 'house-pagoda',
-              nudge: 'You are thinking of a pagoda. This roof is simpler.',
-            },
-            { label: 'Reeds, tied into a thick layer', picture: 'house-thatch' },
+            { label: 'Rows of rounded scales', picture: 'texture-scales' },
+            { label: 'Long straight seams between sheets', picture: 'texture-seams' },
+            { label: 'Short, dense strokes, like the end of a brush', picture: 'texture-brush' },
           ],
           answer: 2,
-          explanation: 'The tea house has stood by the lake since 1990.',
+          hint: 'Look at the thick edge that hangs over the wall. What is it made of where it has been cut?',
+          explanation:
+            'That is what the edge of a reed roof looks like up close. A few strokes will do for the poster.',
         },
+        view: 'The roof is thick and grey-brown. At the edge above the wall it has been cut off straight, and you can see the ends of countless thin stalks.',
         sources: [
           {
             label: 'Photo of the tea house (Wikimedia Commons)',
@@ -598,32 +477,21 @@ export const questContent: QuestContent[] = [
           'About 1,000 forced labourers built this flak tower in 1942, in roughly 300 days. It was meant to shelter 18,000 people. In the summer of 1943 up to 25,000 crowded in.',
           'After the war it became home to ordinary tenants. In 2024 it gained extra storeys, a hotel and a roof garden of 1,400 square metres that is open to everyone.',
         ],
-        detail: {
-          where:
-            'Look at the concrete from the street and find the planted path that leads to the garden on top.',
-          hint: 'It starts near the ground, and you will not see all of it from one side.',
-          view: 'A planted path hangs on the outside of the building. It climbs along one wall, turns the corner and goes on along the next.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'How does the path get to the roof?',
+          prompt:
+            'Stay down here and follow the planted path along the concrete wall with your eyes. When it reaches the corner, where do you look for the rest of it?',
           options: [
-            {
-              label: 'Straight up one wall, like a ladder',
-              picture: 'path-ladder',
-              nudge: 'People walk up here, quite slowly. Follow the plants.',
-            },
-            { label: 'Around the outside of the building', picture: 'path-around' },
-            {
-              label: 'On one long ramp from the park',
-              picture: 'path-ramp',
-              nudge: 'It never leaves the building. Follow the plants.',
-            },
+            { label: 'On the next outer wall', picture: 'path-next' },
+            { label: 'Inside an arch in the middle', picture: 'path-arch' },
+            { label: 'On a separate tower with stairs', picture: 'path-tower' },
           ],
-          answer: 1,
+          answer: 0,
+          hint: 'Stay on the pavement. Find the edge of the path on one side and follow it around the corner.',
           explanation:
-            'It is called the Bergpfad, the mountain path. The walls behind it were built by forced labourers in 1942.',
+            'The path wraps around the bunker. Under the garden is still the building that forced labourers had to put up during the war.',
         },
+        view: 'A planted path climbs along the outside of the concrete. At the corner it turns and goes on along the next outer wall.',
         sources: [wikipedia('Flakturm_IV', 'de')],
       },
       {
@@ -634,32 +502,19 @@ export const questContent: QuestContent[] = [
           'Fritz Schumacher designed this police station, and it opened in December 1914. The ornamental ceramics are by the sculptor Richard Kuöhl. Its precinct covers less than one square kilometre, and it has appeared in feature films since 1964.',
           'The street outside is about 930 metres long. It takes its name from the Reepschläger who once worked here.',
         ],
-        detail: {
-          where:
-            'Find the framed ceramic panel on the brick wall with the words “POLIZEI WACHE” under it. Two animals are holding a shield.',
-          hint: 'Look at the shield itself, below the helmet and between the animals.',
-          view: 'On the shield is a wall with three towers and a gate.',
-        },
         challenge: {
-          kind: 'choice',
-          prompt: 'What are they guarding on the shield?',
-          options: [
-            {
-              label: 'Three beers, taken as evidence',
-              picture: 'beer',
-              nudge: 'Somebody drank the evidence. What is built of stone?',
-            },
-            { label: 'A castle with three towers', picture: 'castle' },
-            {
-              label: 'The crown of the king of the Reeperbahn',
-              picture: 'crown',
-              nudge: 'He must have taken it home. What is built of stone?',
-            },
-          ],
-          answer: 1,
+          kind: 'read',
+          prompt:
+            'Look at the panel above the words “POLIZEI WACHE”. Two animals are holding a shield. How many towers do you have to draw inside the shield for an exact copy?',
+          label: 'Towers',
+          accepted: ['3', 'three'],
+          numeric: true,
+          sketch: 'police-lamp',
+          hint: 'Find the middle tower first. Then check both sides of it, without leaving the shield.',
           explanation:
-            'The castle is the coat of arms of Hamburg. The ceramics are by Richard Kuöhl.',
+            'The castle with three towers is the mark of Hamburg’s coat of arms. Look a little lower. The words “POLIZEI WACHE” tell you who guards the street today.',
         },
+        view: 'Two animals hold a shield. On it is a castle with a tower in the middle and one more on each side.',
         sources: [
           {
             label: 'Photo of the panel (Wikimedia Commons)',
@@ -677,24 +532,19 @@ export const questContent: QuestContent[] = [
           'The Beatles came to Hamburg in August 1960 and played here on and off until the end of 1962. In one stretch at the Top Ten Club they were on stage for 92 nights in a row.',
           'The square opened in 2008, on an idea from a local radio station. Its stainless steel outlines show the band as it was when it arrived.',
         ],
-        detail: {
-          where:
-            'The square is a giant record, and a steel band is standing on its edge. Walk around the figures.',
-          hint: 'You can look right through them: only their outlines are made of steel. One stands a little apart.',
-          view: 'Four steel outlines stand together, and a fifth stands a little apart.',
-        },
         challenge: {
           kind: 'read',
           prompt:
-            'Everybody knows how many Beatles there were. Count the ones here anyway. How many are there?',
-          label: 'Steel musicians',
+            'The stage list has four names on it. Look around the whole square, and don’t miss the musician standing apart. How many places do we need for all the steel figures?',
+          label: 'Places on stage',
           accepted: ['5', 'five'],
           numeric: true,
-          nudge:
-            'That may be what everybody says. Count again, and look for somebody standing apart.',
+          sketch: 'record',
+          hint: 'One outline stands away from the main group. Count musicians, not instruments.',
           explanation:
-            'There were five when they came to Hamburg. The one standing apart is Stuart Sutcliffe.',
+            'The one standing apart is Stuart Sutcliffe, an early bass player of the band. Now look down. Among the song titles in the ground, find the one you would open the concert with.',
         },
+        view: 'Four steel outlines stand together, and one more stands a little apart.',
         sources: [wikipedia('Beatles-Platz', 'de'), wikipedia('The_Beatles_in_Hamburg')],
       },
       {
@@ -705,31 +555,19 @@ export const questContent: QuestContent[] = [
           'The Star-Club opened on 13 April 1962 in a former cinema at Große Freiheit 39. The Beatles, Little Richard, Ray Charles and Jimi Hendrix all played it. The last concert was on New Year’s Eve 1969.',
           'The building burned in 1983 and was demolished in 1987. The street is older than any of it: it was named in 1610 for the religious freedom granted to Catholics and Mennonites here.',
         ],
-        detail: {
-          where:
-            'Go into the courtyard at Große Freiheit 39 and find the black stone with the club’s name. Something is drawn in gold under it.',
-          hint: 'The stone leans against a brick wall in the back yard.',
-          view: '“Star-Club” is written at the top with a star. Below it, in thin gold lines, is an electric guitar. Then come the names of the acts.',
-        },
         challenge: {
-          kind: 'choice',
-          prompt: 'What is drawn on the stone?',
-          options: [
-            { label: 'An electric guitar', picture: 'guitar' },
-            {
-              label: 'The bill for the last round',
-              picture: 'coin',
-              nudge: 'That one is still open. Look for strings.',
-            },
-            {
-              label: 'A saxophone',
-              picture: 'saxophone',
-              nudge: 'Good idea, wrong instrument. This one has strings.',
-            },
-          ],
-          answer: 0,
-          explanation: 'The names under the guitar are the acts that played here.',
+          kind: 'read',
+          prompt:
+            'Find the two dates on the Star-Club stone. One is easy to spot even without the year: the club closed on the last day of December. In which month did it open?',
+          label: 'Month, as a number or a word',
+          accepted: ['April', '4', '04', 'квітень'],
+          numeric: false,
+          sketch: 'guitar',
+          hint: 'Find the date that starts with 13. In German dates the month is in the middle.',
+          explanation:
+            'The concerts began here on 13 April 1962. The last date on the stone is 31 December 1969. Find one more name on the stone for the poster.',
         },
+        view: 'Next to the drawing of a guitar are two dates in gold: 13.4.1962 and 31.12.1969.',
         sources: [
           wikipedia('Star-Club', 'de'),
           wikipedia('Große_Freiheit'),
@@ -744,31 +582,21 @@ export const questContent: QuestContent[] = [
           'In 1994 residents asked for a public park on this slope above the harbour. When the city had other plans they started planning anyway, with artists, sketches and later a planning container on the site.',
           'The project was shown at documenta 11 in Kassel in 2002, before the park existed. It was built between 2003 and 2005.',
         ],
-        detail: {
-          where: 'Find the palm trees above the harbour. Go up to one and knock on it.',
-          hint: 'They stand on their own little island in the park.',
-          view: 'It sounds like metal. The trunk and the long, curved leaves are painted steel.',
-        },
         challenge: {
           kind: 'choice',
-          prompt: 'What are the palms made of?',
+          prompt:
+            'The last show, high above the harbour. Find the palm trees, then look from the water to the lawn next to them. What does the outline of the lawn repeat, seen from the side?',
           options: [
-            {
-              label: 'Wood, like any decent palm',
-              picture: 'log',
-              nudge: 'In a Hamburg winter? Knock again.',
-            },
-            {
-              label: 'Plastic, blown up for the summer',
-              picture: 'beach-ball',
-              nudge: 'They stay up all year. Knock again.',
-            },
-            { label: 'Steel', picture: 'steel' },
+            { label: 'The steps of a landing stage', picture: 'lawn-steps' },
+            { label: 'The waves on the Elbe', picture: 'lawn-waves' },
+            { label: 'The rings of life belts', picture: 'lawn-rings' },
           ],
-          answer: 2,
+          answer: 1,
+          hint: 'Imagine somebody walking across the lawn. How does their head move against the horizon?',
           explanation:
-            'A real palm would not last long up here. The waves in the lawn next to them are a flying carpet.',
+            'The wavy lawn is called the “flying carpet”. If it were the soundtrack of your concert, where would you put the last chord?',
         },
+        view: 'Seen from the side, the lawn rises and falls in long, even curves, one after another. The river is right behind it.',
         sources: [
           {
             label: 'Hafen Hamburg: Antonipark / Park Fiction (German)',

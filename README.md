@@ -1,6 +1,6 @@
 # Hamburg Quest
 
-Three self-guided walks past 18 Hamburg landmarks, with a detail to find and a riddle to solve at every stop. It runs in the browser, needs no account, and includes a simulated walk so you can try it from anywhere.
+Three self-guided walks past 18 Hamburg landmarks, with a detail to find and a question to answer at every stop. It runs in the browser, needs no account, and includes a simulated walk so you can try it from anywhere.
 
 **[Open the app](https://hamburg-quest.vercel.app)**
 
@@ -21,7 +21,7 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
 ## What it does
 
 - **Three routes:** _Brick and fire_ (old town and Speicherstadt, 2.9 km), _Harbour marks_ (3.8 km) and _St. Pauli remix_ (3.7 km).
-- **A lost diary for each route:** find the detail, solve its riddle, get a diary page and a hint to the next stop. The six pages hold the lines of one final riddle. The diaries are invented and labelled as such; the facts at the stops are sourced.
+- **A lost diary for each route:** find the detail, answer a question about it, get a diary page and a hint to the next stop. Each stop adds a drawing and a letter to the route's album, and the six pages hold the lines of one final riddle. The diaries are invented and labelled as such; the facts at the stops are sourced.
 - **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
 - **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
 - **Questions you answer by looking:** a short, plain question about the thing in front of you, with three drawn answers, or a word or number to find on the spot. Every wrong answer gets its own reply.

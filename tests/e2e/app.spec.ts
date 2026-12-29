@@ -105,16 +105,17 @@ test('a visitor outside Hamburg is told why they are not on the map', async ({ p
   await expect(page.getByText(/You are outside central Hamburg/)).toBeVisible()
 })
 
-test('a wrong picture gets its own nudge, and a solved stop leads on', async ({ page }) => {
+test('a wrong answer opens the hint, and a solved stop leads on', async ({ page }) => {
   await page.goto(`/quests/${brick.id}`)
   await expect(page.getByRole('heading', { name: brick.storyline.title })).toBeVisible()
   await page.goto(`/quests/${brick.id}/${first.id}`)
   await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
   await page.getByRole('button', { name: 'Check answer' }).click()
   await expect(page.getByText('Choose a picture first.')).toBeVisible()
-  await page.getByRole('radio', { name: 'A ship in full sail' }).check()
+  await page.getByRole('radio', { name: 'A rock in the middle of the sea' }).check()
   await page.getByRole('button', { name: 'Check answer' }).click()
-  await expect(page.getByText(/^A fair guess in a port/)).toBeVisible()
+  await expect(page.getByText(first.challenge.hint)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Show a hint' })).toHaveCount(0)
   await expect(page.getByText(first.clue.page)).toBeHidden()
   await solve(page, first)
   await expect(page.getByText('Solved after 2 tries.')).toBeVisible()
@@ -123,22 +124,20 @@ test('a wrong picture gets its own nudge, and a solved stop leads on', async ({ 
   await expect(page.getByRole('link', { name: 'Continue to the next stop' })).toBeVisible()
 })
 
-test('a detail that is hard to find has two hints', async ({ page }) => {
+test('a typed stop has a hint on request and a description for closed places', async ({ page }) => {
   const stop = brick.stops[2]!
   await page.goto(`/quests/${brick.id}/${stop.id}`)
-  await expect(page.getByText(stop.detail.where)).toBeVisible()
-  await expect(page.getByText('I can’t find it')).toHaveCount(0) // opens on arrival
+  await expect(page.getByText('Opens when you reach this stop.')).toBeVisible()
   await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
-  await expect(page.getByText(stop.detail.hint)).toBeHidden()
-  await page.getByText('I can’t find it').click()
-  await expect(page.getByText(stop.detail.hint)).toBeVisible()
-  await expect(page.getByText(stop.detail.view)).toBeHidden()
-  await page.getByText(/^Still nothing/).click()
-  await expect(page.getByText(stop.detail.view)).toBeVisible()
+  await expect(page.getByText(stop.challenge.hint)).toBeHidden()
+  await page.getByRole('button', { name: 'Show a hint' }).click()
+  await expect(page.getByText(stop.challenge.hint)).toBeVisible()
+  await expect(page.getByText(stop.view)).toBeHidden()
+  await page.getByText('Closed, covered or hard to see?').click()
+  await expect(page.getByText(stop.view)).toBeVisible()
   await page.getByRole('textbox').fill('25')
   await page.getByRole('button', { name: 'Check answer' }).click()
-  if (stop.challenge.kind !== 'read') throw new Error('This stop should ask for a typed answer')
-  await expect(page.getByText(stop.challenge.nudge)).toBeVisible()
+  await expect(page.getByText(/^Not that one/)).toBeVisible()
   await solve(page, stop)
 })
 

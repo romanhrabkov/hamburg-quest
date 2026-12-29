@@ -10,15 +10,16 @@ export interface Source {
 }
 
 interface ChallengeBase {
+  /** Says where to look and asks one thing about it. */
   prompt: string
+  /** Opens on request or after the first wrong answer. */
+  hint: string
   explanation: string
 }
 
 export interface PictureOption {
   label: string
   picture: PictureId
-  /** What to look at again. Every wrong option has one; it must not name the answer. */
-  nudge?: string
 }
 
 /** Pick the drawing that matches what you see. */
@@ -34,19 +35,11 @@ export interface ReadChallenge extends ChallengeBase {
   label: string
   accepted: string[]
   numeric: boolean
-  nudge: string
+  /** The drawing for the album. A choice uses its right answer. */
+  sketch: PictureId
 }
 
 export type Challenge = ChoiceChallenge | ReadChallenge
-
-/** The one thing to find at a stop. The challenge is about it. */
-export interface Detail {
-  where: string
-  /** For people who are there and cannot find it. */
-  hint: string
-  /** What it looks like, for simulated walks and in case it is hidden or gone. */
-  view: string
-}
 
 /** What a solved stop gives: a diary page, and the way to the next stop. */
 export interface Clue {
@@ -61,6 +54,8 @@ export interface Clue {
 export interface Storyline {
   title: string
   premise: string[]
+  /** What the drawings from the stops are collected in. */
+  album: string
   riddle: {
     question: string
     /** The lines in the right order. */
@@ -77,7 +72,8 @@ export interface Stop {
   /** One line that says why this place is on the route. */
   tagline: string
   story: string[]
-  detail: Detail
+  /** What there is to see, without the answer. For simulated walks and closed places. */
+  view: string
   challenge: Challenge
   /** Only present when a published source backs the statement. */
   access?: { note: string; source: Source }

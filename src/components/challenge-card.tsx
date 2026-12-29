@@ -3,7 +3,7 @@
 import clsx from 'clsx'
 import { Check, Lock } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
-import { isCorrect, type Answer } from '@/lib/challenge'
+import { isCorrect, sketchOf, type Answer } from '@/lib/challenge'
 import { solvedFirstTry } from '@/lib/progress'
 import type { Challenge, ChoiceChallenge, ReadChallenge, Visit } from '@/lib/types'
 import { Picture } from './art/pictures'
@@ -12,11 +12,14 @@ import { Button, TextAnswer } from './ui'
 
 interface Props {
   challenge: Challenge
+  /** What there is to see here, for anyone who cannot see it. */
+  view: string
+  simulated: boolean
   visit: Visit | undefined
   onAnswer: (correct: boolean) => void
 }
 
-export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
+export function ChallengeCard({ challenge, view, simulated, visit, onAnswer }: Props) {
   const section = useKeepFocus<HTMLElement>()
   return (
     <section
@@ -36,25 +39,30 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
       ) : visit.solvedAt || visit.skipped ? (
         <Solved challenge={challenge} visit={visit} />
       ) : (
-        <ChallengeForm challenge={challenge} onAnswer={onAnswer} />
+        <ChallengeForm
+          challenge={challenge}
+          view={view}
+          simulated={simulated}
+          hinted={visit.wrongAnswers > 0}
+          onAnswer={onAnswer}
+        />
       )}
     </section>
   )
 }
 
 function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
-  const solution = challenge.kind === 'choice' ? challenge.options[challenge.answer] : undefined
   return (
     <div data-focus-home tabIndex={-1} className="outline-none">
       <p className="mt-2">{challenge.prompt}</p>
       <p className="mt-3 flex items-center gap-2.5 text-lg font-bold">
-        {solution && (
-          <Picture id={solution.picture} className="border-ink h-15 w-20 border-2 bg-white" />
-        )}
+        <Picture id={sketchOf(challenge)} className="border-ink h-15 w-20 border-2 bg-white" />
         <span className="stamp bg-copper grid size-6 shrink-0 place-items-center text-white">
           <Check aria-hidden="true" className="size-4" strokeWidth={3} />
         </span>
-        {challenge.kind === 'choice' ? solution?.label : challenge.accepted[0]}
+        {challenge.kind === 'choice'
+          ? challenge.options[challenge.answer]!.label
+          : challenge.accepted[0]}
       </p>
       <p className="mt-2">{challenge.explanation}</p>
       <p className="text-slate mt-3 text-sm">
@@ -70,13 +78,18 @@ function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
 
 function ChallengeForm({
   challenge,
+  view,
+  simulated,
+  hinted,
   onAnswer,
-}: {
-  challenge: Challenge
+}: Pick<Props, 'challenge' | 'view' | 'simulated'> & {
+  /** After a wrong answer the hint opens by itself. */
+  hinted: boolean
   onAnswer: (correct: boolean) => void
 }) {
   const [answer, setAnswer] = useState<Answer | null>(null)
   const [feedback, setFeedback] = useState('')
+  const [asked, setAsked] = useState(false)
 
   const change = (next: Answer) => {
     setAnswer(next)
@@ -90,11 +103,7 @@ function ChallengeForm({
       return
     }
     const correct = isCorrect(challenge, answer)
-    if (!correct) {
-      const nudge =
-        challenge.kind === 'choice' ? challenge.options[answer as number]?.nudge : challenge.nudge
-      setFeedback(nudge ?? 'Not that one. Have another look.')
-    }
+    if (!correct) setFeedback('Not that one. The hint may help.')
     onAnswer(correct)
   }
 
@@ -105,15 +114,43 @@ function ChallengeForm({
       ) : (
         <Read challenge={challenge} value={(answer as string | null) ?? ''} onChange={change} />
       )}
+      {simulated ? (
+        <Note title="If you were standing there">{view}</Note>
+      ) : (
+        <details className="mt-3">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
+            Closed, covered or hard to see?
+          </summary>
+          <p className="story">{view}</p>
+        </details>
+      )}
+      {(asked || hinted) && <Note title="Hint">{challenge.hint}</Note>}
       <p role="status" className={clsx('text-brick font-semibold', feedback && 'mt-4')}>
         {feedback}
       </p>
       <Button type="submit" variant="ink" className="mt-4 w-full">
         Check answer
       </Button>
+      {!asked && !hinted && (
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-2 w-full"
+          onClick={() => setAsked(true)}
+        >
+          Show a hint
+        </Button>
+      )}
     </form>
   )
 }
+
+const Note = ({ title, children }: { title: string; children: string }) => (
+  <div className="border-ink mt-4 border-l-4 pl-4">
+    <p className="font-semibold">{title}</p>
+    <p className="story mt-1">{children}</p>
+  </div>
+)
 
 function Choice({
   challenge,

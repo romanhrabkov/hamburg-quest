@@ -62,12 +62,12 @@ describe('arrival radius', () => {
 })
 
 describe('challenges', () => {
-  const base = { prompt: '', explanation: '' }
+  const base = { prompt: '', hint: '', explanation: '' }
 
   it('checks a chosen picture', () => {
     const options = [
-      { label: 'a', picture: 'gull' as const },
-      { label: 'b', picture: 'condor' as const },
+      { label: 'a', picture: 'record' as const },
+      { label: 'b', picture: 'guitar' as const },
     ]
     const choice = { ...base, kind: 'choice' as const, options, answer: 1 }
     expect(isCorrect(choice, 1)).toBe(true)
@@ -81,7 +81,7 @@ describe('challenges', () => {
       label: '',
       accepted: ['Hans'],
       numeric: false,
-      nudge: '',
+      sketch: 'plaque' as const,
     }
     for (const typed of ['Hans', ' hans ', 'HANS!']) expect(isCorrect(read, typed)).toBe(true)
     for (const typed of ['', 'Blanke', 'Hansa']) expect(isCorrect(read, typed)).toBe(false)

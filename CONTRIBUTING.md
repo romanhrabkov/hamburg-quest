@@ -10,7 +10,7 @@ Run the checks listed under [Tests](README.md#tests) before you open a pull requ
 
 The invented diaries are in `src/data/storylines.ts`. They may only repeat facts that the stop itself states. Every stop gives one line of the final riddle, and the first letters of the lines spell its answer.
 
-A riddle must be answerable by looking at the place: a detail to recognise, or a word or number that is written there. No dates or figures that you would have to know. Ask it plainly, in one sentence, and check that the name, tagline, prompt and options do not give the answer away. Wrong answers may be silly, except at places of war, fire and forced labour. Every stop needs a `detail` with a place to look, a hint for people who cannot find it, and a description for simulated walks. Drawings for the answers are in `src/components/art/pictures.tsx`.
+A question must be answerable by looking at the place: a detail to recognise, or a word or number that is written there. No dates or figures that you would have to know. The prompt says where to stand and what to look at, then asks one plain thing. Check that the name, tagline, prompt and options do not give the answer away. No jokes at places of war, fire and forced labour. Every stop needs a `hint`, and a `view` that describes what there is to see, for simulated walks and closed places. Drawings for the answers and the album are in `src/components/art/pictures.tsx`.
 
 If you move a stop, edit `src/data/stop-coordinates.json` and rebuild the routes:
 

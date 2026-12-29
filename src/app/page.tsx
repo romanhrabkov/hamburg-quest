@@ -16,7 +16,7 @@ const steps = [
     text: 'Every stop sends you to one thing on the building: a bird on a tower, a sign on a wall, a word above a door.',
   },
   {
-    title: 'Solve the riddle',
+    title: 'Answer the question',
     text: 'The answer is in front of you. It earns a page of a lost diary and a hint to the next stop. All six pages together make one last riddle.',
   },
 ]
