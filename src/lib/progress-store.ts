@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { stopLocating } from './location'
 import { allStops } from './quests'
 import { emptyProgress, parseProgress, recordAnswer, recordArrival, recordSkip } from './progress'
 import type { ProgressState } from './progress'
@@ -27,7 +28,8 @@ function getSnapshot(): ProgressState {
 
 function onStorage(event: StorageEvent) {
   if (event.key !== null && event.key !== STORAGE_KEY) return
-  state = undefined
+  state = load()
+  if (state.mode === 'demo') stopLocating()
   listeners.forEach((listener) => listener())
 }
 
@@ -52,6 +54,7 @@ function update(next: ProgressState) {
 
 export const progressActions = {
   setMode(mode: Mode) {
+    if (mode === 'demo') stopLocating()
     update({ ...getSnapshot(), mode })
   },
   arrive(stopId: string, via: ArrivalMethod) {

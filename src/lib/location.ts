@@ -40,8 +40,9 @@ export function startLocating() {
     return
   }
   set({ status: 'asking' })
-  watchId = navigator.geolocation.watchPosition(
+  const id = navigator.geolocation.watchPosition(
     ({ coords }) => {
+      if (watchId !== id) return
       clearLostTimer()
       set({
         status: 'on',
@@ -50,6 +51,7 @@ export function startLocating() {
       })
     },
     (error) => {
+      if (watchId !== id) return
       const denied = error.code === error.PERMISSION_DENIED
       // A brief signal loss should not wipe a position we already have.
       if (!denied && state.status === 'on') {
@@ -64,6 +66,7 @@ export function startLocating() {
     },
     { enableHighAccuracy: true, timeout: 15_000, maximumAge: 10_000 },
   )
+  watchId = id
 }
 
 function clearLostTimer() {
