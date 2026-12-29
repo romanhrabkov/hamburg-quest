@@ -17,6 +17,7 @@ export function SiteFooter() {
           </TextLink>
           , via Overture Maps.
         </p>
+        <p>© 2025–2026 Roman Hrabkov. All rights reserved.</p>
         <p>
           <Link
             href="/about"

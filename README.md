@@ -89,7 +89,7 @@ Decisions worth knowing about:
 
 ## Deployment
 
-The app runs on Vercel at [hamburg-quest.vercel.app](https://hamburg-quest.vercel.app), and every push to `main` is published. To deploy a copy, import the repository, keep the detected Next.js preset, and use Node.js 22 or newer. `NEXT_PUBLIC_SITE_URL` is [optional](.env.example). Location and offline support need HTTPS, which Vercel provides.
+The app runs on Vercel at [hamburg-quest.vercel.app](https://hamburg-quest.vercel.app), and every push to `main` is published. To deploy it (with permission, see [Licence](#licence-and-attribution)), import the repository, keep the detected Next.js preset, and use Node.js 22 or newer. `NEXT_PUBLIC_SITE_URL` is [optional](.env.example). Location and offline support need HTTPS, which Vercel provides.
 
 ## Privacy
 
@@ -112,6 +112,8 @@ See the [changelog](CHANGELOG.md) for release notes and the [first release archi
 
 ## Licence and attribution
 
+© 2025-2026 Roman Hrabkov. **All rights reserved.** The code, texts, questions, drawings and design are public to read, not to reuse. You may run an unmodified copy on your own computer to assess the work. Anything else needs written permission: see [LICENSE](LICENSE). For a commercial licence, [contact the author](https://github.com/romanhrabkov).
+
 Map data in `public/map` and `src/data/route-paths.json`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via the [Overture Maps Foundation](https://overturemaps.org), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
-Landmark drawings were made for this project. The logo was also drawn for this project. It refers to Hamburg's castle but is not the city's coat of arms, and this project is not connected to the city authorities. Fonts: Archivo and Source Serif 4 (SIL Open Font License). Icons: Lucide (ISC).
+Landmark drawings were made for this project. The logo was also drawn for this project. It refers to Hamburg's castle but is not the city's coat of arms, and this project is not connected to the city authorities. Fonts: Archivo and Source Serif 4 (SIL Open Font License). Icons: Lucide (ISC). Libraries and their licences are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

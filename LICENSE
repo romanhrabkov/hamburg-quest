@@ -1,0 +1,48 @@
+Hamburg Quest
+Copyright (c) 2025-2026 Roman Hrabkov. All rights reserved.
+
+This repository is public so that the work can be read and assessed. It is not
+open source.
+
+1. What you may do
+
+   a. Read the contents of this repository on GitHub.
+   b. Run an unmodified copy on your own computer, for a short time, only to
+      assess the author's work, for example when considering a job application,
+      a commission or a purchase. Delete the copy afterwards.
+   c. Use the published app as a visitor.
+
+   GitHub's Terms of Service separately let GitHub users view and fork public
+   repositories on GitHub. This licence does not limit those rights and does
+   not add to them.
+
+2. What needs written permission
+
+   Everything else, including copying, changing, publishing, hosting,
+   distributing, sublicensing or selling the code, texts, stories, questions,
+   drawings, logo or design, in whole or in part, and using them in another
+   product or service, commercial or not.
+
+   Rights that the law gives you and that a licence cannot remove are not
+   affected.
+
+3. Other people's work
+
+   Third-party material keeps its own licence. This includes the map data in
+   public/map and src/data/route-paths.json, which is available under the Open
+   Database License. See THIRD-PARTY-NOTICES.md.
+
+4. Earlier versions
+
+   Versions published before this licence was added carried the MIT License.
+   This licence does not withdraw permissions already granted for copies of
+   those versions. It applies to this version and to later ones.
+
+5. No warranty
+
+   The software and content are provided "as is", without warranty of any
+   kind. To the extent the law allows, the author is not liable for damage
+   arising from their use.
+
+For permission or a commercial licence, contact the author:
+https://github.com/romanhrabkov
