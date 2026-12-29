@@ -1,9 +1,14 @@
 import type { Challenge } from './types'
 
-export type Answer = number | string[]
+export type Answer = number | string | string[]
 
 export function isCorrect(challenge: Challenge, answer: Answer): boolean {
   switch (challenge.kind) {
+    case 'entry':
+      return (
+        typeof answer === 'string' &&
+        challenge.answers.some((value) => value.toLowerCase() === answer.trim().toLowerCase())
+      )
     case 'choice':
       return answer === challenge.answer
     case 'estimate':

@@ -90,7 +90,10 @@ function RealArrival({ stop }: { stop: Stop }) {
   )
 
   if (location.status === 'on') {
-    const metres = distance(location.position, stop.position)
+    const toStop = distance(location.position, stop.position)
+    const metres = stop.viewpoint
+      ? Math.min(toStop, distance(location.position, stop.viewpoint))
+      : toStop
     if (isAtStop(metres, location.accuracy)) {
       return (
         <>

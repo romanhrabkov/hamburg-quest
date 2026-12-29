@@ -7,6 +7,8 @@ export async function solve(page: Page, stop: Stop) {
   const { challenge } = stop
   if (challenge.kind === 'choice') {
     await page.getByRole('radio', { name: challenge.options[challenge.answer]! }).check()
+  } else if (challenge.kind === 'entry') {
+    await page.getByRole('textbox').fill(challenge.answers[0])
   } else if (challenge.kind === 'estimate') {
     await page.getByRole('slider').fill(String(challenge.answer))
   } else {

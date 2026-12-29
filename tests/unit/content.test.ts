@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { landmarkArt } from '@/components/art/landmarks'
 import { mapBounds } from '@/components/map/chart-style'
+import { isCorrect } from '@/lib/challenge'
 import { distance } from '@/lib/geo'
 import { allStops, questOfStop, quests, routeLength, routeMinutes } from '@/lib/quests'
 
@@ -27,7 +28,15 @@ describe('quest content', () => {
   it.each(allStops.map((stop) => [stop.id, stop.challenge] as const))(
     '%s has a solvable challenge',
     (_, challenge) => {
-      if (challenge.kind === 'choice') {
+      expect(challenge.clue?.trim()).toBeTruthy()
+      if (challenge.kind === 'entry') {
+        for (const answer of challenge.answers) {
+          expect(answer.trim()).toBeTruthy()
+          expect(isCorrect(challenge, `  ${answer.toUpperCase()}  `)).toBe(true)
+        }
+        expect(isCorrect(challenge, '')).toBe(false)
+        expect(isCorrect(challenge, challenge.answers[0] + '?')).toBe(false)
+      } else if (challenge.kind === 'choice') {
         expect(challenge.options[challenge.answer]).toBeDefined()
         expect(new Set(challenge.options).size).toBe(challenge.options.length)
       } else if (challenge.kind === 'order') {

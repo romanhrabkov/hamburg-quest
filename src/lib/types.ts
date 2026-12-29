@@ -8,6 +8,7 @@ export interface Source {
 }
 
 interface ChallengeBase {
+  clue?: string
   prompt: string
   explanation: string
 }
@@ -37,7 +38,13 @@ export interface EstimateChallenge extends ChallengeBase {
   tolerance: number
 }
 
-export type Challenge = ChoiceChallenge | OrderChallenge | EstimateChallenge
+export interface EntryChallenge extends ChallengeBase {
+  kind: 'entry'
+  inputMode: 'numeric' | 'text'
+  answers: [string, ...string[]]
+}
+
+export type Challenge = EntryChallenge | ChoiceChallenge | OrderChallenge | EstimateChallenge
 
 export interface Stop {
   id: string
@@ -51,6 +58,7 @@ export interface Stop {
   /** Only present when a published source backs the statement. */
   access?: { note: string; source: Source }
   sources: Source[]
+  viewpoint?: LngLat
   position: LngLat
 }
 

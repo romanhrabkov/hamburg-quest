@@ -108,8 +108,9 @@ test('a visitor outside Hamburg is told why they are not on the map', async ({ p
 test('wrong answers give a hint and can be corrected', async ({ page }) => {
   await page.goto(`/quests/${brick.id}/${first.id}`)
   await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
+  await page.getByRole('radio', { name: 'A gate between two turrets' }).check()
   await page.getByRole('button', { name: 'Check answer' }).click()
-  await expect(page.getByText('Too low. Go higher.')).toBeVisible()
+  await expect(page.getByText(first.challenge.clue!)).toBeVisible()
   await solve(page, first)
   await expect(page.getByText('Solved after 2 tries.')).toBeVisible()
 })
@@ -202,4 +203,25 @@ test('unknown addresses get a helpful page', async ({ page }) => {
   const response = await page.goto('/quests/brick-and-fire/atlantis')
   expect(response?.status()).toBe(404)
   await expect(page.getByRole('heading', { name: 'Off the chart' })).toBeVisible()
+})
+
+test('typed answers ignore case and spaces and blank input costs no attempts', async ({ page }) => {
+  await page.goto('/quests/harbour-marks/landungsbruecken')
+  await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
+  const field = page.getByRole('textbox')
+  await field.fill('  ')
+  await field.press('Enter')
+  await expect(page.getByText('Enter an answer first.')).toBeVisible()
+  await field.fill(' hAnS ')
+  await field.press('Enter')
+  await expect(page.getByText('Solved on the first try.')).toBeVisible()
+})
+
+test('Wasserschloss accepts the view from Poggenmühlenbrücke', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 53.546, longitude: 10.00205, accuracy: 5 })
+  await page.goto('/quests/brick-and-fire/wasserschloss')
+  await page.getByRole('button', { name: 'Use my location' }).click()
+  await page.getByRole('button', { name: 'Check in' }).click()
+  await expect(page.getByText('You were here, confirmed by GPS')).toBeVisible()
 })

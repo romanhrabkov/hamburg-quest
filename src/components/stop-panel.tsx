@@ -85,6 +85,7 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
       </div>
 
       <ChallengeCard
+        key={stop.id}
         challenge={stop.challenge}
         visit={visit}
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}

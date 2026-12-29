@@ -49,6 +49,8 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
 
 function solutionText(challenge: Challenge): string {
   switch (challenge.kind) {
+    case 'entry':
+      return challenge.answers[0]
     case 'choice':
       return challenge.options[challenge.answer]!
     case 'estimate':
@@ -82,6 +84,8 @@ function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
 
 function initialAnswer(challenge: Challenge): Answer | null {
   switch (challenge.kind) {
+    case 'entry':
+      return ''
     case 'choice':
       return null
     case 'estimate':
@@ -112,6 +116,7 @@ function ChallengeForm({
   onAnswer: (correct: boolean) => void
 }) {
   const [answer, setAnswer] = useState(() => initialAnswer(challenge))
+  const [showClue, setShowClue] = useState(false)
   const [feedback, setFeedback] = useState('')
 
   const change = (next: Answer) => {
@@ -121,17 +126,40 @@ function ChallengeForm({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
+    if (typeof answer === 'string' && !answer.trim()) {
+      setFeedback('Enter an answer first.')
+      return
+    }
     if (answer === null) {
       setFeedback('Choose an answer first.')
       return
     }
     const correct = isCorrect(challenge, answer)
-    if (!correct) setFeedback(wrongText(challenge, answer))
+    if (!correct) {
+      setShowClue(true)
+      setFeedback(
+        challenge.kind === 'entry' ? 'Not quite. Try again.' : wrongText(challenge, answer),
+      )
+    }
     onAnswer(correct)
   }
 
   return (
     <form onSubmit={submit} className="mt-2">
+      {challenge.kind === 'entry' && (
+        <label className="block">
+          {challenge.prompt}
+          <input
+            type="text"
+            inputMode={challenge.inputMode}
+            autoComplete="off"
+            maxLength={60}
+            value={answer as string}
+            onChange={(event) => change(event.target.value)}
+            className="border-ink focus-visible:outline-magenta mt-3 block min-h-12 w-full border-2 bg-white px-3 text-lg focus-visible:outline-3 focus-visible:outline-offset-2"
+          />
+        </label>
+      )}
       {challenge.kind === 'choice' && (
         <Choice challenge={challenge} value={answer as number | null} onChange={change} />
       )}
@@ -144,6 +172,16 @@ function ChallengeForm({
       <p role="status" className={clsx('text-brick font-semibold', feedback && 'mt-4')}>
         {feedback}
       </p>
+      {challenge.clue && (
+        <details
+          className="mt-3"
+          open={showClue}
+          onToggle={(event) => setShowClue(event.currentTarget.open)}
+        >
+          <summary className="cursor-pointer py-2 font-semibold underline">Hint</summary>
+          <p>{challenge.clue}</p>
+        </details>
+      )}
       <Button type="submit" variant="ink" className="mt-4 w-full">
         Check answer
       </Button>
