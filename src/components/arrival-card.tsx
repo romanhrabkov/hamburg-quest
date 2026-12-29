@@ -1,0 +1,142 @@
+'use client'
+
+import { Footprints, LocateFixed, MapPin } from 'lucide-react'
+import { walkTo } from '@/lib/demo'
+import { distance, formatDistance } from '@/lib/geo'
+import { isAtStop, startLocating, useLocation } from '@/lib/location'
+import { progressActions } from '@/lib/progress-store'
+import type { ArrivalMethod, Mode, Quest, Stop, Visit } from '@/lib/types'
+import { useWalk } from '@/lib/walker'
+import { Button } from './ui'
+import { useKeepFocus } from './use-keep-focus'
+
+const arrivalText: Record<ArrivalMethod, string> = {
+  gps: 'You were here, confirmed by GPS',
+  self: 'You marked this stop as visited',
+  simulated: 'Reached in a simulated walk',
+}
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' })
+
+export function ArrivalCard({
+  quest,
+  stop,
+  visit,
+  mode,
+}: {
+  quest: Quest
+  stop: Stop
+  visit: Visit | undefined
+  mode: Mode
+}) {
+  const section = useKeepFocus<HTMLElement>()
+  return (
+    <section
+      ref={section}
+      tabIndex={-1}
+      aria-label="Arrival"
+      aria-live="polite"
+      className="border-ink bg-land-pale border-2 p-4 outline-none"
+    >
+      {visit ? (
+        <p className="flex items-center gap-3">
+          <MapPin aria-hidden="true" className="stamp text-magenta size-7 shrink-0" />
+          <span>
+            <strong className="block">{arrivalText[visit.via]}</strong>
+            <span className="text-sm">{dateFormat.format(new Date(visit.arrivedAt))}</span>
+          </span>
+        </p>
+      ) : mode === 'demo' ? (
+        <SimulatedArrival quest={quest} stop={stop} />
+      ) : (
+        <RealArrival stop={stop} />
+      )}
+    </section>
+  )
+}
+
+function SimulatedArrival({ quest, stop }: { quest: Quest; stop: Stop }) {
+  const walk = useWalk()
+  if (walk?.toStopId === stop.id) {
+    return (
+      <p className="flex items-center gap-3 font-semibold">
+        <Footprints aria-hidden="true" className="text-magenta size-7 shrink-0" />
+        Walking to {stop.name}…
+      </p>
+    )
+  }
+  return (
+    <>
+      <p className="font-semibold">You have not simulated this stop yet.</p>
+      <Button className="mt-3 w-full" onClick={() => walkTo(quest, stop.id)}>
+        <Footprints aria-hidden="true" className="size-5" /> Walk here
+      </Button>
+    </>
+  )
+}
+
+function RealArrival({ stop }: { stop: Stop }) {
+  const location = useLocation()
+  const markSelf = (
+    <Button
+      variant="outline"
+      className="w-full"
+      onClick={() => progressActions.arrive(stop.id, 'self')}
+    >
+      I’m here, mark as visited
+    </Button>
+  )
+
+  if (location.status === 'on') {
+    const metres = distance(location.position, stop.position)
+    if (isAtStop(metres, location.accuracy)) {
+      return (
+        <>
+          <p className="font-semibold">You have arrived at {stop.name}.</p>
+          <Button className="mt-3 w-full" onClick={() => progressActions.arrive(stop.id, 'gps')}>
+            <MapPin aria-hidden="true" className="size-5" /> Check in
+          </Button>
+        </>
+      )
+    }
+    return (
+      <>
+        <p>
+          <strong>{formatDistance(metres)} away</strong> in a straight line. Check-in opens when you
+          are close.
+        </p>
+        <div className="mt-3">{markSelf}</div>
+      </>
+    )
+  }
+
+  const problem = {
+    off: null,
+    asking: null,
+    denied:
+      'Your browser is blocking location for this site. You can change that in the site settings, or carry on without it.',
+    unavailable: 'Your position could not be found right now. You can carry on without it.',
+  }[location.status]
+
+  return (
+    <>
+      <p>
+        {problem ?? (
+          <>
+            <strong>Are you there?</strong> Your location is only used on this device to see how
+            close you are. It is not saved or sent anywhere.
+          </>
+        )}
+      </p>
+      <div className="mt-3 flex flex-col gap-2.5">
+        {location.status !== 'denied' && (
+          <Button onClick={startLocating} disabled={location.status === 'asking'}>
+            <LocateFixed aria-hidden="true" className="size-5" />
+            {location.status === 'asking' ? 'Finding you…' : 'Use my location'}
+          </Button>
+        )}
+        {markSelf}
+      </div>
+    </>
+  )
+}
