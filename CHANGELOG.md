@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- New logo and app icons: an H drawn as a castle gate with a map pin, on a red shield.
+
 ### Fixed
 
 - Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.
