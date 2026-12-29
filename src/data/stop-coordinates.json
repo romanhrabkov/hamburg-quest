@@ -1,0 +1,110 @@
+{
+  "brick-and-fire": [
+    {
+      "id": "rathaus",
+      "lat": 53.55041,
+      "lng": 9.99239,
+      "access": {
+        "lat": 53.5508,
+        "lng": 9.9935
+      }
+    },
+    {
+      "id": "st-nikolai",
+      "lat": 53.5475,
+      "lng": 9.99067
+    },
+    {
+      "id": "deichstrasse",
+      "lat": 53.5461,
+      "lng": 9.98731
+    },
+    {
+      "id": "speicherstadt",
+      "lat": 53.54333,
+      "lng": 9.99194
+    },
+    {
+      "id": "wasserschloss",
+      "lat": 53.54557,
+      "lng": 10.00017
+    },
+    {
+      "id": "chilehaus",
+      "lat": 53.5483,
+      "lng": 10.0015
+    }
+  ],
+  "harbour-marks": [
+    {
+      "id": "elbphilharmonie",
+      "lat": 53.54133,
+      "lng": 9.98425
+    },
+    {
+      "id": "michel",
+      "lat": 53.5484,
+      "lng": 9.97892,
+      "access": {
+        "lat": 53.54845,
+        "lng": 9.97815
+      }
+    },
+    {
+      "id": "rickmer-rickmers",
+      "lat": 53.54458,
+      "lng": 9.97296
+    },
+    {
+      "id": "landungsbruecken",
+      "lat": 53.54569,
+      "lng": 9.97003
+    },
+    {
+      "id": "alter-elbtunnel",
+      "lat": 53.54588,
+      "lng": 9.9666
+    },
+    {
+      "id": "fischauktionshalle",
+      "lat": 53.54481,
+      "lng": 9.9517
+    }
+  ],
+  "st-pauli-remix": [
+    {
+      "id": "planten-un-blomen",
+      "lat": 53.5611,
+      "lng": 9.9833
+    },
+    {
+      "id": "gruener-bunker",
+      "lat": 53.55639,
+      "lng": 9.97,
+      "access": {
+        "lat": 53.55702,
+        "lng": 9.96969
+      }
+    },
+    {
+      "id": "davidwache",
+      "lat": 53.54888,
+      "lng": 9.96275
+    },
+    {
+      "id": "beatles-platz",
+      "lat": 53.5499,
+      "lng": 9.95733
+    },
+    {
+      "id": "star-club",
+      "lat": 53.55109,
+      "lng": 9.95746
+    },
+    {
+      "id": "park-fiction",
+      "lat": 53.54632,
+      "lng": 9.95714
+    }
+  ]
+}
