@@ -6,12 +6,15 @@ import type { ArrivalMethod, Mode, Quest, Visit, Visits } from './types'
  */
 export interface ProgressState {
   version: 1
+  /** Invalidates walks still running in other tabs after a reset or exit. */
+  demoGeneration: number
   mode: Mode
   visits: Record<Mode, Visits>
 }
 
 export const emptyProgress: ProgressState = {
   version: 1,
+  demoGeneration: 0,
   mode: 'real',
   visits: { real: {}, demo: {} },
 }
@@ -116,6 +119,10 @@ export function parseProgress(json: string | null, knownStops: ReadonlySet<strin
     if (!isRecord(data) || data.version !== 1 || !isRecord(data.visits)) return emptyProgress
     return {
       version: 1,
+      demoGeneration:
+        typeof data.demoGeneration === 'number' && Number.isSafeInteger(data.demoGeneration)
+          ? data.demoGeneration
+          : 0,
       mode: data.mode === 'demo' ? 'demo' : 'real',
       visits: {
         real: parseVisits(data.visits.real, 'real', knownStops),

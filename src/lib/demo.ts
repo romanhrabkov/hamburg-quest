@@ -1,7 +1,7 @@
 'use client'
 
 import { progressActions } from './progress-store'
-import { placeWalker, removeWalker, startWalk } from './walker'
+import { placeWalker, startWalk } from './walker'
 import type { Quest } from './types'
 
 export function enterDemo() {
@@ -9,14 +9,7 @@ export function enterDemo() {
 }
 
 export function leaveDemo() {
-  removeWalker()
   progressActions.setMode('real')
-}
-
-/** Stop any walk first, or its arrival would be logged after the reset. */
-export function resetDemo() {
-  removeWalker()
-  progressActions.reset('demo')
 }
 
 export function walkTo(quest: Quest, stopId: string) {

@@ -12,6 +12,7 @@ import type { Quest, Visits } from '@/lib/types'
 import { LandfallView } from './art/landfall'
 import { ProgressScale } from './progress-scale'
 import { QuestFacts } from './quest-facts'
+import { SimulateButton } from './simulate-button'
 import { SeamarkIcon } from './seamark'
 import { Button, ButtonLink } from './ui'
 
@@ -162,15 +163,7 @@ function StartActions({
       <ButtonLink href={stopHref(quest.id, next.id)}>
         {started ? `Continue at ${next.name}` : `Start at ${next.name}`}
       </ButtonLink>
-      <Button
-        variant="outline"
-        onClick={() => {
-          walkTo(quest, quest.stops[0]!.id)
-          router.push(stopHref(quest.id, quest.stops[0]!.id))
-        }}
-      >
-        Not in Hamburg? Simulate the walk
-      </Button>
+      <SimulateButton quest={quest} />
     </div>
   )
 }
@@ -203,6 +196,7 @@ function Completion({
         </div>
       </div>
       <div className="mt-4 flex flex-col gap-3">
+        {simulated && <SimulateButton quest={quest} />}
         <ButtonLink href="/logbook">Open your logbook</ButtonLink>
         <ButtonLink href="/explore" variant="outline">
           Choose another route

@@ -17,7 +17,7 @@ const steps = [
   },
   {
     title: 'Solve the challenge',
-    text: 'Guess a number, put events in order, or pick the right answer. Every solved stop fills in your logbook.',
+    text: 'Look for a detail nearby, then choose an answer or type a name or number. Open Hint if you get stuck.',
   },
 ]
 

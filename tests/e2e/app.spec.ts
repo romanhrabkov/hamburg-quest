@@ -11,6 +11,7 @@ test('landing page leads to the map without a registration', async ({ page }) =>
   page.on('console', (message) => message.type() === 'error' && problems.push(message.text()))
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Walk Hamburg by its landmarks')
+  await expect(page.getByText(/choose an answer or type a name or number/)).toBeVisible()
   await page.getByRole('link', { name: 'Open the map' }).click()
   await expect(page).toHaveURL('/explore')
   await mapReady(page)
@@ -164,6 +165,54 @@ test.describe('simulated walk', () => {
     await expect(
       page.getByText(/1 of 18 stops solved, 5 skipped, 1 of 8 achievements/),
     ).toBeVisible()
+    await page.goto(`/quests/${harbour.id}/${harbour.stops[0]!.id}`)
+    await page.getByRole('button', { name: 'Play this skipped stop' }).click()
+    await solve(page, harbour.stops[0]!)
+    await page.goto('/logbook')
+    await expect(page.getByText(/2 of 18 stops solved, 4 skipped/)).toBeVisible()
+  })
+
+  test('restarting from home preserves other routes and real visits', async ({ page }) => {
+    await page.goto('/')
+    await page.evaluate(
+      ([ids, other]) => {
+        const now = new Date().toISOString()
+        const solved = { via: 'simulated', arrivedAt: now, solvedAt: now, wrongAnswers: 0 }
+        const demo = Object.fromEntries(ids.map((id) => [id, { ...solved, skipped: true }]))
+        const visits = {
+          real: { rathaus: { ...solved, via: 'self' } },
+          demo: { ...demo, ...Object.fromEntries(other.map((id) => [id, solved])) },
+        }
+        localStorage.setItem(
+          'hamburg-quest:progress',
+          JSON.stringify({ version: 1, mode: 'demo', visits }),
+        )
+      },
+      [brick.stops.map((stop) => stop.id), harbour.stops.map((stop) => stop.id)] as const,
+    )
+    await page.reload()
+    await page.getByRole('button', { name: 'Restart Brick and fire simulation' }).click()
+    await expect(page.getByText('Reached in a simulated walk')).toBeVisible()
+    await expect(page.getByRole('radio').first()).toBeVisible()
+    await page.goto('/logbook')
+    await expect(page.getByText(/6 of 18 stops solved/)).toBeVisible()
+    await page.getByRole('button', { name: 'End simulation' }).click()
+    await expect(page.getByText(/1 of 18 stops solved/)).toBeVisible()
+  })
+
+  test('answer selection and hints stay in their own mode', async ({ page }) => {
+    await page.goto(`/quests/${brick.id}/${first.id}`)
+    await page.getByRole('button', { name: 'I’m here, mark as visited' }).click()
+    await page.goto(`/quests/${brick.id}`)
+    await page.getByRole('button', { name: /Simulate the walk/ }).click()
+    const wrong = page.getByRole('radio', { name: 'A gate between two turrets' })
+    await wrong.check()
+    await page.getByRole('button', { name: 'Check answer' }).click()
+    await expect(page.getByText(first.challenge.clue!)).toBeVisible()
+    await page.getByRole('button', { name: 'End simulation' }).click()
+    await expect(page.getByText('You marked this stop as visited')).toBeVisible()
+    await expect(wrong).not.toBeChecked()
+    await expect(page.getByText(first.challenge.clue!)).toBeHidden()
   })
 })
 
@@ -184,6 +233,23 @@ test('clearing the simulation also stops a walk in progress', async ({ page }) =
   await page.getByRole('button', { name: 'Clear progress', exact: true }).click()
   await page.waitForTimeout(3000) // longer than the walk
   await expect(page.getByText('Nothing logged yet.')).toBeVisible()
+})
+
+test('clearing in another tab stops a pending walk', async ({ page, context }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /Simulate a walk/ }).click()
+  await expect(page.getByText('Reached in a simulated walk')).toBeVisible()
+  const other = await context.newPage()
+  await other.goto('/logbook')
+  await other.getByRole('button', { name: 'Clear simulated progress' }).click()
+  await page.goto(`/quests/${brick.id}/${brick.stops[1]!.id}`)
+  const walk = page.getByRole('button', { name: 'Walk here' })
+  await walk.click()
+  await expect(page.getByText(/^Walking to/)).toBeVisible()
+  await other.getByRole('button', { name: 'Clear progress', exact: true }).click()
+  await expect(walk).toBeVisible()
+  await page.reload()
+  await expect(walk).toBeVisible()
 })
 
 test('the animated walk ends in an arrival', async ({ page }) => {

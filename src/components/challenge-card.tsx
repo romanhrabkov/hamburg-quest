@@ -18,10 +18,11 @@ import { Button } from './ui'
 interface Props {
   challenge: Challenge
   visit: Visit | undefined
+  onReplay: () => void
   onAnswer: (correct: boolean) => void
 }
 
-export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
+export function ChallengeCard({ challenge, visit, onReplay, onAnswer }: Props) {
   const section = useKeepFocus<HTMLElement>()
   return (
     <section
@@ -38,7 +39,11 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
           <Lock aria-hidden="true" className="size-5 shrink-0" />
           Opens when you reach this stop.
         </p>
-      ) : visit.solvedAt || visit.skipped ? (
+      ) : visit.skipped ? (
+        <Button className="mt-4 w-full" onClick={onReplay}>
+          Play this skipped stop
+        </Button>
+      ) : visit.solvedAt ? (
         <Solved challenge={challenge} visit={visit} />
       ) : (
         <ChallengeForm challenge={challenge} onAnswer={onAnswer} />
@@ -72,11 +77,9 @@ function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
       </p>
       <p className="mt-2">{challenge.explanation}</p>
       <p className="text-slate mt-3 text-sm">
-        {visit.skipped
-          ? 'Skipped in the simulated walk.'
-          : solvedFirstTry(visit)
-            ? 'Solved on the first try.'
-            : `Solved after ${visit.wrongAnswers + 1} tries.`}
+        {solvedFirstTry(visit)
+          ? 'Solved on the first try.'
+          : `Solved after ${visit.wrongAnswers + 1} tries.`}
       </p>
     </div>
   )

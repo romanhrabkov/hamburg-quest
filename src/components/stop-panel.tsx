@@ -85,13 +85,14 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
       </div>
 
       <ChallengeCard
-        key={stop.id}
+        key={`${mode}:${stop.id}:${visit?.arrivedAt ?? 'open'}`}
+        onReplay={() => progressActions.reopenSkipped(stop.id)}
         challenge={stop.challenge}
         visit={visit}
         onAnswer={(correct) => progressActions.answer(stop.id, correct)}
       />
 
-      {(visit?.solvedAt || visit?.skipped) && (
+      {visit?.solvedAt && (
         <div className="rise flex flex-col gap-3 px-5 pt-6 lg:px-7">
           {progress.complete ? (
             <ButtonLink href={questHref(quest.id)}>See your finished route</ButtonLink>

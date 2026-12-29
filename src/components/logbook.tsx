@@ -5,7 +5,6 @@ import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { useRef } from 'react'
 import { achievements, earnedAchievements } from '@/lib/achievements'
-import { resetDemo } from '@/lib/demo'
 import { questProgress, stopStatus } from '@/lib/progress'
 import { progressActions, useHydrated, useProgress } from '@/lib/progress-store'
 import { allStops, questHref, quests, stopHref } from '@/lib/quests'
@@ -153,6 +152,7 @@ export function Logbook() {
       )}
 
       <dialog
+        key={mode}
         ref={dialog}
         aria-labelledby="reset-title"
         className="border-ink backdrop:bg-ink/60 m-auto max-w-md border-2 bg-white p-6"
@@ -172,8 +172,8 @@ export function Logbook() {
           <Button
             onClick={() => {
               dialog.current?.close()
-              if (simulated) resetDemo()
-              else progressActions.reset('real')
+              if (simulated) progressActions.resetDemo()
+              else progressActions.resetReal()
             }}
           >
             Clear progress

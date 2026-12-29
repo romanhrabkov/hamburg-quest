@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { stopLocating } from './location'
+import { removeWalker } from './walker'
 import { allStops } from './quests'
 import { emptyProgress, parseProgress, recordAnswer, recordArrival, recordSkip } from './progress'
 import type { ProgressState } from './progress'
@@ -28,7 +29,9 @@ function getSnapshot(): ProgressState {
 
 function onStorage(event: StorageEvent) {
   if (event.key !== null && event.key !== STORAGE_KEY) return
+  const previous = state
   state = load()
+  if (state.mode !== 'demo' || previous?.demoGeneration !== state.demoGeneration) removeWalker()
   if (state.mode === 'demo') stopLocating()
   listeners.forEach((listener) => listener())
 }
@@ -55,11 +58,15 @@ function update(next: ProgressState) {
 export const progressActions = {
   setMode(mode: Mode) {
     if (mode === 'demo') stopLocating()
-    update({ ...getSnapshot(), mode })
+    const current = getSnapshot()
+    if (mode === current.mode) return
+    if (mode === 'real') removeWalker()
+    update({ ...current, mode, demoGeneration: current.demoGeneration + (mode === 'real' ? 1 : 0) })
   },
   arrive(stopId: string, via: ArrivalMethod) {
     const current = getSnapshot()
     const mode: Mode = via === 'simulated' ? 'demo' : 'real'
+    if (current.mode !== mode) return
     const visits = recordArrival(current.visits[mode], stopId, via)
     update({ ...current, visits: { ...current.visits, [mode]: visits } })
   },
@@ -74,9 +81,30 @@ export const progressActions = {
     const demo = stopIds.reduce((visits, id) => recordSkip(visits, id), current.visits.demo)
     update({ ...current, visits: { ...current.visits, demo } })
   },
-  reset(mode: Mode) {
+  reopenSkipped(stopId: string) {
     const current = getSnapshot()
-    update({ ...current, visits: { ...current.visits, [mode]: {} } })
+    const visit = current.visits.demo[stopId]
+    if (current.mode !== 'demo' || !visit?.skipped) return
+    const demo = {
+      ...current.visits.demo,
+      [stopId]: { ...visit, skipped: false, arrivedAt: new Date().toISOString() },
+    }
+    update({ ...current, visits: { ...current.visits, demo } })
+  },
+  resetDemo(stopIds?: string[]) {
+    removeWalker()
+    const current = getSnapshot()
+    const demo = stopIds ? { ...current.visits.demo } : {}
+    for (const id of stopIds ?? []) delete demo[id]
+    update({
+      ...current,
+      demoGeneration: current.demoGeneration + 1,
+      visits: { ...current.visits, demo },
+    })
+  },
+  resetReal() {
+    const current = getSnapshot()
+    update({ ...current, visits: { ...current.visits, real: {} } })
   },
 }
 
