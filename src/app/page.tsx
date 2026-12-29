@@ -1,150 +1,103 @@
-'use client'
+import Link from 'next/link'
+import { Skyline, LandfallView } from '@/components/art/landfall'
+import { HeroActions } from '@/components/hero-actions'
+import { QuestFacts } from '@/components/quest-facts'
+import { SeamarkIcon } from '@/components/seamark'
+import { SiteFooter } from '@/components/site-footer'
+import { questHref, quests } from '@/lib/quests'
 
-import { useEffect, useState } from 'react'
-import dynamic from 'next/dynamic'
-import { motion } from 'framer-motion'
-import { MapPin, Compass, Star, Users } from 'lucide-react'
-import LoadingSpinner from '@/components/LoadingSpinner'
-import LocationPermissionPrompt from '@/components/LocationPermissionPrompt'
-import { requestLocationPermission } from '@/lib/utils'
+const steps = [
+  {
+    title: 'Walk to a stop',
+    text: 'Follow the magenta line on the map. Check in with GPS, or mark the stop yourself if you would rather not share your location.',
+  },
+  {
+    title: 'Read, then look up',
+    text: 'Each place has a short story and one detail to find while you are standing in front of it.',
+  },
+  {
+    title: 'Solve the challenge',
+    text: 'Guess a number, put events in order, or pick the right answer. Every solved stop fills in your logbook.',
+  },
+]
 
-// Dynamically import the map component to avoid SSR issues
-const InteractiveMap = dynamic(() => import('@/components/InteractiveMap'), {
-  ssr: false,
-  loading: () => <LoadingSpinner />
-})
-
-export default function Home() {
-  const [isLoading, setIsLoading] = useState(true)
-  const [showWelcome, setShowWelcome] = useState(true)
-  const [showLocationPrompt, setShowLocationPrompt] = useState(false)
-  const [locationPermissionGranted, setLocationPermissionGranted] = useState(false)
-
-  useEffect(() => {
-    // Simulate initial loading
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 1500)
-
-    return () => clearTimeout(timer)
-  }, [])
-
-  const handleStartQuest = () => {
-    setShowWelcome(false)
-    setShowLocationPrompt(true)
-  }
-
-  const handleLocationAllow = async () => {
-    try {
-      await requestLocationPermission()
-      setLocationPermissionGranted(true)
-      setShowLocationPrompt(false)
-    } catch (error) {
-      console.warn('Location permission denied:', error)
-      // Continue without location
-      setShowLocationPrompt(false)
-    }
-  }
-
-  const handleLocationDeny = () => {
-    setShowLocationPrompt(false)
-  }
-
-  if (isLoading) {
-    return <LoadingSpinner />
-  }
-
-  if (showWelcome) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 flex items-center justify-center p-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-md w-full text-center"
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-            className="mb-8"
-          >
-            <div className="w-24 h-24 mx-auto bg-primary-500 rounded-full flex items-center justify-center mb-4">
-              <MapPin className="w-12 h-12 text-white" />
-            </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-4xl font-bold text-gray-900 mb-4"
-          >
-            Hamburg Quest
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="text-lg text-gray-600 mb-8 leading-relaxed"
-          >
-            Discover Hamburg's hidden stories through interactive quests and location-based adventures.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="grid grid-cols-3 gap-4 mb-8"
-          >
-            <div className="text-center">
-              <Compass className="w-6 h-6 mx-auto text-primary-500 mb-2" />
-              <p className="text-sm text-gray-600">Explore</p>
-            </div>
-            <div className="text-center">
-              <Star className="w-6 h-6 mx-auto text-primary-500 mb-2" />
-              <p className="text-sm text-gray-600">Learn</p>
-            </div>
-            <div className="text-center">
-              <Users className="w-6 h-6 mx-auto text-primary-500 mb-2" />
-              <p className="text-sm text-gray-600">Share</p>
-            </div>
-          </motion.div>
-
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleStartQuest}
-            className="w-full bg-primary-500 text-white font-semibold py-4 px-6 rounded-xl shadow-lg hover:bg-primary-600 transition-all duration-200"
-          >
-            Start Your Quest
-          </motion.button>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
-            className="text-sm text-gray-500 mt-4"
-          >
-            Location access required for the best experience
-          </motion.p>
-        </motion.div>
-      </div>
-    )
-  }
-
+export default function HomePage() {
   return (
-    <main className="relative">
-      <InteractiveMap />
-      <LocationPermissionPrompt
-        isVisible={showLocationPrompt}
-        onAllow={handleLocationAllow}
-        onDeny={handleLocationDeny}
-      />
+    <main id="content" tabIndex={-1} className="flex-1 outline-none">
+      <section className="bg-land flex min-h-[calc(100svh-var(--spacing-header)-var(--spacing-tabs))] flex-col overflow-hidden lg:min-h-[min(52rem,calc(100svh-var(--spacing-header)))]">
+        <div className="mx-auto w-full max-w-7xl flex-1 px-5 pt-10 pb-8 lg:px-10 lg:pt-20">
+          <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
+            Walk Hamburg by its landmarks
+          </h1>
+          <p className="mt-5 max-w-xl text-lg lg:text-xl">
+            Three self-guided routes past 18 places, with a story and a small challenge at each one.
+            No account needed.
+          </p>
+          <HeroActions />
+        </div>
+        <Skyline className="block h-[32svh] min-h-56 w-full lg:h-[46svh]" />
+      </section>
+
+      <section aria-labelledby="routes" className="mx-auto max-w-7xl px-5 py-14 lg:px-10 lg:py-20">
+        <h2 id="routes" className="text-3xl lg:text-4xl">
+          Three routes, one city
+        </h2>
+        <ul className="mt-8 lg:mt-10">
+          {quests.map((quest) => (
+            <li key={quest.id} className="border-ink border-t-2 last:border-b-2">
+              <Link
+                href={questHref(quest.id)}
+                className="group hover:bg-mist grid gap-x-10 lg:grid-cols-2"
+              >
+                <div className="order-2 py-6 lg:order-1 lg:py-9 lg:pl-1">
+                  <h3 className="flex items-center gap-3 text-2xl lg:text-3xl">
+                    <SeamarkIcon mark={quest.seamark} className="text-magenta size-6 shrink-0" />
+                    <span className="decoration-magenta decoration-3 underline-offset-6 group-hover:underline">
+                      {quest.title}
+                    </span>
+                  </h3>
+                  <p className="mt-3 max-w-lg text-lg">{quest.summary}</p>
+                  <div className="mt-5">
+                    <QuestFacts quest={quest} />
+                  </div>
+                </div>
+                <div className="border-ink order-1 grid grid-cols-3 overflow-hidden max-lg:-mx-5 max-lg:border-b-2 lg:order-2 lg:border-l-2">
+                  {[quest.stops[0]!, quest.stops[3]!, quest.stops[5]!].map((stop) => (
+                    <LandfallView
+                      key={stop.id}
+                      stopId={stop.id}
+                      className="h-36 w-full lg:h-full lg:min-h-60"
+                    />
+                  ))}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="how" className="border-ink bg-water-pale border-t-2">
+        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-10 lg:py-20">
+          <h2 id="how" className="text-3xl lg:text-4xl">
+            How a quest works
+          </h2>
+          <ol className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-12">
+            {steps.map(({ title, text }, i) => (
+              <li key={title} className="border-ink border-t-2 pt-4">
+                <h3 className="text-xl">
+                  {i + 1}. {title}
+                </h3>
+                <p className="mt-2 text-lg">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 max-w-2xl text-lg">
+            <strong>Your location stays with you.</strong> The app asks for it only when you press a
+            button, compares it with the next stop on your device, and never saves or sends it.
+          </p>
+        </div>
+      </section>
+      <SiteFooter />
     </main>
   )
 }
