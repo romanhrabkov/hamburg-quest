@@ -118,4 +118,4 @@ Code: [MIT](LICENSE).
 
 Map data in `public/map` and `src/data/route-paths.json`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via the [Overture Maps Foundation](https://overturemaps.org), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
-Landmark drawings and the logo were made for this project and are covered by the MIT licence. The logo refers to Hamburg's castle but is not the city's coat of arms, and this project is not connected to the city authorities. Fonts: Archivo and Source Serif 4 (SIL Open Font License). Icons: Lucide (ISC).
+Landmark drawings were made for this project and are covered by the MIT licence. The logo was also drawn for this project. It refers to Hamburg's castle but is not the city's coat of arms, and this project is not connected to the city authorities. Fonts: Archivo and Source Serif 4 (SIL Open Font License). Icons: Lucide (ISC).
