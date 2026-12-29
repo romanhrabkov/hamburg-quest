@@ -23,7 +23,9 @@ export function Logbook() {
   const root = useKeepFocus<HTMLDivElement>()
 
   const simulated = mode === 'demo'
-  const solved = allStops.filter((stop) => visits[stop.id]?.solvedAt).length
+  const statuses = allStops.map((stop) => stopStatus(visits, stop.id))
+  const solved = statuses.filter((status) => status === 'done').length
+  const skipped = statuses.filter((status) => status === 'skipped').length
   const empty = Object.keys(visits).length === 0
   const earned = earnedAchievements(visits, quests, mode)
   const hiddenDemo = !simulated && Object.keys(all.demo).length > 0
@@ -36,7 +38,7 @@ export function Logbook() {
       <p className="mt-3 max-w-2xl text-lg">
         {empty
           ? 'Nothing logged yet. Reach a stop and solve its challenge, and it will appear here.'
-          : `${solved} of ${allStops.length} stops solved, ${earned.size} of ${achievements.length} achievements earned.`}
+          : `${solved} of ${allStops.length} stops solved, ${skipped ? `${skipped} skipped, ` : ''}${earned.size} of ${achievements.length} achievements earned.`}
         {simulated && ' These entries come from a simulated walk, not from real visits.'}
       </p>
       {empty && (
@@ -75,7 +77,8 @@ export function Logbook() {
             </div>
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
               {quest.stops.map((stop) => {
-                const done = stopStatus(visits, stop.id) === 'done'
+                const status = stopStatus(visits, stop.id)
+                const done = status === 'done'
                 return (
                   <li key={stop.id}>
                     <Link href={stopHref(quest.id, stop.id)} className="group block">
@@ -93,7 +96,11 @@ export function Logbook() {
                         )}
                       >
                         {stop.name}
-                        <span className="sr-only">{done ? ', solved' : ', not solved'}</span>
+                        {status === 'skipped' ? (
+                          ' (skipped)'
+                        ) : (
+                          <span className="sr-only">{done ? ', solved' : ', not solved'}</span>
+                        )}
                       </span>
                     </Link>
                   </li>

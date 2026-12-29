@@ -82,6 +82,9 @@ export function QuestPanel({ questId }: { questId: string }) {
                     <span className="sr-only">Solved</span>
                   </span>
                 )}
+                {status === 'skipped' && (
+                  <span className="text-slate shrink-0 text-sm font-semibold">Skipped</span>
+                )}
                 {status === 'arrived' && (
                   <span className="text-magenta shrink-0 text-sm font-semibold">Here now</span>
                 )}

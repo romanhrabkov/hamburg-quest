@@ -17,6 +17,7 @@ export function ProgressScale({ quest, visits }: { quest: Quest; visits: Visits 
               status === 'done' && 'bg-ink not-last:border-r-white',
               status === 'arrived' && 'bg-magenta',
               status === 'open' && 'bg-white',
+              status === 'skipped' && 'hatch',
             )}
           />
         ))}

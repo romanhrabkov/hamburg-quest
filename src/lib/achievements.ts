@@ -74,9 +74,11 @@ export const achievements: Achievement[] = [
 ]
 
 export function earnedAchievements(visits: Visits, quests: Quest[], mode: Mode): Set<string> {
+  // A shortcut advances the demo itinerary but earns no visit or solution credit.
+  const played = Object.fromEntries(Object.entries(visits).filter(([, visit]) => !visit.skipped))
   return new Set(
     achievements
-      .filter((a) => !(a.realOnly && mode === 'demo') && a.earned(visits, quests))
+      .filter((a) => !(a.realOnly && mode === 'demo') && a.earned(played, quests))
       .map((a) => a.id),
   )
 }

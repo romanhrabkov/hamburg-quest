@@ -33,7 +33,7 @@ export function recordAnswer(
   now = new Date(),
 ): Visits {
   const visit = visits[stopId]
-  if (!visit || visit.solvedAt) return visits
+  if (!visit || visit.solvedAt || visit.skipped) return visits
   const next: Visit = correct
     ? { ...visit, solvedAt: now.toISOString() }
     : { ...visit, wrongAnswers: visit.wrongAnswers + 1 }
@@ -42,21 +42,21 @@ export function recordAnswer(
 
 /** Simulated walks only: close a stop without playing it. */
 export function recordSkip(visits: Visits, stopId: string, now = new Date()): Visits {
-  if (visits[stopId]?.solvedAt) return visits
+  if (visits[stopId]?.solvedAt || visits[stopId]?.skipped) return visits
   const arrived = recordArrival(visits, stopId, 'simulated', now)
-  const solved = recordAnswer(arrived, stopId, true, now)
-  return { ...solved, [stopId]: { ...solved[stopId]!, skipped: true } }
+  return { ...arrived, [stopId]: { ...arrived[stopId]!, skipped: true } }
 }
 
 /** Solved by answering, without a wrong try. */
 export const solvedFirstTry = (visit: Visit | undefined): boolean =>
   Boolean(visit?.solvedAt && !visit.skipped && visit.wrongAnswers === 0)
 
-export type StopStatus = 'open' | 'arrived' | 'done'
+export type StopStatus = 'open' | 'arrived' | 'done' | 'skipped'
 
 export function stopStatus(visits: Visits, stopId: string): StopStatus {
   const visit = visits[stopId]
   if (!visit) return 'open'
+  if (visit.skipped) return 'skipped'
   return visit.solvedAt ? 'done' : 'arrived'
 }
 
@@ -72,12 +72,13 @@ export interface QuestProgress {
 export function questProgress(quest: Quest, visits: Visits): QuestProgress {
   const statuses = quest.stops.map((stop) => stopStatus(visits, stop.id))
   const done = statuses.filter((status) => status === 'done').length
+  const next = statuses.findIndex((status) => status === 'open' || status === 'arrived')
   return {
     done,
     total: quest.stops.length,
     started: statuses.some((status) => status !== 'open'),
-    complete: done === quest.stops.length,
-    nextStopId: quest.stops[statuses.findIndex((status) => status !== 'done')]?.id,
+    complete: next === -1,
+    nextStopId: quest.stops[next]?.id,
   }
 }
 
@@ -94,12 +95,14 @@ function parseVisits(value: unknown, mode: Mode, knownStops: ReadonlySet<string>
     if (!knownStops.has(stopId) || !isRecord(raw) || !isDate(raw.arrivedAt)) continue
     const via = methods.find((method) => method === raw.via)
     if (!via || (via === 'simulated') !== (mode === 'demo')) continue
+    // Older versions also stored a solved timestamp for skipped stops.
+    const skipped = mode === 'demo' && raw.skipped === true
     visits[stopId] = {
       via,
       arrivedAt: raw.arrivedAt,
       wrongAnswers: typeof raw.wrongAnswers === 'number' ? raw.wrongAnswers : 0,
-      ...(isDate(raw.solvedAt) && { solvedAt: raw.solvedAt }),
-      ...(raw.skipped === true && { skipped: true }),
+      ...(!skipped && isDate(raw.solvedAt) && { solvedAt: raw.solvedAt }),
+      ...(skipped && { skipped: true }),
     }
   }
   return visits

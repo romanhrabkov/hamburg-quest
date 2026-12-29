@@ -38,7 +38,7 @@ export function ChallengeCard({ challenge, visit, onAnswer }: Props) {
           <Lock aria-hidden="true" className="size-5 shrink-0" />
           Opens when you reach this stop.
         </p>
-      ) : visit.solvedAt ? (
+      ) : visit.solvedAt || visit.skipped ? (
         <Solved challenge={challenge} visit={visit} />
       ) : (
         <ChallengeForm challenge={challenge} onAnswer={onAnswer} />
