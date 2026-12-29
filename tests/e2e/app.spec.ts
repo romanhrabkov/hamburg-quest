@@ -73,6 +73,29 @@ test('GPS check-in opens only near the stop and stores no position', async ({ pa
   expect(stored).not.toMatch(/53\.5|9\.99/)
 })
 
+test('entering a simulation stops GPS and leaving it requires a fresh opt-in', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 53.5505, longitude: 9.9926, accuracy: 10 })
+  await page.goto(`/quests/${brick.id}`)
+  const show = page.getByRole('button', { name: 'Show my location' })
+  const stop = page.getByRole('button', { name: 'Stop showing my location' })
+  await show.click()
+  await expect(stop).toBeVisible()
+  await page.getByRole('button', { name: /Simulate the walk/ }).click()
+  await expect(page.getByText('Reached in a simulated walk')).toBeVisible()
+  await expect(show).toHaveCount(0)
+  await expect(stop).toHaveCount(0)
+  await context.setGeolocation({ latitude: 52.52, longitude: 13.4, accuracy: 10 })
+  await page.getByRole('button', { name: 'End simulation' }).click()
+  await expect(show).toBeVisible()
+  await expect(page.getByText(/You are outside central Hamburg/)).toBeHidden()
+  await show.click()
+  await expect(page.getByText(/You are outside central Hamburg/)).toBeVisible()
+})
+
 test('a visitor outside Hamburg is told why they are not on the map', async ({ page, context }) => {
   await context.grantPermissions(['geolocation'])
   await context.setGeolocation({ latitude: 52.52, longitude: 13.4, accuracy: 10 })

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.
+
 ## 1.0.0 (December 2026)
 
 ### Added
