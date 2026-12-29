@@ -58,7 +58,8 @@ test('controls are large enough to touch', async ({ page }) => {
     for (const button of await page.getByRole('button').all()) {
       const box = await button.boundingBox()
       if (!box) continue
-      expect(Math.min(box.width, box.height), await button.innerText()).toBeGreaterThanOrEqual(44)
+      const size = Math.round(Math.min(box.width, box.height) * 10) / 10 // layout can give 43.99999
+      expect(size, await button.innerText()).toBeGreaterThanOrEqual(44)
     }
   }
 })
