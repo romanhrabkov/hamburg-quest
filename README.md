@@ -1,120 +1,119 @@
-# Hamburg Quest - Interactive City Exploration
+# Hamburg Quest
 
-A modern web application that transforms Hamburg exploration into an engaging, interactive adventure through location-based quests, stories, and challenges.
+Three self-guided walks past 18 Hamburg landmarks, with a short story and a small challenge at every stop. It runs in the browser, needs no account, and includes a simulated walk so you can try it from anywhere.
 
-## Features
+![Landing page: "Walk Hamburg by its landmarks" above a drawn skyline of the city](docs/screenshots/desktop-home.png)
 
-- 🗺️ **Interactive Map**: Real-time GPS integration with beautiful, responsive mapping
-- 📍 **Location-Based Quests**: Unlock content when you physically visit Hamburg landmarks
-- 📚 **Rich Storytelling**: Discover Hamburg's history through immersive narratives
-- 🧩 **Interactive Quizzes**: Test your knowledge with location-triggered challenges
-- 🎯 **Progressive Unlocking**: Complete quests to unlock new locations and stories
-- 📱 **Mobile-First**: Optimized for mobile exploration with Apple-level polish
-- 🎨 **Beautiful UI**: Smooth animations and modern design principles
+## Try it in two minutes
 
-## Technology Stack
+You do not have to be in Hamburg.
 
-- **Framework**: Next.js 14 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Maps**: Leaflet with React-Leaflet
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
+1. [Start the app](#run-it-locally) and press **Not in Hamburg? Simulate a walk**.
+2. Watch the marker walk to the first stop, then solve its challenge.
+3. Press **Harbour marks** on the Explore page, then **Not in Hamburg? Simulate the walk**.
+4. Go back to the route and press **Skip to the last stop**. Solve it to see the finished route.
+5. Open the **Logbook** for stops and achievements, and press **End simulation** to return to real progress.
 
-## Getting Started
+A striped bar stays on screen for as long as a walk is simulated. Simulated progress is stored apart from real visits, and skipped stops are labelled as skipped.
 
-### Prerequisites
+## What it does
 
-- Node.js 18+ 
-- npm or yarn
+- **Three routes:** _Brick and fire_ (old town and Speicherstadt, 2.9 km), _Harbour marks_ (3.8 km) and _St. Pauli remix_ (3.7 km).
+- **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
+- **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
+- **Challenges** of three kinds: choose, estimate, and put in order. Wrong answers give a hint.
+- **Progress** that survives a refresh, eight achievements, and a reset that asks first.
+- **Works offline** after the first complete visit, including the map. This is covered by an automated test.
+- **Falls back gracefully:** blocked location, no WebGL, a failed map download and blocked storage each leave the routes usable.
 
-### Installation
+|                                                                                        |                                                                                                |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ![All three routes on the map](docs/screenshots/desktop-explore.png)                   | ![A simulated walk on its way to Landungsbrücken](docs/screenshots/desktop-simulated-walk.png) |
+| ![The logbook with solved stops drawn in colour](docs/screenshots/desktop-logbook.png) |                                                                                                |
 
-1. Clone the repository:
+<p>
+  <img src="docs/screenshots/mobile-home.png" width="24%" alt="Landing page on a phone">
+  <img src="docs/screenshots/mobile-explore.png" width="24%" alt="Map and routes on a phone">
+  <img src="docs/screenshots/mobile-stop.png" width="24%" alt="The Green Bunker stop on a phone">
+  <img src="docs/screenshots/mobile-challenge.png" width="24%" alt="An estimate challenge on a phone">
+</p>
+
+## Run it locally
+
+Requires Node.js 22.12 or newer. There are no API keys and no required environment variables.
+
 ```bash
-git clone <repository-url>
-cd hamburg-quest
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-2. Install dependencies:
+Offline support is only active in a production build: `npm run build && npm start`.
+
+## Tests
+
 ```bash
-npm install
+npm run typecheck
+npm run lint
+npm run format:check
+npm test                          # unit tests: content, progress, geometry, challenges
+npx playwright install chromium   # once
+npm run build && npm run test:e2e # end-to-end, at phone and desktop size
 ```
 
-3. Run the development server:
-```bash
-npm run dev
-```
+The end-to-end tests cover the full quest flow, GPS check-in with a mocked position, blocked location, persistence and reset, keyboard use, axe accessibility checks, offline use, and that no request leaves the site's own origin. The same commands run in [GitHub Actions](.github/workflows/ci.yml).
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+## How it is built
 
-### Location Permission
-
-The app requires location access to provide the full experience. When prompted, please allow location access for:
-- Proximity-based quest unlocking
-- Real-time position tracking
-- Distance calculations to landmarks
-
-## Project Structure
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, MapLibre GL 6, Vitest and Playwright. Every page is generated at build time, so there is no backend.
 
 ```
 src/
-├── app/                 # Next.js app router pages
-├── components/          # React components
-├── data/               # Static data (locations, quests)
-├── lib/                # Utility functions
-├── types/              # TypeScript type definitions
-└── styles/             # Global styles
+  app/          pages, manifest, and the file list for offline use
+  components/   panels, map, drawn landmarks
+  data/         quests, coordinates and calculated walking routes
+  lib/          progress, location, simulated walker, achievements
+public/map/     map data as GeoJSON
+public/sw.js    offline cache
+scripts/        builds the map data
+tests/          unit and end-to-end tests
 ```
 
-## Quest System
+Decisions worth knowing about:
 
-The quest system is built around Hamburg's most iconic locations:
+- **Self-hosted map data.** Seven GeoJSON files cover the city centre, so there is no tile provider, key, quota or third-party request, and the map can work offline. The cost is that the map ends at the edge of the centre and has to be [rebuilt](scripts/build-map-data.py) to pick up changes.
+- **Separate records for real and simulated visits.** They live under different keys and saved data is validated on load, so a demo cannot turn into a visit.
+- **Small stores instead of a state library.** Progress, location and the simulated walker are plain modules read through `useSyncExternalStore`.
+- **One map instance.** The map lives in a shared layout and stays mounted while the pages beside it change.
 
-- **Speicherstadt**: UNESCO World Heritage warehouse district
-- **HafenCity**: Modern urban development with Elbphilharmonie
-- **Landungsbrücken**: Historic maritime gateway
-- **Fischmarkt**: Traditional Sunday morning market
-- **Reeperbahn**: Famous entertainment district
-- **Planten un Blomen**: Beautiful botanical gardens
-- **Rathaus**: Neo-Renaissance town hall
-- **St. Michaelis**: Iconic baroque church
+## Deployment
 
-Each location features:
-- Historical narratives and stories
-- Interactive quiz challenges  
-- Achievement system with badges
-- Progressive content unlocking
+The app is not deployed yet. It is ready for Vercel with default settings: import the repository, keep the detected Next.js preset, and use Node.js 22 or newer. `NEXT_PUBLIC_SITE_URL` is [optional](.env.example). Location and offline support need HTTPS, which Vercel provides.
 
-## Development
+## Privacy
 
-### Building for Production
+- Location is requested only after you press a location button. It is used on the device to measure the distance to a stop, and is never stored or sent.
+- Progress is stored in this browser's local storage and contains no positions.
+- There are no analytics, cookies, accounts or third-party requests.
 
-```bash
-npm run build
-npm start
-```
+## Known limitations
 
-### Linting
+- The routes are calculated from OpenStreetMap footpaths. **Nobody has walked or checked them for this project**, so they are not guaranteed to be step-free, lit, open or safe. Follow signs on the ground.
+- Tested automatically in Chromium only. Safari, Firefox and physical phones have not been tested.
+- Facts were checked in December 2026, mostly against Wikipedia and official sites. Opening times are deliberately left out, and [disagreements between sources](docs/content-sources.md) are listed.
+- The landmark drawings are simplified, not architectural records.
+- Interface and stories are in English only.
+- Progress stays on one device and is lost if the browser data is cleared.
 
-```bash
-npm run lint
-```
+## Background
 
-## Contributing
+Hamburg Quest began as a hackathon prototype by [romanbelowski](https://github.com/romanbelowski) in August 2025. It had eight locations, quizzes and a disabled map placeholder. The original README, brief and screenshots are kept in [docs/hackathon](docs/hackathon), and the original code is in the Git history.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly on mobile devices
-5. Submit a pull request
+In December 2026 the app was redesigned and rebuilt. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
-## License
+## Licence and attribution
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Code: [MIT](LICENSE).
 
-## Acknowledgments
+Map data in `public/map` and `src/data/route-paths.json`: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via the [Overture Maps Foundation](https://overturemaps.org), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
-- Hamburg tourism data and historical information
-- OpenStreetMap for mapping data
-- The Hamburg community for inspiration and stories
+Landmark drawings were made for this project and are covered by the MIT licence. Fonts: Archivo and Source Serif 4 (SIL Open Font License). Icons: Lucide (ISC).
