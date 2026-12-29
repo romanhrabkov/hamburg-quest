@@ -1,0 +1,8 @@
+.next
+public/map
+public/vendor
+src/data/route-paths.json
+package-lock.json
+docs/hackathon
+playwright-report
+test-results

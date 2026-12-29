@@ -33,3 +33,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated from node_modules by scripts/copy-map-worker.mjs
+/public/vendor/
+
+# playwright
+/test-results/
+/playwright-report/
+
+# python tooling for map data
+.venv/
+__pycache__/
