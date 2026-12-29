@@ -16,13 +16,24 @@ function useIsActive() {
   return (prefixes: string[]) => prefixes.some((prefix) => pathname.startsWith(prefix))
 }
 
+/**
+ * An H drawn as a gatehouse, with a map pin between the towers. It nods to the castle in
+ * Hamburg's arms but is not a copy: only public bodies may use the arms or a lookalike.
+ * Keep the paths in step with `public/icon.svg` and `src/app/icon.svg`.
+ */
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight [font-stretch:120%]">
-      <svg viewBox="0 0 32 32" className="size-7" aria-hidden="true">
-        <path d="M0 0h32v32H0z" fill="#10222f" />
-        <path d="M7 6h5v8h8V6h5v20h-5v-8h-8v8H7z" fill="#f6cf56" />
-        <path d="M0 28h32v4H0z" fill="#b0125b" />
+      <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
+        <path
+          d="M2.500 1.500h27V16c0 7.500-5.200 12-13.500 15C7.700 28 2.500 23.500 2.500 16z"
+          fill="#c8102e"
+        />
+        <path
+          d="M7 7h1.750v2h1.500V7H12v8h8V7h1.750v2h1.500V7H25v16h-5.500v-1.500a3.500 3.500 0 0 0-7 0V23H7z"
+          fill="#ffffff"
+        />
+        <path d="M16 12.500l-2.300-3.400a2.800 2.800 0 1 1 4.600 0z" fill="#f6cf56" />
       </svg>
       Hamburg Quest
     </span>
