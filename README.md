@@ -106,7 +106,7 @@ The app is not deployed yet. It is ready for Vercel with default settings: impor
 
 ## Background
 
-Hamburg Quest began as a hackathon prototype by [romanbelowski](https://github.com/romanbelowski) in August 2025. It had eight locations, quizzes and a disabled map placeholder. The original README, brief and screenshots are kept in [docs/hackathon](docs/hackathon), and the original code is in the Git history.
+Hamburg Quest began as a hackathon prototype by [romanhrabkov](https://github.com/romanhrabkov) (then `romanbelowski`) in August 2025. It had eight locations, quizzes and a disabled map placeholder. The original README, brief and screenshots are kept in [docs/hackathon](docs/hackathon), and the original code is in the Git history.
 
 In December 2026 the app was redesigned and rebuilt. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
