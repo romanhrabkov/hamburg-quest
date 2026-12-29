@@ -10,8 +10,8 @@ You do not have to be in Hamburg.
 
 1. [Start the app](#run-it-locally) and press **Not in Hamburg? Simulate a walk**.
 2. Watch the marker walk to the first stop, then solve its challenge.
-3. Press **Harbour marks** on the Explore page, then **Not in Hamburg? Simulate the walk**.
-4. Go back to the route and press **Skip to the last stop**. Solve it to see the finished route.
+3. Open **Harbour marks** on the Explore page and press **Skip to the last stop**.
+4. Solve that stop and open the finished route.
 5. Open the **Logbook** for stops and achievements, and press **End simulation** to return to real progress.
 
 A striped bar stays on screen for as long as a walk is simulated. Simulated progress is stored apart from real visits, and skipped stops are labelled as skipped.
