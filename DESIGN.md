@@ -223,7 +223,7 @@ Build the drawing in SVG with the [shared palette and geometry helpers](src/comp
 ### Navigation and routes
 
 - The logo links home. Explore includes route and stop pages. Use aria-current for the active tab and retain the icon with its text. On desktop keep the four-pixel current-page indicator and mist hover.
-- A route row is one link. Include a recognisable elevation, seamark, route title, distance and time. Give stair counts before starting and label the estimate unverified. A count of zero does not establish a step-free route.
+- A route row is one link. Include a recognisable elevation, seamark, route title, distance and time. Leave stair counts off cards. Explain mapped stairs in plain language under “Before you go”. A count of zero does not establish a step-free route.
 - Keep the overview useful with no GPS. Show where to stand separately from the building a player must inspect. Leave the attribution readable at every zoom.
 
 On the overview, match the route lines to the list symbols. Use burnt orange for Brick and fire, teal for Harbour marks and magenta for St. Pauli remix. Use lighter versions on navy labels. Keep completed sections solid and upcoming sections dashed. Opening a route restores the ink and magenta progress colours.

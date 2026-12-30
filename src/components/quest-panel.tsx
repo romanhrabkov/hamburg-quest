@@ -20,7 +20,7 @@ export function QuestPanel({ questId }: { questId: string }) {
   const quest = getQuest(questId)!
   const { mode, visits } = useProgress()
   const progress = questProgress(quest, visits)
-  const stairs = quest.legs.reduce((sum, leg) => sum + leg.stairs, 0)
+  const hasStairs = quest.legs.some((leg) => leg.stairs > 0)
 
   return (
     <article>
@@ -110,14 +110,14 @@ export function QuestPanel({ questId }: { questId: string }) {
       <div className="border-ink bg-mist mt-4 border-t-2 px-5 py-6 text-sm lg:px-7">
         <h2 className="text-base">Before you go</h2>
         <p className="mt-2">
-          Distances follow footpaths in OpenStreetMap. The mapped path includes{' '}
-          {stairs === 0
-            ? 'no steps'
-            : stairs === 1
-              ? 'one flight of steps'
-              : `${stairs} flights of steps`}
-          . Nobody has walked or checked this route for the app, so it may not be step-free, lit or
-          open at all times. Follow signs and closures on the ground.
+          <strong>Accessibility</strong> —{' '}
+          {hasStairs
+            ? 'The map shows stairs on this route. They may be difficult to navigate with a wheelchair or stroller.'
+            : 'We can’t confirm that this route is step-free.'}
+        </p>
+        <p className="mt-2">
+          This route follows paths from OpenStreetMap. We haven’t checked it in person. Some paths
+          may be unlit or closed. Follow local signs.
         </p>
       </div>
     </article>

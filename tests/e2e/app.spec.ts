@@ -301,7 +301,8 @@ test('route facts precede a visible start and a pending demo resumes at its deta
   isMobile,
 }) => {
   await page.goto('/quests/brick-and-fire')
-  await expect(page.getByText('10 flights · unverified')).toBeVisible()
+  await expect(page.getByText(/Mapped stairs|flights · unverified/)).toHaveCount(0)
+  await expect(page.getByText(/The map shows stairs on this route/)).toBeVisible()
   const start = page.getByRole('link', { name: 'Start at Rathaus' })
   await expect(start).toBeInViewport({ ratio: 1 })
   if (isMobile) {
