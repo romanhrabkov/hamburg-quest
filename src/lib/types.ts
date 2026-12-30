@@ -54,13 +54,17 @@ export interface Stop {
   story: string[]
   /** Something to look for when standing there. */
   lookFor: string
+  /** For a real walk: how to stand and what to look at, when that needs saying. */
+  approach?: string
   demoObservation: string
   demoClue?: string
   challenge: Challenge
   /** Only present when a published source backs the statement. */
   access?: { note: string; source: Source }
   sources: Source[]
+  /** Where to stand, when the detail is best seen from somewhere other than the landmark. */
   viewpoint?: LngLat
+  viewpointName?: string
   position: LngLat
 }
 
@@ -90,6 +94,7 @@ export interface Visit {
   via: ArrivalMethod
   arrivedAt: string
   wrongAnswers: number
+  tried?: string[]
   solvedAt?: string
   /** Closed by skipping ahead in a simulated walk. */
   skipped?: boolean

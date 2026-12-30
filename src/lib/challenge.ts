@@ -24,6 +24,17 @@ export function isCorrect(challenge: Challenge, answer: Answer): boolean {
   }
 }
 
+/** Two answers with the same key are the same attempt, whatever their case or spacing. */
+export function answerKey(answer: Answer): string {
+  if (typeof answer !== 'string') return JSON.stringify(answer)
+  // Store a small comparison key instead of the visitor's free-form text.
+  let value = 0
+  for (const char of answer.trim().toLowerCase()) {
+    value = (Math.imul(value, 16777619) ^ char.codePointAt(0)!) >>> 0
+  }
+  return value.toString(36)
+}
+
 /** A stable starting order that is never the solution. */
 export function scrambled(items: string[]): string[] {
   const rotated = [...items.slice(2), ...items.slice(0, 2)]

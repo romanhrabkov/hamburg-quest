@@ -27,6 +27,11 @@
   --font-serif: 'Source Serif 4 Variable', Georgia, serif;
 
   --radius-*: initial;
+  --radius-small: 6px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --color-edge: #6b7a87;
+  --text-small: 0.8125rem;
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem;
   --breakpoint-lg: 60rem;
@@ -198,30 +203,63 @@
   }
 }
 
-/* Map markers. MapLibre positions the outer element, so only style inside it. */
-.marker {
+/* Solid backing for anything that floats over the map. */
+@utility map-surface {
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(16 34 47 / 0.2);
+}
+
+/*
+ * Map markers. MapLibre positions the outer element, so only style inside it.
+ * Sizes here are read by placement.ts: the button is the whole touch target.
+ */
+.marker,
+.cluster,
+.route-label {
   display: grid;
   place-items: center;
-  width: 44px;
   height: 44px;
   color: var(--color-ink);
+}
+
+.marker {
+  width: 44px;
+}
+
+.cluster {
+  width: 64px;
+}
+
+.marker[hidden],
+.cluster[hidden],
+.route-label[hidden] {
+  display: none;
 }
 
 .marker svg {
   width: 34px;
   height: 34px;
   overflow: visible;
+  transition: transform 150ms ease-out;
 }
 
 .marker .shape {
   fill: #fff;
   stroke: var(--color-ink);
   stroke-width: 2.25;
+  transition: fill 150ms ease-out;
 }
 
 .marker text {
   fill: var(--color-ink);
   font: 700 13px var(--font-sans);
+}
+
+.marker[data-status='arrived'] .shape {
+  fill: var(--color-magenta-pale);
+  stroke: var(--color-magenta);
 }
 
 .marker[data-status='done'] .shape {
@@ -250,19 +288,67 @@
   fill: #fff;
 }
 
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--radius-control);
+  box-shadow: 0 1px 5px rgb(16 34 47 / 0.27);
+  font: 650 14px/1 var(--font-sans);
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.route-label .plate {
+  height: 36px;
+  padding: 0 11px;
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.route-label:hover .plate {
+  background: var(--color-magenta-deep);
+}
+
+.route-label svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--color-land);
+}
+
+.cluster .plate {
+  justify-content: center;
+  width: 60px;
+  height: 34px;
+  border: 1.5px solid var(--color-ink);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.cluster:hover .plate {
+  background: var(--color-mist);
+}
+
+.marker .label {
+  padding: 2px 7px;
+  border-radius: var(--radius-small);
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(16 34 47 / 0.27);
+  font: 600 12px/1.35 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .marker .label {
   position: absolute;
   top: calc(100% - 3px);
-  padding: 1px 6px;
-  border: 1px solid var(--color-ink);
-  background: #fff;
-  font: 600 12px/1.35 var(--font-sans);
-  white-space: nowrap;
   visibility: hidden;
 }
 
 .marker:hover,
-.marker:focus-visible {
+.marker:focus-visible,
+.cluster:focus-visible,
+.route-label:focus-visible {
   z-index: 4;
 }
 
@@ -270,6 +356,46 @@
 .marker:focus-visible .label,
 .marker[aria-current='true'] .label {
   visibility: visible;
+}
+
+/* Where to stand, when that is not where the landmark is. */
+.stand-here {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stand-here .plate {
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 11px;
+  background: var(--color-magenta);
+  color: #fff;
+}
+
+.stand-here .where {
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.stand-here::after {
+  content: '';
+  border: 7px solid transparent;
+  border-top-color: var(--color-magenta);
+  border-bottom-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker[data-pulse] svg {
+    animation: pulse 220ms ease-out 2;
+    animation-direction: alternate;
+  }
+
+  @keyframes pulse {
+    to {
+      transform: scale(1.22);
+    }
+  }
 }
 
 .position {

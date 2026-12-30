@@ -36,6 +36,8 @@ export const questContent: QuestContent[] = [
           'Building a replacement took until 1886 to begin. A group of seven architects led by Martin Haller finished it in 1897, with a tower 112 metres high.',
         ],
         lookFor: 'The bird below the clock, seen from Rathausmarkt.',
+        approach: 'Stand on Rathausmarkt facing the clock. Look for the bird just below it.',
+        viewpointName: 'Rathausmarkt',
         demoObservation:
           'Below the phoenix, a narrow tower rises from a long sloping roof. A row of windows runs beneath it.',
         challenge: {
@@ -176,6 +178,7 @@ export const questContent: QuestContent[] = [
         lookFor:
           'The little building seen from Poggenmühlenbrücke. You can check in on the bridge.',
         viewpoint: [10.00205, 53.546],
+        viewpointName: 'Poggenmühlenbrücke',
         demoObservation: 'Water runs along each of the two walls that meet at the point.',
         challenge: {
           prompt:

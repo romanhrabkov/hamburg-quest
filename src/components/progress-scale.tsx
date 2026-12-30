@@ -23,7 +23,7 @@ export function ProgressScale({ quest, visits }: { quest: Quest; visits: Visits 
         ))}
       </div>
       <span className="text-sm font-semibold tabular-nums">
-        {done} of {statuses.length} <span className="sr-only">stops solved</span>
+        {done} of {statuses.length} solved
       </span>
     </div>
   )

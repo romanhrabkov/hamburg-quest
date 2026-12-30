@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { ComponentProps } from 'react'
 
 const base =
-  'inline-flex min-h-12 items-center justify-center gap-2 border-2 px-5 py-2 text-center font-semibold transition-colors'
+  'rounded-control inline-flex min-h-12 items-center justify-center gap-2 border-2 px-5 py-2 text-center font-semibold transition-colors'
 
 const variants = {
   primary: 'border-magenta bg-magenta text-white hover:border-magenta-deep hover:bg-magenta-deep',

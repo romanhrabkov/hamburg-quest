@@ -44,3 +44,6 @@ next-env.d.ts
 # python tooling for map data
 .venv/
 __pycache__/
+
+# local Claude Code settings
+/.claude/settings.local.json

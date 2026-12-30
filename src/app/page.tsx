@@ -44,24 +44,24 @@ export default function HomePage() {
         </h2>
         <ul className="mt-8 lg:mt-10">
           {quests.map((quest) => (
-            <li key={quest.id} className="border-ink border-t-2 last:border-b-2">
+            <li key={quest.id} className="border-rule border-t last:border-b">
               <Link
                 href={questHref(quest.id)}
-                className="group hover:bg-mist grid gap-x-10 lg:grid-cols-2"
+                className="group hover:bg-mist grid gap-x-10 transition-colors lg:grid-cols-2 lg:py-6"
               >
-                <div className="order-2 py-6 lg:order-1 lg:py-9 lg:pl-1">
+                <div className="order-2 pt-4 pb-7 lg:order-1 lg:py-4 lg:pl-1">
                   <h3 className="flex items-center gap-3 text-2xl lg:text-3xl">
                     <SeamarkIcon mark={quest.seamark} className="text-magenta size-6 shrink-0" />
                     <span className="decoration-magenta decoration-3 underline-offset-6 group-hover:underline">
                       {quest.title}
                     </span>
                   </h3>
-                  <p className="mt-3 max-w-lg text-lg">{quest.summary}</p>
+                  <p className="mt-3 max-w-lg text-lg text-pretty">{quest.summary}</p>
                   <div className="mt-5">
                     <QuestFacts quest={quest} />
                   </div>
                 </div>
-                <div className="border-ink order-1 grid grid-cols-3 overflow-hidden max-lg:-mx-5 max-lg:border-b-2 lg:order-2 lg:border-l-2">
+                <div className="rounded-panel order-1 grid grid-cols-3 overflow-hidden max-lg:mt-6 lg:order-2">
                   {[quest.stops[0]!, quest.stops[3]!, quest.stops[5]!].map((stop) => (
                     <LandfallView
                       key={stop.id}

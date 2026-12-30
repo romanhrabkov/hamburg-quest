@@ -3,10 +3,11 @@
 import clsx from 'clsx'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import { Component, useEffect, useState, type ReactNode } from 'react'
+import { Component, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui'
 import { stopLocating } from '@/lib/location'
 import { getQuest, getStop } from '@/lib/quests'
+import { MapViewContext } from './map-view'
 
 const ChartMap = dynamic(() => import('./chart-map'), { ssr: false })
 
@@ -35,15 +36,17 @@ export function MapStage({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>('loading')
   const [attempt, setAttempt] = useState(0)
   const [expanded, setExpanded] = useState(false)
+  const [places, setPlaces] = useState(false)
+  const view = useMemo(() => ({ places, setPlaces }), [places])
 
   return (
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(24rem,30rem)_1fr]">
       <main
         id="content"
         tabIndex={-1}
-        className="border-ink relative z-10 order-2 border-t-2 bg-white outline-none lg:order-1 lg:border-t-0 lg:border-r-2"
+        className="border-ink relative z-10 order-2 border-t bg-white outline-none lg:order-1 lg:border-t-0 lg:border-r"
       >
-        {children}
+        <MapViewContext value={view}>{children}</MapViewContext>
       </main>
       <section
         aria-label="Map"
@@ -53,8 +56,12 @@ export function MapStage({ children }: { children: ReactNode }) {
           if (covered && event.target.matches(':focus-visible')) window.scrollTo({ top: 0 })
         }}
         className={clsx(
-          'bg-land-pale sticky top-(--top) order-1 min-h-70 [@media(max-height:31rem)]:relative [@media(max-height:31rem)]:top-0 transition-[height] motion-reduce:transition-none lg:order-2 lg:h-[calc(100svh-var(--top))]',
-          expanded ? 'h-[calc(100svh-var(--top)-var(--spacing-tabs)-5rem)]' : 'h-[38svh]',
+          'bg-land-pale sticky top-(--top) order-1 [@media(max-height:31rem)]:relative [@media(max-height:31rem)]:top-0 transition-[height] motion-reduce:transition-none lg:order-2 lg:h-[calc(100svh-var(--top))]',
+          expanded
+            ? 'h-[calc(100svh-var(--top)-var(--spacing-tabs)-5rem)] min-h-[240px]'
+            : stop
+              ? 'h-[31svh] min-h-[184px]' // leaves room for both ways to arrive
+              : 'h-[38svh] min-h-[280px]',
         )}
       >
         {status !== 'failed' && (
@@ -62,6 +69,7 @@ export function MapStage({ children }: { children: ReactNode }) {
             <ChartMap
               quest={quest}
               stop={stop}
+              places={places}
               expanded={expanded}
               onToggleExpanded={() => setExpanded((value) => !value)}
               onReady={() => setStatus('ready')}
@@ -86,7 +94,6 @@ export function MapStage({ children }: { children: ReactNode }) {
                 story still works from the list.
               </p>
               <Button
-                variant="ink"
                 className="mt-4"
                 onClick={() => {
                   setStatus('loading')
