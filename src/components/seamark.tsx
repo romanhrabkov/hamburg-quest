@@ -10,6 +10,13 @@ export const seamarkPaths: Record<Seamark, string> = {
   sphere: 'M16 2.500a13.500 13.500 0 1 1 0 27 13.500 13.500 0 1 1 0-27z',
 }
 
+// The overview pairs a dark route line on paper with a lighter mark on navy.
+export const routeColours: Record<Seamark, { line: string; label: string }> = {
+  can: { line: '#b44814', label: '#ffac72' },
+  cone: { line: '#006961', label: '#68dbca' },
+  sphere: { line: '#b0125b', label: '#ff91bf' },
+}
+
 /** Optical centre for a number inside each shape. */
 export const seamarkTextY: Record<Seamark, number> = { can: 20.5, cone: 24.5, sphere: 20.5 }
 

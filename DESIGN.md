@@ -218,6 +218,8 @@ The chart uses a square for Brick and fire, an upright triangle for Harbour mark
 - A route row is one link. Include a recognisable elevation, seamark, route title, distance and time. Give stair counts before starting and label the estimate unverified. A count of zero does not establish a step-free route.
 - Keep the overview useful with no GPS. Show where to stand separately from the building a player must inspect. Leave the attribution readable at every zoom.
 
+On the overview, match the route lines to the list symbols. Use burnt orange for Brick and fire, teal for Harbour marks and magenta for St. Pauli remix. Use lighter versions on navy labels. Keep completed sections solid and upcoming sections dashed. Opening a route restores the ink and magenta progress colours.
+
 Start with three named routes. Tapping the corresponding row or label should isolate the same route. Show six stops and fit the path within the usable map rectangle. Provide an all-places view and a return to the overview. At crowded scales use a labelled cluster that zooms to its members. Test complete 44 × 44 px hit rectangles against each other, controls, map edges and attribution after resize, zoom and pan.
 
 ### Buttons, links and forms

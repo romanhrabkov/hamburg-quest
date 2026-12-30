@@ -313,7 +313,6 @@
 .route-label svg {
   width: 15px;
   height: 15px;
-  fill: var(--color-land);
 }
 
 .cluster .plate {
