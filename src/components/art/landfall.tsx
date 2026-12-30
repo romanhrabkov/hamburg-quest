@@ -28,7 +28,6 @@ export function LandfallView({
       <path d="M-600 170h1520v60h-1520z" fill={water ? ink.water : ink.stoneDark} />
       {/* Extend the landscape beyond its 320-unit elevation only in standalone views. */}
       {stopId === 'park-fiction' && <path d="M-600 132H920V170H-600Z" fill={ink.water} />}
-      {stopId === 'planten-un-blomen' && <path d="M-600 158H920V170H-600Z" fill={ink.water} />}
       <Art />
       {water && <path d={waves} stroke={ink.waterLight} strokeWidth="2.5" strokeLinecap="round" />}
     </svg>
