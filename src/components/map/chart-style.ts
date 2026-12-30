@@ -7,7 +7,7 @@ export const mapBounds: [LngLat, LngLat] = [
   [10.015, 53.566],
 ]
 
-const layers = ['water', 'green', 'piers', 'buildings', 'landmarks', 'roads', 'rail'] as const
+const layers = ['water', 'green', 'piers', 'buildings', 'landmarks', 'roads'] as const
 
 export const mapFiles = layers.map((name) => `/map/${name}.geojson`)
 
@@ -37,7 +37,6 @@ const color = {
   landmark: '#a03e27',
   road: '#fffaf0',
   roadEdge: '#dcb75c',
-  ink: '#10222f',
 }
 
 const source = (name: (typeof layers)[number]) => ({
@@ -120,12 +119,6 @@ export const chartStyle: StyleSpecification = {
       source: 'buildings',
       minzoom: 13,
       paint: { 'fill-color': color.building, 'fill-outline-color': color.buildingEdge },
-    },
-    {
-      id: 'rail',
-      type: 'line',
-      source: 'rail',
-      paint: { 'line-color': color.ink, 'line-opacity': 0.45, 'line-width': 1 },
     },
     {
       id: 'landmarks',
