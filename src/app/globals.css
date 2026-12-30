@@ -13,6 +13,7 @@
   --color-rule: #c3cdd3;
   --color-mist: #eef3f5;
   --color-land: #f6cf56;
+  --color-land-deep: #efc23b;
   --color-land-pale: #fdf3cf;
   --color-water: #4f9dc0;
   --color-water-pale: #d8ecf5;
@@ -27,6 +28,8 @@
 
   --font-sans: 'Archivo Variable', 'Arial Nova', Arial, sans-serif;
   --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  --text-small: 0.8125rem;
 
   /* Touch controls are soft; the map, illustration bands and seamarks stay square. */
   --radius-*: initial;
@@ -140,7 +143,11 @@
 }
 
 @utility hatch {
-  background-image: repeating-linear-gradient(135deg, var(--color-land) 0 10px, #efc23b 10px 20px);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-land) 0 10px,
+    var(--color-land-deep) 10px 20px
+  );
 }
 
 .harbour-wake {
@@ -493,7 +500,7 @@
 }
 
 .stand-here .where {
-  font-size: 12px;
+  font-size: var(--text-small);
   font-weight: 500;
 }
 

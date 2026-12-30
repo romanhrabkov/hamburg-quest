@@ -233,6 +233,11 @@
         "role": "neutral",
         "displayName": "Edge",
         "canonical": "#6b7a87"
+      },
+      "land-deep": {
+        "role": "secondary",
+        "displayName": "Land deep",
+        "canonical": "#efc23b"
       }
     },
     "typographyMeta": {
@@ -266,7 +271,7 @@
       },
       "small": {
         "displayName": "Small",
-        "purpose": "12-13 px, Stand here sign and logbook picture names"
+        "purpose": "13 px, Stand here sign and logbook picture names"
       }
     },
     "shadows": [
@@ -429,6 +434,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "3b17b87b8a4b4f76a44b3a7c135a9dce5d8f6c1dd4b921980cb690abcb3855f5"
+    "digest": "c2aa9a014f4cc90891dc3e79d039f70d2d1e085ec5aceae0cbfccd40bb7376f5"
   }
 }

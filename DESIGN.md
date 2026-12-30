@@ -8,6 +8,7 @@ colors:
   rule: '#c3cdd3'
   mist: '#eef3f5'
   land: '#f6cf56'
+  land-deep: '#efc23b'
   land-pale: '#fdf3cf'
   water: '#4f9dc0'
   water-pale: '#d8ecf5'
@@ -62,6 +63,11 @@ typography:
     fontSize: 0.875rem
     fontWeight: 600
     lineHeight: 1.42857
+  small:
+    fontFamily: "'Archivo Variable', 'Arial Nova', Arial, sans-serif"
+    fontSize: 0.8125rem
+    fontWeight: 600
+    lineHeight: 1.25
 rounded:
   square: 0px
   small: 6px
@@ -83,7 +89,6 @@ components:
     textColor: '{colors.white}'
     rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
-
   button-outline:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
@@ -137,17 +142,17 @@ This document and its frontmatter describe the interface as it is built. When th
 
 The paper is white, the land is yellow and the water is blue. Use dark ink for text. Let magenta compete with the map only when someone needs to act.
 
-| Tokens                | Use                                                          | Pairing                                                                              |
-| --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| magenta, magenta-deep | Main action, current tab, route ahead, focus                 | White text on either solid fill. Deep is the hover state.                            |
-| magenta-pale          | Selected answer, arrived marker                              | Ink or deep magenta text                                                             |     |
-| ink, slate            | Headings, body, supporting text and metadata                 | Ink for the question, slate for distance, duration and attribution                   |
-| edge                  | Outline of an idle control                                   | At least 3:1 on white, water-pale and land-pale                                      |
-| rule, mist, white     | Dividers, hover surfaces and reading areas                   | Rule separates rows. A control that needs a visible boundary must use a darker edge. |
-| land, land-pale       | Skyline, illustration ground, check-in panel and demo notice | Ink on yellow. Reserve white for clear reading areas.                                |
-| water, water-pale     | Harbour and challenge area                                   | Use ink over pale water. Keep ordinary text off illustrated water.                   |
-| copper, copper-pale   | Completion and positive feedback                             | Pair color with a check or explicit text.                                            |
-| brick                 | Wrong-answer feedback                                        | Pair with a written recovery step on a light surface.                                |
+| Tokens                     | Use                                                                                                       | Pairing                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| magenta, magenta-deep      | Main action, current tab, route ahead, focus                                                              | White text on either solid fill. Deep is the hover state.                            |
+| magenta-pale               | Selected answer, arrived marker                                                                           | Ink or deep magenta text                                                             |     |
+| ink, slate                 | Headings, body, supporting text and metadata                                                              | Ink for the question, slate for distance, duration and attribution                   |
+| edge                       | Outline of an idle control                                                                                | At least 3:1 on white, water-pale and land-pale                                      |
+| rule, mist, white          | Dividers, hover surfaces and reading areas                                                                | Rule separates rows. A control that needs a visible boundary must use a darker edge. |
+| land, land-deep, land-pale | Skyline, illustration ground, check-in panel and demo notice. Deep is only the stripe on the demo notice. | Ink on yellow. Reserve white for clear reading areas.                                |
+| water, water-pale          | Harbour and challenge area                                                                                | Use ink over pale water. Keep ordinary text off illustrated water.                   |
+| copper, copper-pale        | Completion and positive feedback                                                                          | Pair color with a check or explicit text.                                            |
+| brick                      | Wrong-answer feedback                                                                                     | Pair with a written recovery step on a light surface.                                |
 
 The shield uses its own red in [site-nav.tsx](src/components/site-nav.tsx). Illustration pigments in [ink.ts](src/components/art/ink.ts) include separate copper and brick values for sunlit walls and shaded roofs. Keep these out of the action palette. The map has a dedicated [chart style](src/components/map/chart-style.ts).
 
@@ -168,7 +173,7 @@ At full opacity on white, ink is about 16.3:1, slate 7.4:1 and magenta 6.8:1. Re
 | Body        | 16 px with 24 px line height                    | Utility copy and controls. Keep the verb at the start of the button.        |
 | Story       | 18 px with 1.6 line height                      | Historical paragraphs. Keep a useful detail near the question.              |
 | Label       | 14 px for supporting facts                      | Do not reduce a long place name to make it fit. Wrap before shrinking.      |
-| Small       | 12–13 px                                        | Second line of the “Stand here” sign and names under logbook pictures only  |
+| Small       | 13 px                                           | Second line of the “Stand here” sign and names under logbook pictures only  |
 
 Headings use weight 720, 118% width and −0.012 em tracking. Most headings use a 1.12 line height. The home display uses a tighter 1.02. Keep German accents, punctuation and names intact. Test Speicherstadt, Fischauktionshalle and Poggenmühlenbrücke. Keep Overture Maps together in the footer.
 

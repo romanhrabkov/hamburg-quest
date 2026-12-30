@@ -111,7 +111,7 @@ export function Logbook() {
                       </span>
                       <span
                         className={clsx(
-                          'group-hover:text-magenta mt-1.5 block text-[0.8125rem] leading-tight hyphens-auto font-semibold transition-colors duration-(--motion-state)',
+                          'group-hover:text-magenta mt-1.5 block text-small leading-tight hyphens-auto font-semibold transition-colors duration-(--motion-state)',
                           !done && 'text-slate',
                         )}
                       >
