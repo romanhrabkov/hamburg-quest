@@ -4,20 +4,31 @@ import { landmarkArt, onWater } from './landmarks'
 const waves = 'M12 184h38M74 190h26M132 182h44M206 190h32M262 183h40'
 
 /** One landmark, framed as a view from a sea chart. Decorative by design. */
-export function LandfallView({ stopId, className }: { stopId: string; className?: string }) {
+export function LandfallView({
+  stopId,
+  className,
+  crop = false,
+}: {
+  stopId: string
+  className?: string
+  crop?: boolean
+}) {
   const Art = landmarkArt[stopId]
   if (!Art) return null
   const water = onWater.has(stopId)
   return (
     <svg
       viewBox="0 -30 320 230"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio={crop ? 'xMidYMax slice' : 'xMidYMax meet'}
       className={className}
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M-200-200h720v372h-720z" fill={ink.sky} />
-      <path d="M-200 170h720v60h-720z" fill={water ? ink.water : ink.stoneDark} />
+      <path d="M-600-200h1520v372h-1520z" fill={ink.sky} />
+      <path d="M-600 170h1520v60h-1520z" fill={water ? ink.water : ink.stoneDark} />
+      {/* Extend the landscape beyond its 320-unit elevation only in standalone views. */}
+      {stopId === 'park-fiction' && <path d="M-600 132H920V170H-600Z" fill={ink.water} />}
+      {stopId === 'planten-un-blomen' && <path d="M-600 158H920V170H-600Z" fill={ink.water} />}
       <Art />
       {water && <path d={waves} stroke={ink.waterLight} strokeWidth="2.5" strokeLinecap="round" />}
     </svg>
@@ -42,8 +53,8 @@ const skyline: { id: string; x: number; scale: number; y?: number }[] = [
 const ashore = [
   'gruener-bunker',
   'michel',
-  'rathaus',
   'st-nikolai',
+  'rathaus',
   'chilehaus',
   'park-fiction',
   'fischauktionshalle',

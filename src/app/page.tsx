@@ -64,6 +64,7 @@ export default function HomePage() {
                 <div className="rounded-panel order-1 grid grid-cols-3 overflow-hidden max-lg:mt-6 lg:order-2">
                   {[quest.stops[0]!, quest.stops[3]!, quest.stops[5]!].map((stop) => (
                     <LandfallView
+                      crop
                       key={stop.id}
                       stopId={stop.id}
                       className="h-36 w-full lg:h-full lg:min-h-60"

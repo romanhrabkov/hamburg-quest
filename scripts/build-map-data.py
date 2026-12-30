@@ -266,11 +266,6 @@ def main() -> None:
         features.append((merged, {"rank": rank, "name": name}))
     write("roads", features)
 
-    rail = [r["geom"] for r in data["segment"] if r["subtype"] == "rail"
-            and r["class"] in {"standard_gauge", "subway", "light_rail"}
-            and not any((x.get("value") or 0) < 0 for x in r.get("level_rules") or [])]
-    write("rail", [(shapely.line_merge(unary_union(rail)).intersection(CLIP).simplify(1.0), {})])
-
 
 if __name__ == "__main__":
     main()
