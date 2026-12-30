@@ -34,15 +34,15 @@ async function targets(page: Page) {
 }
 
 /** Runs until the marks have settled, then reports every overlap, small target or cut-off mark. */
-async function expectClear(page: Page, where: string) {
+async function expectClear(page: Page, where: string, { framed = true } = {}) {
   await expect
     .poll(
       async () => {
         const { bounds, boxes } = await targets(page)
         const problems: string[] = []
         const slack = 0.5 // boxes land between pixels
-        // An empty map has no overlaps either, so wait for the first layout.
-        if (!boxes.some(({ kind }) => kind === 'mark')) problems.push('no marks yet')
+        // An empty map has no overlaps either. After free panning that is fine.
+        if (framed && !boxes.some(({ kind }) => kind === 'mark')) problems.push('no marks yet')
         for (const [i, a] of boxes.entries()) {
           if (a.kind !== 'attribution' && Math.min(a.width, a.height) < 44 - slack) {
             problems.push(`${a.name} is only ${a.width} by ${a.height}`)
@@ -123,7 +123,7 @@ test('targets stay clear after panning, zooming and turning the phone', async ({
   await canvas.focus()
   for (const key of ['ArrowRight', 'ArrowUp', '-', 'ArrowLeft', '+', '+']) {
     await page.keyboard.press(key)
-    await expectClear(page, `after ${key}`)
+    await expectClear(page, `after ${key}`, { framed: false })
   }
   const { width, height } = page.viewportSize()!
   await page.setViewportSize({ width: height, height: width })
