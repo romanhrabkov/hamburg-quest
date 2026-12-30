@@ -7,33 +7,70 @@ import { arches, grid, ink } from './ink'
  * stands on y = 170.
  */
 
+const Clock = ({ x, y, radius = 10 }: { x: number; y: number; radius?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${radius / 10})`}>
+    <circle r="10" fill={ink.line} />
+    <circle r="7.9" fill="none" stroke={ink.sky} strokeWidth="1.2" />
+    <path d="M-5-3 -4-4 0-1 4-5 5-4 0 2Z" fill={ink.sky} />
+  </g>
+)
+
+const RathausWing = () => (
+  <>
+    <path
+      d={arches(54, 162, 6, 14.8, 10, 17) + grid(55, 113, 6, 1, 14.8, 0, 8, 17)}
+      fill={ink.line}
+    />
+    {[66.4, 96, 125.6].map((x) => (
+      <g key={x} transform={`translate(${x} 0)`}>
+        <path d="M-7 103V90L0 79 7 90V103Z" fill={ink.stone} />
+        <path d="M0 79 7 90V103H4V91Z" fill={ink.stoneMid} />
+        <path d={arches(-2.5, 100, 1, 0, 5, 9.5)} fill={ink.line} />
+      </g>
+    ))}
+    <path d="M18 164V97H21V88H26V81H30L35 70 40 81H44V88H49V97H52V164Z" fill={ink.stone} />
+    <path d="M47 97h5v67h-5z" fill={ink.stoneMid} />
+    <path d="M17 103h36v3H17zM17 135h36v3H17z" fill={ink.stoneDark} />
+    <path
+      d={
+        arches(23.5, 162, 2, 13, 9, 16.5) +
+        grid(24, 113, 3, 1, 8, 0, 5, 17) +
+        arches(32, 99, 1, 0, 6, 11)
+      }
+      fill={ink.line}
+    />
+  </>
+)
+
 const Rathaus = () => (
   <>
-    <path d="M30 104h260v66H30z" fill={ink.stone} />
-    <path d="M206 104h84v66h-84z" fill={ink.stoneMid} />
-    <path d="M22 104 38 74h244l16 30z" fill={ink.copper} />
-    <path d="M176 74h106l16 30H176z" fill={ink.copperDark} />
+    <path d="M20 103h280v67H20z" fill={ink.stone} />
+    <path d="M20 164h280v6H20z" fill={ink.stoneMid} />
+    <path d="M16 104 31 76H289L304 104Z" fill={ink.copper} />
+    <path d="M159 76H289L304 104H159Z" fill={ink.copperDark} />
+    <path d="M18 103h284v3H18z" fill={ink.stoneMid} />
+    <path d="M19 135h282v3H19z" fill={ink.stoneDark} />
+    <RathausWing />
+    <g transform="translate(320 0) scale(-1 1)">
+      <RathausWing />
+    </g>
+    <path d="M141 61h38v109h-38z" fill={ink.stone} />
+    <path d="M172 61h7v109h-7zM148 170v-19a12 12 0 0 1 24 0v19Z" fill={ink.stoneMid} />
+    <path d="M139 60h42v4h-42zM138 131h44v4h-44z" fill={ink.stoneDark} />
+    <path d={arches(151, 170, 1, 0, 18, 28) + arches(148.5, 127, 2, 14, 9, 15.5)} fill={ink.line} />
+    <Clock x={160} y={77} />
+    <path d="M149 90 157 93 160 91 163 93 171 90 166 96 160 98 154 96Z" fill={ink.line} />
+    <circle cx="160" cy="102" r="3.9" fill={ink.sky} stroke={ink.line} strokeWidth="1.2" />
     <path
-      d="M52 104V84l9-13 9 13v20zM88 104V84l9-13 9 13v20zM214 104V84l9-13 9 13v20zM250 104V84l9-13 9 13v20z"
-      fill={ink.stone}
+      d="M140 60 146 48H174L180 60ZM146 33h28v16h-28zM146 32Q153 25 156 13L160 -10 164 13Q167 25 174 32Z"
+      fill={ink.copper}
     />
-    <path d={grid(58, 88, 2, 1, 36, 0, 6, 9) + grid(220, 88, 2, 1, 36, 0, 6, 9)} fill={ink.line} />
-    <path d={arches(38, 134, 6, 17, 9, 19) + arches(194, 134, 6, 17, 9, 19)} fill={ink.line} />
-    <path d={arches(38, 164, 6, 17, 9, 18) + arches(194, 164, 6, 17, 9, 18)} fill={ink.line} />
-    <path d="M30 138h260v3H30z" fill={ink.stoneDark} />
-    <path d="M140 52h40v118h-40z" fill={ink.stone} />
-    <path d="M164 52h16v118h-16z" fill={ink.stoneMid} />
-    <path d="M136 50h48v5h-48z" fill={ink.stoneDark} />
-    <circle cx="160" cy="68" r="8" fill={ink.white} stroke={ink.line} strokeWidth="1.5" />
-    <path d="M160 62v6h4" fill="none" stroke={ink.line} strokeWidth="1.5" />
-    <path d="M151 79l9 5 9-5-9 10z" fill={ink.line} />
-    <circle cx="160" cy="93" r="4" fill="#f6cf56" stroke={ink.line} />
-    <path d={arches(147, 104, 2, 16, 10, 20)} fill={ink.line} />
-    <path d="M150 170v-24a10 10 0 0 1 20 0v24z" fill={ink.line} />
-    <path d="M140 50l5-14h30l5 14z" fill={ink.copper} />
-    <path d="M147 36V26h26v10z" fill={ink.copperDark} />
-    <path d="M149 26q3-9 9-13L160 1l2 12q6 4 9 13z" fill={ink.copper} />
-    <path d="M160 1l2 12q6 4 9 13h-11z" fill={ink.copperDark} />
+    <path
+      d="M160 48H174L180 60H160ZM167 33h7v16h-7zM144 32h32v3h-32zM160 -10 164 13Q167 25 174 32H160ZM159 -16h2v13h-2z"
+      fill={ink.copperDark}
+    />
+    <circle cx="160" cy="-16" r="2" fill={ink.copperDark} />
+    <path d={arches(151, 46, 2, 12, 6, 9)} fill={ink.line} />
   </>
 )
 
@@ -57,6 +94,17 @@ const StNikolai = () => (
     <path d="M133 52 147-22l14 74z" fill={ink.soot} />
     <path d="M147-22l14 74h-14z" fill={ink.sootDark} />
     <path d="M141 40h12M142 30h10M144 20h7M145 8h4" stroke={ink.sky} strokeWidth="2.4" />
+    <path d="M110 92h74v4h-74zM120 73h54v4h-54zM128 50h38v4h-38z" fill={ink.sootDark} />
+    <path d="M147-16V50M136 45l21-19M158 45l-21-19" stroke={ink.sootDark} strokeWidth="2" />
+    <path
+      d="M131 110h31v3h-31zM144 84h6v30h-6zM124 170v-22l-5-6v28zM170 170v-22l5-6v28z"
+      fill={ink.sootDark}
+    />
+    <circle cx="147" cy="122" r="5" fill={ink.sky} stroke={ink.sootDark} strokeWidth="2" />
+    <path d="M187 170v-20l9-10v30zM214 170v-24l8-10v34zM245 170v-13l9-9v22z" fill={ink.sootDark} />
+    <path d="M32 170v-43l9-10 9 10 5-6 10 10h11l10-15 9 10 8-7v51Z" fill={ink.soot} />
+    <path d={arches(38, 163, 3, 19, 12, 22)} fill={ink.sootDark} />
+    <path d={arches(41, 170, 3, 19, 6, 23)} fill={ink.sky} />
   </>
 )
 
@@ -69,70 +117,83 @@ const Deichstrasse = () => (
     <path d="M246 170V80h6V69h7V58h28v11h7v11h6v90z" fill={ink.brickLight} />
     <path
       d={
-        grid(28, 98, 3, 3, 13, 21, 8, 13) +
-        grid(83, 84, 4, 4, 12, 21, 7, 13) +
-        grid(143, 82, 4, 4, 12, 21, 7, 13) +
-        grid(203, 94, 3, 3, 13, 21, 8, 13) +
-        grid(255, 86, 3, 4, 14, 21, 9, 13)
+        grid(28, 98, 3, 2, 13, 21, 8, 13) +
+        grid(143, 82, 4, 3, 12, 21, 7, 13) +
+        grid(203, 94, 3, 2, 13, 21, 8, 13) +
+        grid(255, 86, 3, 3, 14, 21, 9, 13)
       }
       fill={ink.stone}
     />
-    <path d={grid(83, 84, 4, 4, 12, 21, 7, 13)} fill={ink.line} />
+    <path d={grid(83, 84, 4, 3, 12, 21, 7, 13)} fill={ink.line} />
     <path
       d="M42 76h8v11h-8zM99 60h10v12H99zM159 58h10v13h-10zM216 72h8v11h-8zM268 64h10v12h-10z"
       fill={ink.line}
     />
     <path d="M46 58v-7h9M164 40v-6h9M220 60v-7h9" fill="none" stroke={ink.line} strokeWidth="2" />
-  </>
-)
-
-const Speicherstadt = () => (
-  <>
-    <path d="M8 170V70h122v100z" fill={ink.brick} />
-    <path d="M190 170V70h122v100z" fill={ink.brickDark} />
-    <path d="M8 70 20 52h98l12 18zM190 70l12-18h98l12 18z" fill={ink.copper} />
-    <path d="M22 70V42l15-16 15 16v28zM86 70V42l15-16 15 16v28z" fill={ink.brickLight} />
-    <path d="M204 70V42l15-16 15 16v28zM268 70V42l15-16 15 16v28z" fill={ink.brick} />
-    <path d="M37 26V8l5 13zM101 26V8l5 13zM219 26V8l5 13zM283 26V8l5 13z" fill={ink.copperDark} />
     <path
-      d={grid(31, 46, 2, 1, 64, 0, 12, 118) + grid(213, 46, 2, 1, 64, 0, 12, 118)}
-      fill={ink.copperDark}
+      d="M16 93 46 61 76 93M131 79Q160 71 164 43Q168 71 198 79M192 93 220 65 248 93"
+      fill="none"
+      stroke={ink.brickDark}
+      strokeWidth="3"
     />
     <path
-      d={grid(31, 60, 2, 5, 64, 21, 12, 2) + grid(213, 60, 2, 5, 64, 21, 12, 2)}
-      fill={ink.stone}
+      d="M18 113h56v3H18zM74 99h60v3H74zM134 121h60v3h-60zM194 110h52v3h-52zM246 101h56v3h-56z"
+      fill={ink.stoneMid}
     />
     <path
       d={
-        arches(14, 96, 1, 0, 10, 16) +
-        [96, 122, 148]
-          .map(
-            (y) =>
-              arches(14, y, 1, 0, 9, 17) +
-              arches(52, y, 3, 13, 9, 17) +
-              arches(114, y, 1, 0, 9, 17),
-          )
-          .join('') +
-        [96, 122, 148]
-          .map(
-            (y) =>
-              arches(196, y, 1, 0, 9, 17) +
-              arches(234, y, 3, 13, 9, 17) +
-              arches(297, y, 1, 0, 9, 17),
-          )
-          .join('')
+        grid(28, 140, 3, 1, 13, 0, 8, 23) +
+        grid(83, 144, 4, 1, 12, 0, 7, 19) +
+        grid(143, 149, 4, 1, 12, 0, 7, 14) +
+        grid(203, 136, 3, 1, 13, 0, 8, 27) +
+        grid(255, 149, 3, 1, 14, 0, 9, 14)
       }
       fill={ink.line}
     />
-    <path d="M122 152q38-26 76 0v8q-38-26-76 0z" fill={ink.line} />
-    <path d="M122 148q38-26 76 0" fill="none" stroke={ink.line} strokeWidth="1.5" />
+    <path d="M12 164h296v6H12z" fill={ink.stoneDark} />
+    <path d={grid(19, 161, 8, 1, 39, 0, 4, 9)} fill={ink.line} />
+  </>
+)
+
+const Warehouse = ({ shaded = false }: { shaded?: boolean }) => (
+  <>
+    <path d="M8 170V66H130V170Z" fill={shaded ? ink.brickDark : ink.brick} />
+    <path d="M5 67 21 49H117L133 67Z" fill={shaded ? ink.copperDark : ink.copper} />
+    <path d={grid(8, 70, 1, 4, 0, 24, 122, 2)} fill={ink.brickLight} />
     <path
-      d="M136 153v-12M148 148v-12M160 146v-12M172 148v-12M184 153v-12"
-      stroke={ink.line}
-      strokeWidth="1.5"
+      d={[90, 114, 138, 162]
+        .map(
+          (y) =>
+            arches(13, y, 1, 0, 9, 15) + arches(50, y, 3, 14, 9, 15) + arches(116, y, 1, 0, 9, 15),
+        )
+        .join('')}
+      fill={ink.line}
     />
+    {[36, 102].map((x) => (
+      <g key={x} transform={`translate(${x} 0)`}>
+        <path
+          d="M-13 166V45H-10V38H-6V31L0 24 6 31V38H10V45H13V166Z"
+          fill={shaded ? ink.brick : ink.brickLight}
+        />
+        <path d="M-7 164V57a7 7 0 0 1 14 0V164Z" fill={ink.copperDark} />
+        <path d={grid(-7, 67, 1, 5, 0, 24, 14, 3)} fill={ink.stone} />
+        <circle cy="41" r="3" fill={ink.line} />
+        <path d="M0 25V9l6 9H0" fill={ink.copper} stroke={ink.copperDark} strokeWidth="1.5" />
+        <path d="M0 31h12v5" fill="none" stroke={ink.line} strokeWidth="2" />
+      </g>
+    ))}
+    <path d="M6 165h126v5H6z" fill={ink.sootDark} />
+  </>
+)
+const Speicherstadt = () => (
+  <>
+    <Warehouse />
+    <g transform="translate(182 0)">
+      <Warehouse shaded />
+    </g>
+    <path d="M120 153Q160 123 200 153v7q-40-30-80 0z" fill={ink.line} />
     <path
-      d="M37 26h12v5M101 26h12v5M219 26h12v5M283 26h12v5"
+      d="M120 145Q160 115 200 145M130 139v10m10-15v10m10-13v10m10-11v10m10-9v10m10-7v10m10-5v10"
       fill="none"
       stroke={ink.line}
       strokeWidth="2"
@@ -174,6 +235,21 @@ const Wasserschloss = () => (
       fill={ink.sky}
     />
     <path d="M88 162h144v8H88z" fill={ink.stoneDark} />
+    <path
+      d="M0 164h76v6H0zM244 164h76v6h-76zM92 82h32v4H92zM186 74h30v4h-30z"
+      fill={ink.sootDark}
+    />
+    <path
+      d="M96 112h24v3H96zM190 106h22v3h-22zM120 129h70v3h-70zM128 94h37v4h-37z"
+      fill={ink.stone}
+    />
+    <path d={arches(103, 162, 1, 0, 10, 17) + arches(196, 162, 1, 0, 10, 20)} fill={ink.line} />
+    <path d="M80 164h158v6H80zM52 48l24 22v94H52zM268 48l-24 22v94h24z" fill={ink.brick} />
+    <path
+      d={grid(60, 79, 1, 4, 0, 21, 7, 12) + grid(253, 79, 1, 4, 0, 21, 7, 12)}
+      fill={ink.line}
+    />
+    <path d="M87 164v-19m144 19v-19" stroke={ink.line} strokeWidth="3" />
   </>
 )
 
@@ -182,15 +258,15 @@ function prowWindows(edgeTop: number, side: -1 | 1): string {
   let d = ''
   const at = (t: number, row: number) => {
     const top = 26 + (edgeTop - 26) * t
-    return top + ((170 - top) * (row + 0.35)) / 9
+    return top + ((170 - top) * (row + 0.45)) / 9
   }
-  for (let row = 0; row < 9; row++) {
+  for (let row = 0; row < 7; row++) {
     for (let column = 0; column < 11; column++) {
       const t0 = 0.06 + column * 0.085
       const t1 = t0 + 0.05
       const x0 = 160 + side * 142 * t0
       const x1 = 160 + side * 142 * t1
-      const h = 9 - 3 * t0
+      const h = 8 - 3 * t0
       d += `M${x0.toFixed(1)} ${at(t0, row).toFixed(1)}L${x1.toFixed(1)} ${at(t1, row).toFixed(1)}v${h.toFixed(1)}L${x0.toFixed(1)} ${(at(t0, row) + h).toFixed(1)}z`
     }
   }
@@ -206,33 +282,52 @@ const Chilehaus = () => (
     <path d="M160 14 10 72v7l150-54 150 54v-7z" fill={ink.copperDark} />
     <path d="M160 50 14 98v4l146-46 146 46v-4z" fill={ink.brickDark} />
     <path d="M160 14v156" stroke={ink.line} strokeWidth="2.5" />
-    <path d="M132 170v-20a28 20 0 0 1 56 0v20z" fill={ink.line} opacity=".85" />
+    <path d="M14 145 160 136 306 145V149L160 141 14 149Z" fill={ink.brickDark} />
+    <path d={arches(24, 170, 6, 21, 13, 20) + arches(178, 170, 6, 21, 13, 20)} fill={ink.line} />
+    <path d="M148 170v-16a12 12 0 0 1 24 0v16z" fill={ink.line} />
+    <path d="M160 10 10 69v4l150-58 150 58v-4Z" fill={ink.copper} />
+    <path d="M151 127l9 4 9-4-9 10z" fill={ink.line} />
   </>
 )
 
+const concertRoof = 'M60 12Q88 77 124 23Q155 69 190 17Q221 68 260 -5'
 const Elbphilharmonie = () => (
   <>
-    <path d="M62 112h196v58H62z" fill={ink.brick} />
-    <path d="M206 112h52v58h-52z" fill={ink.brickDark} />
-    <path d={grid(70, 120, 17, 5, 11, 9.5, 3.4, 4.4)} fill={ink.line} />
-    <path d="M66 105h188v7H66z" fill={ink.line} />
+    <path d="M60 112H260V170H60Z" fill={ink.brick} />
+    <path d="M208 112h52v58h-52z" fill={ink.brickDark} />
+    <path d={grid(67, 119, 17, 5, 11.4, 9.5, 3.8, 4.6)} fill={ink.line} />
+    <path d="M65 103h190v9H65Z" fill={ink.line} />
+    <path d={grid(71, 104, 15, 1, 12, 0, 2, 7)} fill={ink.stone} />
+    <path d={concertRoof + 'V103H60Z'} fill={ink.glass} />
+    <path d="M208 35Q232 56 260 -5V103H208Z" fill={ink.glassDark} />
     <path
-      d="M62 105V26q22 34 44 14Q124 8 146 34q22 26 44 4 20-26 40-6 14 14 28-24v97z"
-      fill={ink.glass}
+      d={grid(66, 51, 16, 5, 12, 10, 8, 6) + grid(244, 30, 1, 2, 0, 10, 8, 6)}
+      fill={ink.waterDeep}
+      opacity=".62"
     />
-    <path d="M206 105V28q12-6 24 4 14 14 28-24v97z" fill={ink.glassDark} />
-    <path d={grid(68, 58, 12, 5, 11.6, 9.4, 7, 5.4)} fill={ink.waterDeep} opacity=".55" />
-    <path d={grid(210, 58, 4, 5, 11.6, 9.4, 7, 5.4)} fill={ink.waterDeep} opacity=".8" />
     <path
-      d="M80 78q5-9 10 0v5q-5-6-10 0zM126 60q5-9 10 0v5q-5-6-10 0zM161 88q5-9 10 0v5q-5-6-10 0zM184 60q5-9 10 0v5q-5-6-10 0zM114 97q5-9 10 0v5q-5-6-10 0z"
+      d="M60 51 84 103H65L60 92ZM128 32 166 103H146L115 40ZM218 43l30 60h-11l-29-65Z"
       fill={ink.white}
+      opacity=".32"
     />
-    <path
-      d="M62 26q22 34 44 14Q124 8 146 34q22 26 44 4 20-26 40-6 14 14 28-24"
-      fill="none"
-      stroke={ink.white}
-      strokeWidth="3"
-    />
+    {[
+      [78, 65],
+      [102, 85],
+      [138, 55],
+      [174, 75],
+      [198, 95],
+      [222, 55],
+      [246, 85],
+    ].map(([x, y]) => (
+      <path
+        key={x}
+        transform={`translate(${x} ${y})`}
+        d="M-5 3V-2Q0-12 5-2V3Q0-3-5 3Z"
+        fill={ink.white}
+      />
+    ))}
+    <path d={concertRoof} strokeWidth="3" stroke={ink.white} fill="none" strokeLinejoin="round" />
+    <path d="M54 166H266V170H54Z" fill={ink.line} />
   </>
 )
 
@@ -247,9 +342,8 @@ const Michel = () => (
     <path d="M118 86h66v5h-66zM118 124h66v4h-66z" fill={ink.stone} />
     <path d="M138 170v-22a13 13 0 0 1 26 0v22z" fill={ink.stone} />
     <path d="M143 170v-20a8 8 0 0 1 16 0v20z" fill={ink.line} />
-    <circle cx="151" cy="107" r="12" fill={ink.line} />
-    <circle cx="151" cy="107" r="9.5" fill={ink.white} />
-    <path d="M151 100v7l5 3" fill="none" stroke={ink.line} strokeWidth="1.8" />
+    <Clock x={151} y={107} radius={13} />
+
     <path d="M126 86V66h50v20z" fill={ink.copper} />
     <path d="M154 86V66h22v20z" fill={ink.copperDark} />
     <path d="M122 62h58v5h-58z" fill={ink.copperDark} />
@@ -263,6 +357,18 @@ const Michel = () => (
     <path d="M145 15V3h12v12z" fill={ink.copperDark} />
     <path d="M144 3q1-7 7-10 6 3 7 10z" fill={ink.copper} />
     <path d="M151-7v-11" stroke={ink.line} strokeWidth="2" />
+    <path d="M176 116h113v4H176zM180 161h104v4H180zM118 82h66v4h-66z" fill={ink.stoneMid} />
+    <path d={arches(198, 158, 5, 17, 5, 28)} fill={ink.line} />
+    <path d="M198 115v-11l5-6 5 6v11zm28 0v-11l5-6 5 6v11zm28 0v-11l5-6 5 6v11z" fill={ink.stone} />
+    <path
+      d={grid(201, 105, 3, 1, 28, 0, 4, 7) + grid(132, 70, 4, 1, 11, 0, 5, 9)}
+      fill={ink.line}
+    />
+    <path d="M151-17v13M146-13h10M135 61V39M166 61V39" stroke={ink.line} strokeWidth="2" />
+    <path d="M124 170v-38h5v38m44 0v-38h5v38" fill={ink.brickLight} />
+    <path d="M62 170v-50l21-19 21 19v50z" fill={ink.brickDark} />
+    <path d="M56 123 83 92 110 123Z" fill={ink.copperDark} />
+    <path d={arches(68, 159, 3, 11, 8, 28)} fill={ink.stone} />
   </>
 )
 
@@ -283,11 +389,37 @@ const RickmerRickmers = () => (
       strokeWidth="4"
     />
     <path d="M250 74l40 40-40 6z" fill={ink.stone} />
-    <path d="M18 122q8 32 26 44h226q22-14 32-42l-34 4H52z" fill={ink.copperDark} />
-    <path d="M29 146q6 13 15 20h226q12-8 19-20z" fill={ink.brick} />
+    <path d="M18 122q8 32 26 48h226q22-18 32-46l-34 4H52z" fill={ink.copperDark} />
+    <path d="M29 146q6 13 15 24h226q12-8 19-24z" fill={ink.brick} />
     <path d="M22 130q130 10 276 0l-1 5q-140 8-273 0z" fill={ink.white} />
     <path d="M112 128v-9h34v9zM196 128v-9h34v9z" fill={ink.stone} />
     <path d="M12 118l10 4-2 8z" fill={ink.white} />
+    <path d="M91 7V-7l19 6-17 4M171-4v-12l21 6-19 5M247 14V1l18 6-16 5" fill={ink.brick} />
+    <path
+      d="M92 25 172 15 248 34M122 80l19-6 27 31M44 120h52m124 0h50"
+      fill="none"
+      stroke={ink.line}
+      strokeWidth="1.5"
+    />
+    <path
+      d="M76 44q16 5 32 0m46-10q18 5 36 0m43 22q15 4 30 0"
+      fill="none"
+      stroke={ink.white}
+      strokeWidth="3.5"
+    />
+    <path d="M52 125v-14h28v14M204 118v-9h19v9" fill={ink.stone} />
+    <path
+      d={
+        grid(56, 114, 3, 1, 7, 0, 4, 5) +
+        grid(116, 121, 4, 1, 7, 0, 4, 4) +
+        grid(202, 121, 4, 1, 7, 0, 4, 4)
+      }
+      fill={ink.line}
+    />
+    <path d="M35 149Q160 156 287 149" fill="none" stroke={ink.line} strokeWidth="2" />
+    {Array.from({ length: 16 }, (_, i) => (
+      <circle key={i} cx={50 + 14.5 * i} cy="142" r="2" fill={ink.sky} />
+    ))}
   </>
 )
 
@@ -305,9 +437,8 @@ const Landungsbruecken = () => (
     <path d="M262 56h42v114h-42z" fill={ink.stone} />
     <path d="M286 56h18v114h-18z" fill={ink.stoneMid} />
     <path d="M258 52h50v5h-50zM258 96h50v4h-50z" fill={ink.stoneDark} />
-    <circle cx="283" cy="76" r="12" fill={ink.line} />
-    <circle cx="283" cy="76" r="9.5" fill={ink.white} />
-    <path d="M283 69v7l-5 3" fill="none" stroke={ink.line} strokeWidth="1.8" />
+    <Clock x={283} y={76} radius={12} />
+
     <path d="M276 106h14v52h-14z" fill={ink.line} />
     <path d="M279 142h8v13h-8z" fill={ink.waterLight} />
     <path
@@ -318,20 +449,35 @@ const Landungsbruecken = () => (
     <path d="M260 52q4-26 23-32 19 6 23 32z" fill={ink.copper} />
     <path d="M283 20q19 6 23 32h-23z" fill={ink.copperDark} />
     <path d="M283 20V6" stroke={ink.line} strokeWidth="2.5" />
+    <path d="M250 170V123l12-12V170ZM6 126h250v4H6Z" fill={ink.stoneMid} />
+    <path d="M7 155H249" stroke={ink.stone} strokeWidth="2" />
+    <path d="M18 96h50v4H18zM134 96h50v4h-50zM257 52h52v-4h-52z" fill={ink.copperDark} />
+    <path
+      d="M43 66Q32 78 32 95M159 66Q148 78 148 95M282 21Q271 31 271 48"
+      stroke={ink.copperLight}
+      fill="none"
+      strokeWidth="2"
+    />
+    <path d="M283 6l15 5-15 5z" fill={ink.brick} />
+    <path
+      d={grid(69, 114, 6, 1, 11, 0, 7, 7) + grid(185, 114, 6, 1, 11, 0, 7, 7)}
+      fill={ink.skyPale}
+    />
+    <path d="M267 104v60h4v-60zM296 104v60h4v-60z" fill={ink.stoneDark} />
   </>
 )
 
 const AlterElbtunnel = () => (
   <>
-    <path d="M0 116h320v84H0z" fill={ink.stoneMid} />
-    <path d="M178 116h142v38q-60 10-142 0z" fill={ink.water} />
-    <path d="M178 116h142v6H178z" fill={ink.waterLight} />
+    <path d="M-600 116h1520v84H-600z" fill={ink.stoneMid} />
+    <path d="M178 116h742v38H320q-60 10-142 0z" fill={ink.water} />
+    <path d="M178 116h742v6H178z" fill={ink.waterLight} />
     <path d="M62 116h72v74H62z" fill={ink.stone} />
     <path d="M62 116h72v74H62z" fill="none" stroke={ink.line} strokeWidth="2.5" />
-    <path d="M134 164h186v22H134z" fill={ink.white} />
-    <path d="M134 164h186M134 186h186" stroke={ink.line} strokeWidth="2.5" />
+    <path d="M134 164h786v22H134z" fill={ink.white} />
+    <path d="M134 164h786M134 186h786" stroke={ink.line} strokeWidth="2.5" />
     <path d={grid(142, 172, 15, 1, 12, 0, 6, 2)} fill={ink.sky} />
-    <path d="M70 186l12-14h-12zM70 172h0" fill={ink.stoneDark} />
+    <path d="M70 186l12-14h-12z" fill={ink.stoneDark} />
     <path d="M100 116v50M114 116v50" stroke={ink.line} strokeWidth="1.5" />
     <path d="M97 166h20v20H97z" fill={ink.brick} />
     <path d="M101 170h12v12h-12z" fill={ink.sky} />
@@ -357,6 +503,14 @@ const AlterElbtunnel = () => (
       stroke={ink.line}
       strokeWidth="2"
     />
+    <path d="M42 71h112v5H42ZM36 110h124v6H36Z" fill={ink.stoneDark} />
+    <path d="M64 84v26M98 84v26M132 84v26M52 96h92" stroke={ink.stone} strokeWidth="2" />
+    <path d="M40 68h116v4H40zM46 63h104v4H46Z" fill={ink.copperDark} />
+    <path d="M94 14V6h8v8z" fill={ink.sky} />
+    <path d="M227 106h68l-7 10h-52Z" fill={ink.brick} />
+    <path d={grid(251, 97, 3, 1, 6, 0, 4, 5)} fill={ink.line} />
+    <path d="M185 133h25m12 9h30m18-12h34" stroke={ink.waterLight} strokeWidth="3" />
+    <path d="M159 116h19v39h-5v-33h-14Z" fill={ink.soot} />
   </>
 )
 
@@ -379,6 +533,26 @@ const Fischauktionshalle = () => (
     <path d="M160 80v42M137 104h46" stroke={ink.stone} strokeWidth="2" />
     <path d={arches(26, 164, 4, 22, 14, 34) + arches(214, 164, 4, 22, 14, 34)} fill={ink.stone} />
     <path d={arches(29, 164, 4, 22, 8, 29) + arches(217, 164, 4, 22, 8, 29)} fill={ink.line} />
+    <path d="M120 65h80v4h-80zM148 24h24v4h-24z" fill={ink.copperDark} />
+    <path
+      d="M141 65Q141 39 160 27M179 65Q179 39 160 27"
+      fill="none"
+      stroke={ink.copperLight}
+      strokeWidth="2"
+    />
+    <path
+      d="M134 92l26 12 26-12M145 83l15 21 15-21M148 105v17m24-17v17"
+      stroke={ink.stone}
+      strokeWidth="2"
+      fill="none"
+    />
+    <path d="M112 123h96v5h-96zM135 139h50v6h-50z" fill={ink.stone} />
+    <path d="M160 146v24M140 154h40" stroke={ink.brickLight} strokeWidth="2" />
+    <path
+      d={grid(22, 120, 5, 1, 20, 0, 12, 4) + grid(206, 120, 5, 1, 20, 0, 12, 4)}
+      fill={ink.brickDark}
+    />
+    <path d="M6 116h110v4H6zM204 116h110v4H204z" fill={ink.copperDark} />
   </>
 )
 
@@ -397,7 +571,7 @@ const PlantenUnBlomen = () => (
   <>
     <path d="M246 170V44h5v126z" fill={ink.stoneDark} />
     <path d="M232 50h33l-5 9h-23zM236 40h25l-3 6h-19zM247 40V-8h3v48z" fill={ink.soot} />
-    <path d="M0 170v-20q40-26 92-14t96-4 132 10v28z" fill={ink.leafDark} />
+    <path d="M-30 158Q35 115 92 136t96-4Q275 116 350 158Z" fill={ink.leafDark} />
     <Tree x={26} y={166} r={20} />
     <Tree x={62} y={168} r={15} />
     <Tree x={286} y={168} r={21} />
@@ -410,6 +584,17 @@ const PlantenUnBlomen = () => (
       <path d="M154 162q-8-60-22-2M166 162q8-60 22-2" strokeWidth="3" />
       <path d="M142 163Q118 100 94 162M178 163q24-63 48-1" strokeWidth="2.400" />
     </g>
+    <path d="M232 48h33v4h-33zM245 4h7v24h-7z" fill={ink.sootDark} />
+    <path d="M244 3h9v5h-9zM244 16h9v5h-9z" fill={ink.brick} />
+    <path d="M234 45h28v4h-28z" fill={ink.glass} />
+    <path d="M162 169Q225 143 320 158V170H0v-12q61-7 162 11" fill={ink.water} />
+    <path d="M100 166h23m25-2h18m23 2h30m31-4h39" stroke={ink.waterLight} strokeWidth="2" />
+    <path d="M34 157v-26h63v26Z" fill={ink.stone} />
+    <path d={grid(37, 131, 5, 1, 13, 0, 4, 26)} fill={ink.brickDark} />
+    <path d="M25 133 47 112H84L106 133Z" fill={ink.stoneDark} />
+    <path d="M25 130h81v5H25zM44 111h43v4H44ZM30 155h72v5H30z" fill={ink.sootDark} />
+    <path d="M50 138h30v17H50Z" fill={ink.copperDark} />
+    <path d="M65 138v17M50 146h30" stroke={ink.stone} strokeWidth="2" />
   </>
 )
 
@@ -420,17 +605,37 @@ const GruenerBunker = () => (
     <path d="M44 100V66h40v34zM236 100V66h40v34z" fill={ink.stoneMid} />
     <path d="M44 100h40l-8 10H52zM236 100h40l-8 10h-24z" fill={ink.sootDark} />
     <path d="M256 100V66h20v34z" fill={ink.stoneDark} />
-    <path d={grid(98, 88, 5, 4, 28, 20, 8, 8)} fill={ink.line} />
+    <path d={grid(98, 108, 5, 1, 28, 0, 8, 7) + grid(98, 124, 3, 1, 28, 0, 8, 7)} fill={ink.line} />
     <path d="M142 170v-22h36v22z" fill={ink.line} />
     <path d="M84 72 92 52h136l8 20zM100 52l8-18h104l8 18zM116 34l8-17h72l8 17z" fill={ink.stone} />
     <path d="M172 72V52h56l8 20zM172 52V34h40l8 18zM172 34V17h24l8 17z" fill={ink.stoneMid} />
-    <path d="M58 156 262 128v7L58 163zM262 124 58 98v7l204 26z" fill={ink.leaf} />
+    <path d="M58 151 262 121v10L58 161zM58 100 262 73v9L58 109z" fill={ink.leaf} />
     <g fill={ink.leaf}>
       <path d="M82 72q4-9 10-4 5-8 11-1 6-7 11 1 6-8 12 0 6-6 10 4zM166 72q4-9 10-4 5-8 11-1 6-7 11 1 6-8 12 0 6-6 14 4zM100 52q5-9 11-3 6-8 12 0 6-6 11 3zM176 52q5-9 11-3 6-8 12 0 6-6 14 3zM118 34q5-9 11-2 6-8 12 2zM170 34q5-9 11-2 6-8 14 2z" />
     </g>
     <Tree x={134} y={18} r={8} />
     <Tree x={158} y={18} r={10} />
     <Tree x={184} y={18} r={8} />
+    <path
+      d={
+        grid(96, 55, 10, 1, 13, 0, 9, 7) +
+        grid(112, 38, 8, 1, 13, 0, 9, 6) +
+        grid(124, 21, 6, 1, 13, 0, 9, 6)
+      }
+      fill={ink.sootDark}
+    />
+    <path
+      d="M43 64h41v5H43zM236 64h41v5h-41zM91 50h138v3H91zM108 32h104v3H108zM122 15h76v3H122Z"
+      fill={ink.leafDark}
+    />
+    <path d="M58 161 262 131M58 109 262 82" stroke={ink.sootDark} strokeWidth="3" />
+    <path d="M58 149 262 119M58 98 262 71" stroke={ink.stone} strokeWidth="2.5" />
+    <path d="M44 70h10v28H44zM267 70h9v29h-9z" fill={ink.stoneDark} />
+    <path d="M61 79h14v4H61ZM243 90h16v4h-16Z" fill={ink.sootDark} />
+    <Tree x={98} y={68} r={8} />
+    <Tree x={222} y={68} r={7} />
+    <Tree x={114} y={52} r={6} />
+    <Tree x={198} y={52} r={6} />
   </>
 )
 
@@ -450,7 +655,7 @@ const Davidwache = () => (
         grid(79, 106, 1, 1, 0, 0, 14, 17) +
         grid(182, 106, 3, 1, 22, 0, 13, 17) +
         grid(79, 136, 1, 1, 0, 0, 14, 20) +
-        grid(182, 136, 3, 1, 22, 0, 13, 20)
+        grid(195, 136, 2, 1, 28, 0, 13, 20)
       }
       fill={ink.stone}
     />
@@ -470,28 +675,67 @@ const Davidwache = () => (
       POLIZEI
     </text>
     <path d="M206 44V26h12v18z" fill={ink.brick} />
+    <path d="M62 94h42v5H62zM168 94h93v5h-93Z" fill={ink.sootDark} />
+    <path
+      d="M112 51h48M107 74h58M121 44h30M104 126h64"
+      fill="none"
+      stroke={ink.stoneMid}
+      strokeWidth="2.5"
+    />
+    <circle cx="136" cy="36" r="5" fill={ink.stone} />
+    <circle cx="136" cy="36" r="3" fill={ink.line} />
+    <path
+      d={
+        grid(115, 82, 3, 1, 18, 0, 6, 11) +
+        grid(115, 108, 3, 1, 18, 0, 6, 13) +
+        grid(81, 108, 1, 2, 0, 30, 10, 12) +
+        grid(184, 108, 3, 1, 22, 0, 9, 13) +
+        grid(200, 81, 2, 1, 28, 0, 6, 11)
+      }
+      fill={ink.line}
+    />
+    <path d="M195 77l8-8 8 8zM223 77l8-8 8 8z" fill={ink.stone} />
+    <path d="M69 163h52v7H69zM151 163h100v7H151Z" fill={ink.brickDark} />
+    <path d="M124 148h24m-12 0v22" stroke={ink.stone} strokeWidth="2" />
+    <path d="M203 26h18v5h-18Z" fill={ink.brickDark} />
   </>
+)
+
+const Guitarist = ({ x, y, facing = 1 }: { x: number; y: number; facing?: 1 | -1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${facing} 1)`}>
+    <path d="M-9-101q-2-12 9-12t9 11l-3 7H-5zM-14 0l5-45-5-31 6-12H7l10 19 8-7M-9-43l18-1 6 44M-3-43 0-24 3-44M-14-77l-7 16 13 6" />
+    <path
+      d="M-12-52q-9-2-3-11l7-1q0-9 10-5l4 4 25-16 3 4L8-60q4 9-4 9-3 0-7 5-12 8-12-4Z"
+      fill={ink.line}
+      strokeWidth="2.8"
+    />
+    <circle cx="-4" cy="-57" r="2.5" stroke="none" fill={ink.steel} />
+  </g>
 )
 
 const BeatlesPlatz = () => (
   <>
-    <ellipse cx="160" cy="160" rx="150" ry="22" fill={ink.line} />
-    <g fill="none" stroke={ink.soot} strokeWidth="1.500">
-      <ellipse cx="160" cy="160" rx="128" ry="18" />
-      <ellipse cx="160" cy="160" rx="104" ry="14" />
-      <ellipse cx="160" cy="160" rx="80" ry="10.500" />
+    <path d="M0 170V83h42v28h22V76h31V59h34V96h44V84h58V68h57v37h32v65Z" fill={ink.brickLight} />
+    <path d="M0 170v-60h77V88h37v13h86v17h53V93h67v77Z" fill={ink.brickDark} />
+    <path d={grid(7, 119, 20, 1, 16, 0, 9, 14)} fill={ink.sky} />
+    <ellipse cx="160" cy="160" rx="155" ry="25" fill={ink.line} />
+    <g fill="none" stroke={ink.soot} strokeWidth="1.5">
+      {[136, 112, 86, 62].map((r) => (
+        <ellipse key={r} cx="160" cy="160" rx={r} ry={r * 0.15} />
+      ))}
     </g>
     <ellipse cx="160" cy="160" rx="34" ry="5" fill={ink.magenta} />
-    <g fill="none" stroke={ink.white} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M46 154l5-40-7-28 8-14h16l9 14-6 28 7 40M52 58a8 8 0 1 0 16 0 8 8 0 1 0-16 0M36 96l50-14" />
-      <path d="M98 160l4-44-7-30 8-15h17l8 15-6 30 5 44M103 56a8 8 0 1 0 17 0 8 8 0 1 0-17 0M88 88l46 16" />
-      <path d="M204 160l4-44-7-30 8-15h17l8 15-6 30 5 44M209 56a8 8 0 1 0 17 0 8 8 0 1 0-17 0M192 102l48-16" />
-      <path d="M252 154l5-40-7-28 8-14h16l9 14-6 28 7 40M258 58a8 8 0 1 0 16 0 8 8 0 1 0-16 0M242 84l48 14" />
-    </g>
-    <g fill="none" stroke={ink.white} strokeWidth="4.500" strokeLinejoin="round">
-      <path d="M155 64a7.500 7.500 0 1 0 15 0 7.500 7.500 0 1 0-15 0M150 116V90l8-13h10l8 13v26" />
-      <ellipse cx="163" cy="132" rx="19" ry="17" />
-      <path d="M134 112h20M172 112h20M130 98h22M176 98h22M140 112v36M186 112v36" />
+    <g fill="none" stroke={ink.white} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      <Guitarist x={35} y={154} />
+      <Guitarist x={106} y={158} />
+      <Guitarist x={224} y={158} facing={-1} />
+      <Guitarist x={273} y={152} />
+      <circle cx="165" cy="63" r="8" />
+      <path
+        d="M150 112V88l9-10h12l9 10v24M154 96l-15-8m37 8 15-10M140 112v36m50-36v36M131 110h20m28 0h20M133 99h14m36 0h14"
+        strokeWidth="3"
+      />
+      <circle cx="165" cy="129" r="18" fill={ink.line} />
     </g>
   </>
 )
@@ -535,6 +779,21 @@ const StarClub = () => (
       strokeWidth="2"
       strokeDasharray="5 5"
     />
+    <path d="M0 52h72v5H0zM248 38h72v5h-72zM0 114h72v3H0zM248 96h72v3h-72z" fill={ink.brickLight} />
+    <path d="M12 52V35h14v17M284 38V21h15v17" fill={ink.brickDark} />
+    <path d="M87 52 160 25 233 52" stroke={ink.magenta} strokeWidth="3" fill="none" />
+    <path
+      d={
+        grid(97, 61, 4, 1, 8, 0, 3, 3) +
+        grid(196, 61, 4, 1, 8, 0, 3, 3) +
+        grid(97, 77, 4, 1, 8, 0, 3, 3) +
+        grid(196, 77, 4, 1, 8, 0, 3, 3)
+      }
+      fill={ink.sky}
+    />
+    <path d="M95 121h130l7 7H88Z" fill={ink.magenta} />
+    <path d="M88 128h144v3H88Z" fill={ink.white} />
+    <path d="M154 170v-28h12v28" fill={ink.brickDark} />
   </>
 )
 
@@ -555,8 +814,24 @@ const ParkFiction = () => (
       <path d="M232 132V54M262 132V54M218 54h96M247 54V30l67 24M247 30l-29 24M232 98l30-26M262 98l-30-26" />
     </g>
     <path d="M0 132h320v38H0z" fill={ink.water} />
-    <path d="M0 170v-20q22-16 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0v20z" fill={ink.leaf} />
-    <path d="M0 170v-8q22-16 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0v8z" fill={ink.leafDark} />
+    <path
+      d="M-32 170Q-12 156 0 149q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0Q352 139 365 170Z"
+      fill={ink.leaf}
+    />
+    <path
+      d="M-16 170 0 162q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0Q342 150 354 170Z"
+      fill={ink.leafDark}
+    />
+    <path d="M11 63h22v11H11zM219 54h23v12h-23z" fill={ink.waterDeep} />
+    <path
+      d="M82 63v40l-3 5h6M291 54v37l-3 5h6"
+      stroke={ink.waterDeep}
+      strokeWidth="2"
+      fill="none"
+    />
+    <path d="M12 123h76l-7 9H19Z" fill={ink.line} />
+    <path d="M24 111h16v12H24zM44 114h18v9H44z" fill={ink.brick} />
+    <path d="M28 105h7v6h-7zM65 115h13v8H65z" fill={ink.white} />
     <Palm x={112} y={156} h={72} />
     <Palm x={160} y={160} h={104} />
     <Palm x={206} y={156} h={82} />

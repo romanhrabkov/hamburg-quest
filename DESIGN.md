@@ -210,6 +210,14 @@ The chart uses a square for Brick and fire, an upright triangle for Harbour mark
 
 **Current controls.** Keep cartographic geometry crisp. Use 8 px corners on buttons, answers, map labels and thumbnails. Use 12 px on the home route illustrations, arrival panels and dialogs. Keep the map, page edges, progress segments and full-width illustration bands square. An idle answer needs a discernible edge. Keep the ink border and invert the selected answer.
 
+## Landmark illustration prompt
+
+Use this prompt for new stops and revisions. The reference is [Rathaus](src/components/art/landmarks.tsx), with its dark clock face, gold ring and gold hands.
+
+> Draw [landmark] as a minimal front elevation for Hamburg Quest. Start with the distinctive silhouette, then add two or three identifying features visible from [viewpoint]. Preserve the proportions of the roof, facade and openings. Use a straight baseline and vertical walls. Show depth with one darker plane on the right, with light from the left. Keep the foreground clear. Use the existing flat chart palette of sunflower sky, navy openings, warm stone, red brick, verdigris roofs and blue water. Use small gold accents for clocks and focal details. Set windows, arches and dormers on a regular grid, mirror matching wings, and use generous gaps between forms. Keep fine details subordinate to the outline. Omit gradients, grain, photorealistic lighting, decorative borders and extra scenery. Preserve the landmark’s character without adding labels or highlighting the puzzle solution.
+
+Build the drawing in SVG with the [shared palette and geometry helpers](src/components/art/ink.ts). The view box is 320 × 230, starting at (0, −30). Ground is at y = 170. Keep the sky and ground in LandfallView so the silhouette can be reused in the skyline. Check the full illustration on a phone, the centre crop in the route strip, an 80 px thumbnail and the skyline when applicable.
+
 ## Components
 
 ### Navigation and routes
