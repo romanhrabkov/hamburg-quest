@@ -44,12 +44,12 @@ export default function HomePage() {
         </h2>
         <ul className="mt-8 lg:mt-10">
           {quests.map((quest) => (
-            <li key={quest.id} className="border-ink border-t-2 last:border-b-2">
+            <li key={quest.id} className="border-rule border-t last:border-b">
               <Link
                 href={questHref(quest.id)}
-                className="group hover:bg-mist grid gap-x-10 lg:grid-cols-2"
+                className="group hover:bg-mist grid gap-x-10 transition-colors duration-(--motion-state) lg:grid-cols-2 lg:py-6"
               >
-                <div className="order-2 py-6 lg:order-1 lg:py-9 lg:pl-1">
+                <div className="order-2 pt-4 pb-7 lg:order-1 lg:py-4 lg:pl-1">
                   <h3 className="flex items-center gap-3 text-2xl lg:text-3xl">
                     <SeamarkIcon mark={quest.seamark} className="text-magenta size-6 shrink-0" />
                     <span className="decoration-magenta decoration-3 underline-offset-6 group-hover:underline">
@@ -61,7 +61,7 @@ export default function HomePage() {
                     <QuestFacts quest={quest} />
                   </div>
                 </div>
-                <div className="border-ink order-1 grid grid-cols-3 overflow-hidden max-lg:-mx-5 max-lg:border-b-2 lg:order-2 lg:border-l-2">
+                <div className="rounded-panel order-1 grid grid-cols-3 overflow-hidden max-lg:mt-6 lg:order-2">
                   {[quest.stops[0]!, quest.stops[3]!, quest.stops[5]!].map((stop) => (
                     <LandfallView
                       key={stop.id}
@@ -76,14 +76,14 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="how" className="border-ink bg-water-pale border-t-2">
+      <section aria-labelledby="how" className="bg-water-pale">
         <div className="mx-auto max-w-7xl px-5 py-14 lg:px-10 lg:py-20">
           <h2 id="how" className="text-3xl lg:text-4xl">
             How a quest works
           </h2>
           <ol className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-12">
             {steps.map(({ title, text }, i) => (
-              <li key={title} className="border-ink border-t-2 pt-4">
+              <li key={title}>
                 <h3 className="text-xl">
                   {i + 1}. {title}
                 </h3>

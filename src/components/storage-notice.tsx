@@ -10,7 +10,7 @@ export function StorageNotice() {
   return (
     <aside
       aria-label="Progress storage"
-      className="bg-land-pale border-b-2 px-5 py-3 text-center text-sm"
+      className="bg-land-pale border-ink border-b px-5 py-3 text-center text-sm"
     >
       <span role="alert">
         <strong>{retried ? 'Still unable to save.' : 'Progress is temporary.'}</strong> Allow site

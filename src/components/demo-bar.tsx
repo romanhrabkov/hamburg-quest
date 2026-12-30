@@ -11,7 +11,7 @@ export function DemoBar() {
     <aside
       aria-label="Simulated walk"
       data-demo-notice
-      className="hatch border-ink top-header sticky z-20 flex h-notice items-center justify-between gap-3 border-b-2 pl-4 lg:pl-6"
+      className="hatch border-ink top-header sticky z-20 flex h-notice items-center justify-between gap-3 border-b pl-4 lg:pl-6"
     >
       <p className="py-1.5 text-sm leading-snug font-semibold">
         Simulated walk
@@ -25,7 +25,7 @@ export function DemoBar() {
           leaveDemo()
           document.getElementById('content')?.focus({ preventScroll: true })
         }}
-        className="border-ink shrink-0 self-stretch border-l-2 bg-white px-4 text-sm font-semibold hover:bg-mist"
+        className="border-ink hover:bg-mist active:bg-rule shrink-0 self-stretch border-l bg-white px-4 text-sm font-semibold transition-colors duration-(--motion-state)"
       >
         End simulation
       </button>

@@ -43,7 +43,7 @@ export function Logo() {
 export function SiteHeader() {
   const isActive = useIsActive()
   return (
-    <header className="border-ink h-header sticky top-0 z-30 border-b-2 bg-white">
+    <header className="border-rule h-header sticky top-0 z-30 border-b bg-white">
       <div className="flex h-full items-center justify-between px-4 lg:px-6">
         <Link href="/" className="-mx-1 px-1 py-2">
           <Logo />
@@ -73,7 +73,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="border-ink fixed inset-x-0 bottom-0 z-30 border-t-2 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="border-rule fixed inset-x-0 bottom-0 z-30 border-t bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="h-tabs grid grid-cols-3">
         {items.map(({ href, label, icon: Icon, active }) => {
@@ -84,8 +84,8 @@ export function TabBar() {
                 href={href}
                 aria-current={current ? 'page' : undefined}
                 className={clsx(
-                  'flex h-full flex-col items-center justify-center gap-0.5 border-t-4 text-sm font-semibold',
-                  current ? 'border-magenta text-ink' : 'text-slate border-transparent',
+                  'flex h-full flex-col items-center justify-center gap-0.5 border-t-3 text-sm font-semibold transition-colors duration-(--motion-state)',
+                  current ? 'border-magenta text-magenta' : 'text-slate border-transparent',
                 )}
               >
                 <Icon aria-hidden="true" className="size-5" />

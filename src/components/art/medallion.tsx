@@ -6,14 +6,14 @@ export function Medallion({ description }: { description: string }) {
   return (
     <button
       type="button"
-      className="block w-full text-center font-semibold"
+      className="bg-water-pale rounded-panel block w-full px-3 pt-3 pb-2.5 text-center font-semibold"
       onClick={() => setZoom(!zoom)}
       aria-label={zoom ? 'Show full medallion' : 'Enlarge medallion'}
     >
       <svg
         role="img"
         aria-label={description}
-        className="w-full h-52"
+        className="h-48 w-full"
         viewBox={zoom ? '66 83 148 105' : '0 0 280 232'}
       >
         <g stroke="currentColor" strokeWidth="3" strokeLinejoin="round">
@@ -32,7 +32,7 @@ export function Medallion({ description }: { description: string }) {
           ))}
         </g>
       </svg>
-      <span className="text-sm underline">
+      <span className="text-sm underline underline-offset-4">
         {zoom ? 'Show full medallion' : 'Enlarge medallion'}
       </span>
     </button>
