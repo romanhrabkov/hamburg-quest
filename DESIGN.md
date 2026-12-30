@@ -63,6 +63,8 @@ typography:
     lineHeight: 1.42857
 rounded:
   square: 0px
+  control: 8px
+  panel: 12px
   position: 50%
 spacing:
   header: 3.5rem
@@ -72,37 +74,37 @@ components:
   button-primary:
     backgroundColor: '{colors.magenta}'
     textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
   button-primary-hover:
     backgroundColor: '{colors.magenta-deep}'
     textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
   button-ink:
     backgroundColor: '{colors.ink}'
     textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
   button-outline:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
   choice:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1rem
   choice-selected:
     backgroundColor: '{colors.ink}'
     textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1rem
   entry:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 0.75rem
   marker:
     size: 44px
@@ -194,7 +196,7 @@ Use the existing 4 px rhythm. Common distances are 8 px between related elements
 
 A 46 px simulation notice extends the sticky offset. Account for it during anchor jumps and focus restoration. The map moves into document flow on very short screens. A failed map leaves the list available. See [MapStage](src/components/map/map-stage.tsx) and [SiteNav](src/components/site-nav.tsx).
 
-**Proposal.** Keep both check-in choices visible within a 390 × 844 phone before scrolling. At 320 × 640 prioritise the two actions over decorative height. At 200% zoom allow vertical scrolling. Never hide a focused action behind the bottom tabs. Keep the route comparison available when the map cannot load.
+Place GPS and manual arrival below the stop name, above its description and illustration. Keep both check-in choices visible within a 390 × 844 phone before scrolling. At 320 × 640 prioritise the two actions over decorative height. At 200% zoom allow vertical scrolling. Never hide a focused action behind the bottom tabs. Keep the route comparison available when the map cannot load.
 
 ## Elevation & Depth
 
@@ -206,7 +208,7 @@ Use flat fields of color, type and thin separators to create order. Map controls
 
 The chart uses a square for Brick and fire, an upright triangle for Harbour marks and a circle for St. Pauli remix. Preserve these [seamark paths](src/components/seamark.tsx), their optical number placement and their spoken names. A circle marks a real position. A yellow diamond indicates a simulated walker.
 
-**Proposal.** Soften touch controls while keeping cartographic geometry crisp. Use 8 px corners on buttons, answers, map labels and thumbnails. Use 12 px on the larger illustrated detail surface. Keep the map, page edges, progress segments and full-width illustration bands square. An idle answer needs a discernible edge. The proposed edge is #758490 on white. The selected edge uses magenta and an inset stroke so the row never moves.
+**Current controls.** Keep cartographic geometry crisp. Use 8 px corners on buttons, answers, map labels and thumbnails. Use 12 px on the home route illustrations, arrival panels and dialogs. Keep the map, page edges, progress segments and full-width illustration bands square. An idle answer needs a discernible edge. Keep the ink border and invert the selected answer.
 
 ## Components
 
@@ -216,7 +218,7 @@ The chart uses a square for Brick and fire, an upright triangle for Harbour mark
 - A route row is one link. Include a recognisable elevation, seamark, route title, distance and time. Give stair counts before starting and label the estimate unverified. A count of zero does not establish a step-free route.
 - Keep the overview useful with no GPS. Show where to stand separately from the building a player must inspect. Leave the attribution readable at every zoom.
 
-**Proposal.** Start with three named routes. Tapping the corresponding row or label should isolate the same route. Show six stops and fit the path within the usable map rectangle. Provide an all-places view and a return to the overview. At crowded scales use a labelled cluster that zooms to its members. Test complete 44 × 44 px hit rectangles against each other, controls, map edges and attribution after resize, zoom and pan. The current 34 px centre spacing can let targets overlap. The review mockup uses static chart captures and grouped numbers to illustrate this state.
+Start with three named routes. Tapping the corresponding row or label should isolate the same route. Show six stops and fit the path within the usable map rectangle. Provide an all-places view and a return to the overview. At crowded scales use a labelled cluster that zooms to its members. Test complete 44 × 44 px hit rectangles against each other, controls, map edges and attribution after resize, zoom and pan.
 
 ### Buttons, links and forms
 
@@ -230,19 +232,19 @@ Shipped buttons have a 48 px minimum height, 20 px horizontal padding, 8 px vert
 - Keep simulated visits separate. Show the notice, the exit action and the mode-specific logbook. Confirm the named route before restarting. Preserve unrelated visits.
 - If a write fails, say that progress is temporary, explain how to enable storage or free space, and provide Retry saving. Keep the current visit in memory.
 
-**Proposal.** Label the first viewpoint “Stand here · Rathausmarkt”. Keep the building label at the landmark. Offer Undo for a recent unsolved manual arrival. Undo affects only that visit. Use “Challenge open” for a pending question even when the player has left.
+Label the first viewpoint “Stand here · Rathausmarkt”. Keep the building label at the landmark. Offer Undo only before the first attempt at a manually marked stop. Undo affects only that visit. Use “Challenge open” for a pending question even when the player has left.
 
 ### Challenges and recovery
 
 Use a fieldset and legend for choices. Make the whole row selectable with the native radio intact. For typed answers, use the requested keyboard and preserve accessible labels. Blank submissions prompt a selection or entry without charging an attempt. A wrong answer retains the input. Hints can open automatically on a real walk and remain optional in a simulation. In demo mode give an accessible equivalent of a visual clue. On success explain the local detail and offer one next action.
 
-**Proposal.** Replace repeated heavy outlines with the answer states in the review image. An unchanged wrong answer should not count twice. Ask the player to choose or enter something different. Announce feedback politely. A correct answer should bring focus to the result without sending the player back to the top of the page.
+Count each distinct wrong answer once per stop, even after a reload. Ask the player to choose or enter something different. Announce feedback politely. A correct answer should bring focus to the result without sending the player back to the top of the page.
 
 ### Progress and logbook
 
 The six equal segments represent stops in route order. White means untouched, magenta means arrived, ink means solved, and hatching indicates a skipped stop. Keep skipped stops playable. A pending thumbnail offers a link to the challenge. A solved illustration appears in color. Reset actions use a native dialog with a safe cancellation choice first.
 
-**Proposal.** Put “solved” beside the visible count. Add a check to completed thumbnails. Resume the most recently interrupted open challenge before selecting the next stop in catalogue order. Validate multiple routes, a stale visit from yesterday and a reset in another tab.
+Put “solved” beside the visible count. Resume the most recently interrupted open challenge before selecting the next stop in catalogue order. Validate multiple routes, a stale visit from yesterday and a reset in another tab.
 
 ### Motion
 

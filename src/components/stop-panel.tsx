@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Eye, Footprints } from 'lucide-rea
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { walkTo } from '@/lib/demo'
-import { questProgress } from '@/lib/progress'
+import { nextUnresolved, questProgress } from '@/lib/progress'
 import { progressActions, useProgress } from '@/lib/progress-store'
 import { getQuest, getStop, questHref, stopHref } from '@/lib/quests'
 import { ArrivalCard } from './arrival-card'
@@ -25,8 +25,8 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
   const previous = quest.stops[index - 1]
   const next = quest.stops[index + 1]
   const progress = questProgress(quest, visits)
-  // After the last stop, send people back to anything they skipped.
-  const suggested = next ?? quest.stops.find((s) => s.id === progress.nextStopId)
+  const target = nextUnresolved(quest, visits, stop.id)
+  const suggested = quest.stops.find((s) => s.id === target)
 
   const preview = next && (!visit?.solvedAt || progress.complete)
   return (
@@ -42,28 +42,19 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
         </Link>
       </div>
 
-      <div className="flex flex-col-reverse lg:flex-col">
-        <LandfallView
-          stopId={stop.id}
-          className="border-ink block h-48 w-full border-y-2 lg:h-64"
-        />
-        <div className="px-5 pb-6 lg:px-7 lg:pt-6">
-          <p className="text-slate font-semibold">
-            Stop {index + 1} of {quest.stops.length}
-          </p>
-          <h1 className="mt-1 text-3xl">{stop.name}</h1>
-          <p className="mt-1.5 text-lg text-balance">{stop.tagline}</p>
-
-          <div className="mt-6">
-            {stop.id === 'rathaus' && mode === 'real' && (
-              <p className="mb-3 font-semibold">Stand on Rathausmarkt facing the clock.</p>
-            )}
-            <ArrivalCard quest={quest} stop={stop} visit={visit} mode={mode} />
-          </div>
+      <div className="px-5 pb-6 lg:px-7 lg:pt-6">
+        <p className="text-slate font-semibold">
+          Stop {index + 1} of {quest.stops.length}
+        </p>
+        <h1 className="mt-1 text-3xl">{stop.name}</h1>
+        <div className="mt-4">
+          <ArrivalCard quest={quest} stop={stop} visit={visit} mode={mode} />
         </div>
+        {stop.approach && mode === 'real' && <p className="mt-3 font-semibold">{stop.approach}</p>}
       </div>
-
-      <div className="px-5 py-6 lg:px-7 lg:pt-1">
+      <LandfallView stopId={stop.id} className="border-ink block h-48 w-full border-y-2 lg:h-64" />
+      <div className="px-5 py-6 lg:px-7">
+        <p className="mb-4 text-lg text-balance">{stop.tagline}</p>
         <div className="story space-y-4">
           {stop.story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -99,7 +90,7 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
             : stop.challenge
         }
         visit={visit}
-        onAnswer={(correct) => progressActions.answer(stop.id, correct)}
+        onAnswer={(correct, key) => progressActions.answer(stop.id, correct, key)}
       />
 
       {visit?.solvedAt && (

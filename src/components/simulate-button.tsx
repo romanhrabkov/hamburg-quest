@@ -3,7 +3,7 @@
 import { useId, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { enterDemo, walkTo } from '@/lib/demo'
-import { questProgress } from '@/lib/progress'
+import { questProgress, resumeStopId } from '@/lib/progress'
 import { progressActions, useProgress } from '@/lib/progress-store'
 import { stopHref } from '@/lib/quests'
 import type { Quest } from '@/lib/types'
@@ -13,8 +13,8 @@ import { Button } from './ui'
 export function SimulateButton({ quest, home = false }: { quest: Quest; home?: boolean }) {
   const router = useRouter()
   const { all, mode } = useProgress()
-  const { complete, started, nextStopId } = questProgress(quest, all.demo)
-  const target = nextStopId ?? quest.stops[0]!.id
+  const { complete, started } = questProgress(quest, all.demo)
+  const target = resumeStopId(quest, all.demo) ?? quest.stops[0]!.id
   let label = home ? 'Not in Hamburg? Simulate a walk' : 'Not in Hamburg? Simulate the walk'
   if (started) label = `Resume ${quest.title} simulation`
   if (complete) label = `Restart ${quest.title} simulation`
@@ -39,7 +39,7 @@ export function SimulateButton({ quest, home = false }: { quest: Quest; home?: b
           key={mode}
           ref={dialog}
           aria-labelledby={title}
-          className="border-ink backdrop:bg-ink/60 m-auto max-w-md border-2 bg-white p-6"
+          className="rounded-panel border-ink backdrop:bg-ink/60 m-auto max-w-md border-2 bg-white p-6"
         >
           <h2 id={title} className="text-xl">
             Restart {quest.title}?

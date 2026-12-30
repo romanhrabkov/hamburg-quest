@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { skipToLastStop, walkTo } from '@/lib/demo'
 import { formatDistance } from '@/lib/geo'
-import { questProgress, solvedFirstTry, stopStatus } from '@/lib/progress'
+import { questProgress, resumeStopId, solvedFirstTry, stopStatus } from '@/lib/progress'
 import { useProgress } from '@/lib/progress-store'
 import { getQuest, stopHref } from '@/lib/quests'
 import type { Quest, Visits } from '@/lib/types'
@@ -53,7 +53,7 @@ export function QuestPanel({ questId }: { questId: string }) {
             )}
             <StartActions
               quest={quest}
-              nextStopId={progress.nextStopId!}
+              nextStopId={resumeStopId(quest, visits)!}
               started={progress.started}
             />
             <p className="story mt-5">{quest.intro}</p>
@@ -72,7 +72,10 @@ export function QuestPanel({ questId }: { questId: string }) {
                 href={stopHref(quest.id, stop.id)}
                 className="border-rule hover:bg-mist group flex items-center gap-4 border-t px-5 py-3 lg:px-7"
               >
-                <LandfallView stopId={stop.id} className="border-ink h-16 w-20 shrink-0 border-2" />
+                <LandfallView
+                  stopId={stop.id}
+                  className="rounded-control border-ink h-16 w-20 shrink-0 border-2"
+                />
                 <span className="min-w-0 flex-1">
                   <span className="group-hover:text-magenta block font-bold">
                     {i + 1}. {stop.name}
@@ -89,7 +92,9 @@ export function QuestPanel({ questId }: { questId: string }) {
                   <span className="text-slate shrink-0 text-sm font-semibold">Skipped</span>
                 )}
                 {status === 'arrived' && (
-                  <span className="text-magenta shrink-0 text-sm font-semibold">Here now</span>
+                  <span className="text-magenta shrink-0 text-sm font-semibold">
+                    Challenge open
+                  </span>
                 )}
               </Link>
               {leg && (

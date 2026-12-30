@@ -1,73 +1,123 @@
 'use client'
 
+import clsx from 'clsx'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { formatDistance } from '@/lib/geo'
 import { questProgress } from '@/lib/progress'
 import { useProgress } from '@/lib/progress-store'
-import { questHref, quests } from '@/lib/quests'
+import {
+  allStops,
+  formatMinutes,
+  questHref,
+  quests,
+  routeLength,
+  routeMinutes,
+  stopHref,
+} from '@/lib/quests'
+import type { Quest, Visits } from '@/lib/types'
 import { LandfallView } from './art/landfall'
+import { useMapView } from './map/map-view'
 import { ProgressScale } from './progress-scale'
-import { QuestFacts } from './quest-facts'
-import { SeamarkIcon, seamarkNames } from './seamark'
+import { SeamarkIcon } from './seamark'
+import { StopStatusLabel } from './stop-status'
 
 export function ExplorePanel() {
   const { visits } = useProgress()
+  const { places, setPlaces } = useMapView()
   return (
-    <>
-      <div className="px-5 pt-6 pb-5 lg:px-7 lg:pt-8">
-        <h1 className="text-3xl">Explore Hamburg</h1>
-        <p className="text-slate mt-2 text-pretty">
-          Zoom in to reveal overlapping stops. Choose a route to see its path.
-        </p>
-        <nav aria-label="Map key" className="mt-3 grid grid-cols-3 gap-1">
-          {quests.map((q) => (
-            <Link
-              key={q.id}
-              href={questHref(q.id)}
-              className="hover:bg-mist flex flex-col items-center text-center text-sm font-semibold py-2"
-            >
-              <SeamarkIcon mark={q.seamark} className="text-magenta size-6" />
-              <span className="sr-only">{seamarkNames[q.seamark]} · </span>
-              {q.title}
-            </Link>
-          ))}
-        </nav>
+    <div className="px-5 pt-5 pb-8 lg:px-7 lg:pt-8">
+      <h1 className="text-3xl">Explore Hamburg</h1>
+      <p className="text-slate mt-2">
+        {places
+          ? 'Pick any place to read its story. You can solve its challenge on its own.'
+          : 'Pick a walk to see its six stops.'}
+      </p>
+      <div role="group" aria-label="Show on the map" className="mt-2 flex gap-6">
+        {[false, true].map((value) => (
+          <button
+            key={String(value)}
+            type="button"
+            aria-pressed={places === value}
+            onClick={() => setPlaces(value)}
+            className={clsx(
+              'min-h-11 border-b-3 font-semibold transition-colors',
+              places === value
+                ? 'border-magenta text-ink'
+                : 'text-slate hover:text-ink border-transparent',
+            )}
+          >
+            {value ? `All ${allStops.length} places` : 'Walks'}
+          </button>
+        ))}
       </div>
-      <ul>
-        {quests.map((quest) => {
-          const { started, complete } = questProgress(quest, visits)
-          return (
-            <li key={quest.id} className="border-ink border-t-2">
-              <Link href={questHref(quest.id)} className="group block hover:bg-mist">
-                <div className="border-ink grid grid-cols-3 border-b-2">
-                  {quest.stops.slice(0, 3).map((stop) => (
-                    <LandfallView key={stop.id} stopId={stop.id} className="h-24 w-full" />
-                  ))}
-                </div>
-                <div className="px-5 pt-4 pb-6 lg:px-7">
-                  <h2 className="flex items-center gap-2.5 text-xl">
-                    <SeamarkIcon mark={quest.seamark} className="text-magenta size-5 shrink-0" />
-                    <span className="decoration-magenta decoration-2 underline-offset-4 group-hover:underline">
-                      {quest.title}
-                    </span>
-                  </h2>
-                  <p className="text-slate mt-1">{quest.theme}</p>
-                  <div className="mt-4">
-                    <QuestFacts quest={quest} />
-                  </div>
-                  {started && (
-                    <div className="mt-4">
-                      <ProgressScale quest={quest} visits={visits} />
-                    </div>
-                  )}
-                  <p className="text-magenta mt-4 font-semibold">
-                    {complete ? 'See your finished route' : started ? 'Continue' : 'View route'}
-                  </p>
-                </div>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-    </>
+      {places ? <Places visits={visits} /> : <Routes visits={visits} />}
+    </div>
   )
+}
+
+function Routes({ visits }: { visits: Visits }) {
+  return (
+    <ul className="border-rule divide-rule divide-y border-y">
+      {quests.map((quest) => (
+        <li key={quest.id}>
+          <Link
+            href={questHref(quest.id)}
+            className="group hover:bg-mist active:bg-mist -mx-2 flex items-center gap-3 px-2 py-3.5 sm:gap-4 transition-colors"
+          >
+            <LandfallView
+              stopId={quest.stops[0]!.id}
+              className="rounded-control h-18 w-20 shrink-0 sm:w-22"
+            />
+            <span className="min-w-0 flex-1">
+              <RouteName quest={quest} />
+              <span className="text-slate mt-0.5 block text-sm">
+                {formatDistance(routeLength(quest))} · {formatMinutes(routeMinutes(quest))}
+              </span>
+              {questProgress(quest, visits).started && (
+                <span className="mt-1.5 block">
+                  <ProgressScale quest={quest} visits={visits} />
+                </span>
+              )}
+            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="text-magenta size-5 shrink-0 transition-transform motion-safe:group-hover:translate-x-1"
+            />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function RouteName({ quest }: { quest: Quest }) {
+  return (
+    <h2 className="flex items-center gap-2 text-[clamp(1rem,4.6vw,1.125rem)]">
+      <SeamarkIcon mark={quest.seamark} className="text-magenta size-4 shrink-0" />
+      {quest.title}
+    </h2>
+  )
+}
+
+function Places({ visits }: { visits: Visits }) {
+  return quests.map((quest) => (
+    <section key={quest.id} className="mt-5">
+      <RouteName quest={quest} />
+      <ul className="border-rule divide-rule mt-1.5 divide-y border-y">
+        {quest.stops.map((stop, i) => (
+          <li key={stop.id}>
+            <Link
+              href={stopHref(quest.id, stop.id)}
+              className="hover:bg-mist active:bg-mist -mx-2 flex min-h-12 items-center gap-3 px-2 py-2 transition-colors"
+            >
+              <span className="text-slate w-4 text-right tabular-nums">{i + 1}</span>
+              <span className="min-w-0 flex-1 font-semibold">{stop.name}</span>
+              <StopStatusLabel visits={visits} stopId={stop.id} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
 }

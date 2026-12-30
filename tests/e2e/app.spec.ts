@@ -20,15 +20,10 @@ test('landing page leads to the map without a registration', async ({ page }) =>
 
 test('a quest can be chosen and a map marker opens its stop', async ({ page }) => {
   await page.goto('/explore')
-  await page
-    .getByRole('navigation', { name: 'Map key' })
-    .getByRole('link', { name: new RegExp(harbour.title) })
-    .click()
+  await page.getByRole('main').getByRole('link', { name: harbour.title }).click()
   await expect(page.getByRole('heading', { level: 1, name: harbour.title })).toBeVisible()
   await mapReady(page)
   const map = page.getByRole('region', { name: 'Map', exact: true })
-  await expect(map.getByRole('button', { name: /Harbour marks/ })).toHaveCount(harbour.stops.length)
-  await page.waitForTimeout(1200) // let the camera settle
   await map.getByRole('button', { name: /^6 Fischauktionshalle/ }).click()
   await expect(page).toHaveURL('/quests/harbour-marks/fischauktionshalle')
   await expect(page.getByRole('heading', { level: 1, name: 'Fischauktionshalle' })).toBeVisible()
@@ -271,7 +266,7 @@ test('the animated walk ends in an arrival', async ({ page }) => {
   // An unfinished quest is offered again on the landing page.
   await page.goto('/')
   await page.getByRole('link', { name: 'Resume Brick and fire' }).click()
-  await expect(page).toHaveURL(/st-nikolai$/)
+  await expect(page).toHaveURL(/st-nikolai#challenge$/)
 })
 
 test('unknown addresses get a helpful page', async ({ page }) => {

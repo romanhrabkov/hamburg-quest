@@ -3,7 +3,7 @@
 import clsx from 'clsx'
 import { ArrowDown, ArrowUp, Check, Lock } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
-import { isCorrect, moveItem, scrambled, type Answer } from '@/lib/challenge'
+import { answerKey, isCorrect, moveItem, scrambled, type Answer } from '@/lib/challenge'
 import { solvedFirstTry } from '@/lib/progress'
 import type {
   Challenge,
@@ -22,7 +22,7 @@ interface Props {
   challenge: Challenge
   visit: Visit | undefined
   onReplay: () => void
-  onAnswer: (correct: boolean) => void
+  onAnswer: (correct: boolean, key: string) => void
 }
 
 export function ChallengeCard({
@@ -68,7 +68,12 @@ export function ChallengeCard({
               </details>
             </div>
           )}
-          <ChallengeForm challenge={challenge} onAnswer={onAnswer} autoHint={!observation} />
+          <ChallengeForm
+            tried={visit.tried}
+            challenge={challenge}
+            onAnswer={onAnswer}
+            autoHint={!observation}
+          />
         </>
       )}
     </section>
@@ -135,13 +140,15 @@ function wrongText(challenge: Challenge, answer: Answer): string {
 }
 
 function ChallengeForm({
+  tried,
   autoHint,
   challenge,
   onAnswer,
 }: {
+  tried: string[] | undefined
   autoHint: boolean
   challenge: Challenge
-  onAnswer: (correct: boolean) => void
+  onAnswer: (correct: boolean, key: string) => void
 }) {
   const [answer, setAnswer] = useState(() => initialAnswer(challenge))
   const [showClue, setShowClue] = useState(false)
@@ -163,13 +170,18 @@ function ChallengeForm({
       return
     }
     const correct = isCorrect(challenge, answer)
+    const key = answerKey(answer)
+    if (!correct && tried?.includes(key)) {
+      setFeedback('You already tried that one. Change your answer first.')
+      return
+    }
     if (!correct) {
       if (autoHint) setShowClue(true)
       setFeedback(
         challenge.kind === 'entry' ? 'Not quite. Try again.' : wrongText(challenge, answer),
       )
     }
-    onAnswer(correct)
+    onAnswer(correct, key)
   }
 
   return (
@@ -184,7 +196,7 @@ function ChallengeForm({
             maxLength={60}
             value={answer as string}
             onChange={(event) => change(event.target.value)}
-            className="border-ink focus-visible:outline-magenta mt-3 block min-h-12 w-full border-2 bg-white px-3 text-lg focus-visible:outline-3 focus-visible:outline-offset-2"
+            className="rounded-control border-ink focus-visible:outline-magenta mt-3 block min-h-12 w-full border-2 bg-white px-3 text-lg focus-visible:outline-3 focus-visible:outline-offset-2"
           />
         </label>
       )}
@@ -234,7 +246,7 @@ function Choice({
         {challenge.options.map((option, i) => (
           <label
             key={option}
-            className="border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex min-h-12 cursor-pointer items-center gap-3 border-2 bg-white px-4 py-2 font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+            className="rounded-control border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex min-h-12 cursor-pointer items-center gap-3 border-2 bg-white px-4 py-2 font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
           >
             <input
               type="radio"
@@ -308,7 +320,10 @@ function Order({
       </legend>
       <ol className="mt-4 flex flex-col gap-2">
         {value.map((item, i) => (
-          <li key={item} className="border-ink flex items-stretch border-2 bg-white">
+          <li
+            key={item}
+            className="rounded-control overflow-hidden border-ink flex items-stretch border-2 bg-white"
+          >
             <span className="flex flex-1 items-center gap-3 px-3 py-2 font-semibold">
               <span aria-hidden="true" className="text-slate tabular-nums">
                 {i + 1}
