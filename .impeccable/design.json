@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T00:00:21.717854+00:00",
+  "title": "Hamburg Quest design system",
+  "extensions": {
+    "colorMeta": {
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10222f",
+        "tonalRamp": [
+          "#1b2831",
+          "#2b465a",
+          "#38688a",
+          "#4084b5",
+          "#6da0c5",
+          "#9dbcd2",
+          "#cad8e2",
+          "#eff3f5"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#465866",
+        "tonalRamp": [
+          "#22272a",
+          "#39434b",
+          "#516370",
+          "#647d91",
+          "#889baa",
+          "#aeb9c1",
+          "#d2d7db",
+          "#f1f2f3"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c3cdd3",
+        "tonalRamp": [
+          "#23272a",
+          "#3b444a",
+          "#54646e",
+          "#687f8d",
+          "#8b9ca7",
+          "#afbac0",
+          "#d2d7da",
+          "#f1f2f3"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#eef3f5",
+        "tonalRamp": [
+          "#20292c",
+          "#36484f",
+          "#4b6a77",
+          "#5b8899",
+          "#82a3b0",
+          "#aabec5",
+          "#d0d9dd",
+          "#f1f3f4"
+        ]
+      },
+      "land": {
+        "role": "secondary",
+        "displayName": "Land",
+        "canonical": "#f6cf56",
+        "tonalRamp": [
+          "#3b3112",
+          "#6d5817",
+          "#ac8716",
+          "#e6b10f",
+          "#eac348",
+          "#e7d088",
+          "#ece2c0",
+          "#f8f5ed"
+        ]
+      },
+      "land-pale": {
+        "role": "secondary",
+        "displayName": "Land Pale",
+        "canonical": "#fdf3cf",
+        "tonalRamp": [
+          "#3b3211",
+          "#6e5b16",
+          "#ae8c14",
+          "#e8b90c",
+          "#ecc846",
+          "#e9d387",
+          "#ede3bf",
+          "#f8f5ed"
+        ]
+      },
+      "water": {
+        "role": "secondary",
+        "displayName": "Water",
+        "canonical": "#4f9dc0",
+        "tonalRamp": [
+          "#1c2a31",
+          "#2c4b59",
+          "#397088",
+          "#4290b3",
+          "#6ea9c4",
+          "#9ec1d1",
+          "#cbdbe2",
+          "#eff3f5"
+        ]
+      },
+      "water-pale": {
+        "role": "secondary",
+        "displayName": "Water Pale",
+        "canonical": "#d8ecf5",
+        "tonalRamp": [
+          "#192b34",
+          "#264d5f",
+          "#307492",
+          "#3495c1",
+          "#64adce",
+          "#98c4d7",
+          "#c8dce5",
+          "#eff4f6"
+        ]
+      },
+      "magenta": {
+        "role": "primary",
+        "displayName": "Magenta",
+        "canonical": "#b0125b",
+        "tonalRamp": [
+          "#391425",
+          "#691b3f",
+          "#a51d5c",
+          "#dc1973",
+          "#e25093",
+          "#e38cb4",
+          "#eac2d5",
+          "#f7edf2"
+        ]
+      },
+      "magenta-deep": {
+        "role": "primary",
+        "displayName": "Magenta Deep",
+        "canonical": "#8a0c46",
+        "tonalRamp": [
+          "#391325",
+          "#6a1a3f",
+          "#a71b5b",
+          "#df1672",
+          "#e54d93",
+          "#e48bb4",
+          "#ebc1d5",
+          "#f7edf2"
+        ]
+      },
+      "magenta-pale": {
+        "role": "primary",
+        "displayName": "Magenta Pale",
+        "canonical": "#fae6ef",
+        "tonalRamp": [
+          "#351725",
+          "#62223f",
+          "#99295b",
+          "#ca2b72",
+          "#d55d93",
+          "#db94b4",
+          "#e7c6d5",
+          "#f6eef2"
+        ]
+      },
+      "copper": {
+        "role": "tertiary",
+        "displayName": "Copper",
+        "canonical": "#23695a",
+        "tonalRamp": [
+          "#1b322d",
+          "#2a5a50",
+          "#378b79",
+          "#3fb69d",
+          "#6cc6b3",
+          "#9dd2c7",
+          "#cae3dd",
+          "#eff5f4"
+        ]
+      },
+      "copper-pale": {
+        "role": "tertiary",
+        "displayName": "Copper Pale",
+        "canonical": "#dff0ea",
+        "tonalRamp": [
+          "#1e2e29",
+          "#315447",
+          "#437f6a",
+          "#4fa687",
+          "#78baa3",
+          "#a4cbbd",
+          "#cddfd9",
+          "#f0f4f3"
+        ]
+      },
+      "brick": {
+        "role": "tertiary",
+        "displayName": "Brick",
+        "canonical": "#a03e27",
+        "tonalRamp": [
+          "#341e18",
+          "#5f3025",
+          "#94412e",
+          "#c34d32",
+          "#d07762",
+          "#d8a497",
+          "#e5cdc7",
+          "#f6f0ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home headline"
+      },
+      "display-phone": {
+        "displayName": "Display-Phone",
+        "purpose": "Home headline below 640 px"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Explore and stop titles"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section title"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls and instructions"
+      },
+      "story": {
+        "displayName": "Story",
+        "purpose": "Street stories"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Supporting labels"
+      }
+    },
+    "shadows": [
+      {
+        "name": "position-ring",
+        "value": "0 0 0 2px #10222f",
+        "purpose": "Real position against map detail"
+      },
+      {
+        "name": "simulation-ring",
+        "value": "0 0 0 2px #fff",
+        "purpose": "Simulated walker"
+      }
+    ],
+    "motion": [
+      {
+        "name": "sunrise",
+        "value": "1.8s cubic-bezier(0.22,0.7,0.28,1)",
+        "purpose": "Sun"
+      },
+      {
+        "name": "glide",
+        "value": "2.8s ease-out",
+        "purpose": "Birds"
+      },
+      {
+        "name": "dock",
+        "value": "3.2s cubic-bezier(0.22,0.6,0.3,1)",
+        "purpose": "Ship"
+      },
+      {
+        "name": "wake",
+        "value": "2.4s ease-out",
+        "purpose": "Wake"
+      },
+      {
+        "name": "drift",
+        "value": "3.4s ease-out",
+        "purpose": "Water"
+      },
+      {
+        "name": "rise",
+        "value": "350ms ease-out",
+        "purpose": "Result"
+      },
+      {
+        "name": "stamp",
+        "value": "400ms cubic-bezier(0.2,0.9,0.3,1.2)",
+        "purpose": "Arrival and achievement"
+      },
+      {
+        "name": "walk",
+        "value": "2600ms linear",
+        "purpose": "Simulated leg"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary check-in",
+      "html": "<button type=\"button\" class=\"ds-primary\">Use my location</button>",
+      "css": ".ds-primary{font:600 16px/1.5 \"Archivo Variable\",Arial,sans-serif;box-sizing:border-box;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;background:#b0125b;color:#fff;border:2px solid #b0125b;padding:8px 20px;transition:background-color .15s}.ds-primary:hover,.ds-primary:active{background:#8a0c46}.ds-primary:focus-visible{outline:3px solid #b0125b;outline-offset:2px}.ds-primary:disabled{background:#eef3f5;color:#465866;border-color:#c3cdd3;cursor:not-allowed}"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Manual alternative",
+      "html": "<button type=\"button\" class=\"ds-outline\">I’m here, mark as visited</button>",
+      "css": ".ds-outline{font:600 16px/1.5 \"Archivo Variable\",Arial,sans-serif;box-sizing:border-box;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#10222f;border:2px solid #10222f;padding:8px 20px;transition:background-color .15s}.ds-outline:hover,.ds-outline:active{background:#eef3f5}.ds-outline:focus-visible{outline:3px solid #b0125b;outline-offset:2px}.ds-outline:disabled{background:#eef3f5;color:#465866;border-color:#c3cdd3;cursor:not-allowed}"
+    },
+    {
+      "name": "Ink button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Submit a challenge",
+      "html": "<button type=\"button\" class=\"ds-ink\">Check answer</button>",
+      "css": ".ds-ink{font:600 16px/1.5 \"Archivo Variable\",Arial,sans-serif;box-sizing:border-box;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;background:#10222f;color:#fff;border:2px solid #10222f;padding:8px 20px;transition:background-color .15s}.ds-ink:hover,.ds-ink:active{background:#465866}.ds-ink:focus-visible{outline:3px solid #b0125b;outline-offset:2px}.ds-ink:disabled{background:#eef3f5;color:#465866;border-color:#c3cdd3;cursor:not-allowed}"
+    },
+    {
+      "name": "Typed answer",
+      "kind": "input",
+      "refersTo": "entry",
+      "description": "Entry challenge",
+      "html": "<label class=\"ds-entry\">House number<input inputmode=\"numeric\"></label>",
+      "css": ".ds-entry{font:16px/1.5 \"Archivo Variable\",Arial,sans-serif;color:#10222f}.ds-entry input{display:block;box-sizing:border-box;max-width:100%;margin-top:8px;padding:8px 12px;border:2px solid #10222f;min-height:48px;font-family:inherit;font-size:18px;line-height:1.5;background:white;color:#10222f}.ds-entry input:hover,.ds-entry input:active{cursor:text}.ds-entry input:focus-visible{outline:3px solid #b0125b;outline-offset:2px}"
+    },
+    {
+      "name": "Answer choice",
+      "kind": "input",
+      "refersTo": "choice",
+      "description": "Radio with a full-width label",
+      "html": "<label class=\"ds-answer\"><input type=\"radio\" name=\"example\">The roof of a long building</label>",
+      "css": ".ds-answer{font:600 16px/1.5 \"Archivo Variable\",Arial,sans-serif;box-sizing:border-box;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;justify-content:flex-start;gap:12px;border:2px solid #10222f;background:white;color:#10222f}.ds-answer:hover,.ds-answer:active{cursor:pointer}.ds-answer:has(:checked){background:#10222f;color:white}.ds-answer:has(:focus-visible){outline:3px solid #b0125b;outline-offset:2px}.ds-answer input{accent-color:#b0125b;width:16px;height:16px;margin:0}"
+    },
+    {
+      "name": "Square seamark",
+      "kind": "custom",
+      "refersTo": "marker",
+      "description": "A numbered stop on Brick and fire",
+      "html": "<button class=\"ds-mark\" aria-label=\"1 Rathaus, Brick and fire\"><svg aria-hidden=\"true\" width=\"34\" height=\"34\" viewBox=\"0 0 32 32\"><path d=\"M5 5h22v22H5z\" fill=\"#fff\" stroke=\"#10222f\" stroke-width=\"2.25\"/><text x=\"16\" y=\"20.5\" text-anchor=\"middle\" fill=\"#10222f\">1</text></svg><span>Rathaus</span></button>",
+      "css": ".ds-mark{position:relative;width:44px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;font:700 13px \"Archivo Variable\",Arial,sans-serif}.ds-mark span{display:none;position:absolute;top:40px;padding:2px 6px;background:white;color:#10222f;border:1px solid #10222f}.ds-mark:is(:hover,:active,:focus-visible) span{display:block}.ds-mark:focus-visible{outline:3px solid #b0125b;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A printed harbour chart",
+    "overview": "A player should recognise Hamburg before reading the title. Draw the skyline, route marks and landmarks with the same flat shapes that appear in the logbook. The city supplies the detail. Keep the controls quiet enough to read outside while holding a phone in one hand.\n\nThe frontmatter records the shipped interface at `8fb91e8`. The sections marked **Proposal** describe a direction awaiting approval. Future work should follow the shipped tokens until a decision is recorded. Product requirements live in [PRODUCT.md](PRODUCT.md).",
+    "keyCharacteristics": [
+      "Wide Archivo headings sit above compact, plain instructions.",
+      "Source Serif 4 gives a street story a different reading pace.",
+      "Magenta marks the path and the next action. Shape and text identify the route.",
+      "Pictures become recognisable rewards when a player opens the logbook."
+    ],
+    "rules": [],
+    "dos": [
+      "Do retain the same route shape from the map to the logbook.",
+      "Do keep the map attribution and its data licence accessible.",
+      "Do test check-in with location blocked, offline mode and session-only storage.",
+      "Do test keyboard order, focus after disappearing buttons and reduced motion.",
+      "Do inspect 320, 390, 640, 960, 1024 and 1440 px layouts with real place names."
+    ],
+    "donts": [
+      "Don't use a colored segment as the only indication of progress.",
+      "Don't let targets overlap or make a smaller touch area to fit another button.",
+      "Don't mistake the review board for a full navigation specification.",
+      "Don't infer geographic accuracy from a simplified landmark drawing.",
+      "Don't ship proposed styling by changing the documented baseline before approval."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "0c716af2065f4827c20dc06fe27c0785613d5f88cf69060d4895bdfea8d3a337"
+  }
+}
