@@ -1,11 +1,11 @@
 'use client'
 
-import { ArrowLeft, Check } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { skipToLastStop, walkTo } from '@/lib/demo'
 import { formatDistance } from '@/lib/geo'
-import { questProgress, solvedFirstTry, stopStatus } from '@/lib/progress'
+import { questProgress, resumeStopId, solvedFirstTry } from '@/lib/progress'
 import { useProgress } from '@/lib/progress-store'
 import { getQuest, stopHref } from '@/lib/quests'
 import type { Quest, Visits } from '@/lib/types'
@@ -14,6 +14,7 @@ import { ProgressScale } from './progress-scale'
 import { QuestFacts } from './quest-facts'
 import { SimulateButton } from './simulate-button'
 import { SeamarkIcon } from './seamark'
+import { StopStatusLabel } from './stop-status'
 import { Button, ButtonLink } from './ui'
 
 export function QuestPanel({ questId }: { questId: string }) {
@@ -53,7 +54,7 @@ export function QuestPanel({ questId }: { questId: string }) {
             )}
             <StartActions
               quest={quest}
-              nextStopId={progress.nextStopId!}
+              nextStopId={resumeStopId(quest, visits)!}
               started={progress.started}
             />
             <p className="story mt-5">{quest.intro}</p>
@@ -61,39 +62,29 @@ export function QuestPanel({ questId }: { questId: string }) {
         )}
       </div>
 
-      <h2 className="border-ink border-t-2 px-5 pt-5 pb-3 text-xl lg:px-7">Stops</h2>
+      <h2 className="px-5 pt-3 pb-3 text-xl lg:px-7">Stops</h2>
       <ol>
         {quest.stops.map((stop, i) => {
-          const status = stopStatus(visits, stop.id)
           const leg = quest.legs.find((l) => l.from === stop.id)
           return (
             <li key={stop.id}>
               <Link
                 href={stopHref(quest.id, stop.id)}
-                className="border-rule hover:bg-mist group flex items-center gap-4 border-t px-5 py-3 lg:px-7"
+                className="hover:bg-mist active:bg-mist group flex items-center gap-4 px-5 py-3 transition-colors duration-(--motion-state) lg:px-7"
               >
-                <LandfallView stopId={stop.id} className="border-ink h-16 w-20 shrink-0 border-2" />
+                <LandfallView stopId={stop.id} className="rounded-control h-16 w-20 shrink-0" />
                 <span className="min-w-0 flex-1">
                   <span className="group-hover:text-magenta block font-bold">
                     {i + 1}. {stop.name}
                   </span>
                   <span className="text-slate block text-sm">{stop.tagline}</span>
-                </span>
-                {status === 'done' && (
-                  <span className="bg-ink grid size-7 shrink-0 place-items-center text-white">
-                    <Check aria-hidden="true" className="size-4" strokeWidth={3} />
-                    <span className="sr-only">Solved</span>
+                  <span className="mt-1 block empty:hidden">
+                    <StopStatusLabel visits={visits} stopId={stop.id} />
                   </span>
-                )}
-                {status === 'skipped' && (
-                  <span className="text-slate shrink-0 text-sm font-semibold">Skipped</span>
-                )}
-                {status === 'arrived' && (
-                  <span className="text-magenta shrink-0 text-sm font-semibold">Here now</span>
-                )}
+                </span>
               </Link>
               {leg && (
-                <p className="text-slate border-magenta ml-[3.6rem] border-l-4 border-dotted py-1 pl-[3.1rem] text-sm lg:ml-[4.1rem]">
+                <p className="text-slate border-magenta ml-[3.65rem] border-l-3 border-dotted py-1 pl-[3.15rem] text-sm lg:ml-[4.15rem]">
                   {formatDistance(leg.metres)} on foot
                 </p>
               )}
@@ -102,7 +93,7 @@ export function QuestPanel({ questId }: { questId: string }) {
         })}
       </ol>
 
-      <div className="border-ink bg-mist mt-4 border-t-2 px-5 py-6 text-sm lg:px-7">
+      <div className="bg-mist mt-6 px-5 py-6 text-sm lg:px-7">
         <h2 className="text-base">Before you go</h2>
         <p className="mt-2">
           Distances follow footpaths in OpenStreetMap. The mapped path includes{' '}
@@ -183,7 +174,7 @@ function Completion({
   const skipped = quest.stops.filter((stop) => visits[stop.id]?.skipped).length
   return (
     <div className="mt-5">
-      <div className="border-ink bg-land rise border-2 p-5">
+      <div className="bg-land rounded-panel p-5">
         <p className="text-xl font-extrabold [font-stretch:118%]">
           {simulated ? 'Simulated route complete' : 'Route complete'}
         </p>

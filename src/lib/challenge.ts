@@ -24,6 +24,10 @@ export function isCorrect(challenge: Challenge, answer: Answer): boolean {
   }
 }
 
+/** Two answers with the same key are the same attempt, whatever their case or spacing. */
+export const answerKey = (answer: Answer): string =>
+  typeof answer === 'string' ? answer.trim().toLowerCase() : JSON.stringify(answer)
+
 /** A stable starting order that is never the solution. */
 export function scrambled(items: string[]): string[] {
   const rotated = [...items.slice(2), ...items.slice(0, 2)]

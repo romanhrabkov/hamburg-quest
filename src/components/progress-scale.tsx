@@ -2,29 +2,45 @@ import clsx from 'clsx'
 import { stopStatus } from '@/lib/progress'
 import type { Quest, Visits } from '@/lib/types'
 
-/** Quest progress drawn as the graduated scale on the edge of a chart. */
-export function ProgressScale({ quest, visits }: { quest: Quest; visits: Visits }) {
+/**
+ * Quest progress drawn as the graduated scale on the edge of a chart. `earned` is a stop that
+ * was solved a moment ago, whose segment fills in.
+ */
+export function ProgressScale({
+  quest,
+  visits,
+  earned,
+}: {
+  quest: Quest
+  visits: Visits
+  earned?: string
+}) {
   const statuses = quest.stops.map((stop) => stopStatus(visits, stop.id))
-  const done = statuses.filter((status) => status === 'done').length
+  const count = (wanted: string) => statuses.filter((status) => status === wanted).length
   return (
-    <div className="flex items-center gap-3">
-      <div aria-hidden="true" className="border-ink flex h-3 flex-1 border">
-        {statuses.map((status, i) => (
-          <span
-            key={quest.stops[i]!.id}
-            className={clsx(
-              'border-ink flex-1 not-last:border-r',
-              status === 'done' && 'bg-ink not-last:border-r-white',
-              status === 'arrived' && 'bg-magenta',
-              status === 'open' && 'bg-white',
-              status === 'skipped' && 'hatch',
-            )}
-          />
-        ))}
-      </div>
-      <span className="text-sm font-semibold tabular-nums">
-        {done} of {statuses.length} <span className="sr-only">stops solved</span>
+    <span className="flex items-center gap-3">
+      <span aria-hidden="true" className="border-ink flex h-2.5 flex-1 border">
+        {statuses.map((status, i) => {
+          const { id } = quest.stops[i]!
+          return (
+            <span key={id} className="border-ink flex-1 not-last:border-r">
+              <span
+                className={clsx(
+                  'block h-full',
+                  status === 'done' && 'bg-ink',
+                  status === 'arrived' && 'bg-magenta',
+                  status === 'skipped' && 'hatch',
+                  id === earned && 'fill-in',
+                )}
+              />
+            </span>
+          )
+        })}
       </span>
-    </div>
+      <span className="text-sm font-semibold tabular-nums">
+        {count('done')} of {statuses.length} solved
+        {count('skipped') > 0 && `, ${count('skipped')} skipped`}
+      </span>
+    </span>
   )
 }

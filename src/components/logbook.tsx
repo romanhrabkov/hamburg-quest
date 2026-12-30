@@ -1,17 +1,17 @@
 'use client'
 
 import clsx from 'clsx'
-import { Check } from 'lucide-react'
+import { Check, CircleDot, SkipForward } from 'lucide-react'
 import Link from 'next/link'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { achievements, earnedAchievements } from '@/lib/achievements'
 import { questProgress, stopStatus } from '@/lib/progress'
-import { progressActions, useHydrated, useProgress } from '@/lib/progress-store'
+import { justSolved, progressActions, useHydrated, useProgress } from '@/lib/progress-store'
 import { allStops, questHref, quests, stopHref } from '@/lib/quests'
 import { LandfallView } from './art/landfall'
 import { ProgressScale } from './progress-scale'
 import { SeamarkIcon } from './seamark'
-import { Button, ButtonLink } from './ui'
+import { Button, ButtonLink, ConfirmDialog, TextButton } from './ui'
 import { useKeepFocus } from './use-keep-focus'
 
 export function Logbook() {
@@ -20,6 +20,9 @@ export function Logbook() {
   const dialog = useRef<HTMLDialogElement>(null)
 
   const root = useKeepFocus<HTMLDivElement>()
+  // Colour in what was solved since the last look, once.
+  const [fresh] = useState(() => new Set(justSolved))
+  useEffect(() => () => justSolved.clear(), [])
 
   const simulated = mode === 'demo'
   const statuses = allStops.map((stop) => stopStatus(visits, stop.id))
@@ -36,7 +39,7 @@ export function Logbook() {
       </h1>
       <p className="mt-3 max-w-2xl text-lg text-pretty">
         {empty
-          ? 'Nothing logged yet. Reach a stop and solve its challenge, and it will appear here.'
+          ? 'Nothing logged yet. Reach a stop and solve its challenge, and its picture gains its colours here.'
           : `${solved} of ${allStops.length} stops solved, ${skipped ? `${skipped} skipped, ` : ''}${earned.size} of ${achievements.length} achievements earned.`}
         {simulated && ' These entries come from a simulated walk, not from real visits.'}
       </p>
@@ -48,20 +51,16 @@ export function Logbook() {
       {hiddenDemo && (
         <p className="text-slate mt-3">
           You also have simulated progress.{' '}
-          <button
-            type="button"
-            onClick={() => progressActions.setMode('demo')}
-            className="text-ink decoration-magenta min-h-6 underline decoration-2 underline-offset-4"
-          >
+          <TextButton onClick={() => progressActions.setMode('demo')}>
             Return to the simulation
-          </button>
+          </TextButton>
         </p>
       )}
 
       <h2 className="mt-12 text-2xl lg:text-3xl">Routes</h2>
       <ul className="mt-5 grid gap-x-10 gap-y-8 lg:grid-cols-3">
         {quests.map((quest) => (
-          <li key={quest.id} className="border-ink border-t-2 pt-4">
+          <li key={quest.id}>
             <h3 className="text-xl">
               <Link
                 href={questHref(quest.id)}
@@ -74,43 +73,57 @@ export function Logbook() {
             <div className="mt-3">
               <ProgressScale quest={quest} visits={visits} />
             </div>
-            <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
               {quest.stops.map((stop) => {
                 const status = stopStatus(visits, stop.id)
                 const done = status === 'done'
                 const pending = status === 'arrived'
+                const StatusIcon = done ? Check : pending ? CircleDot : SkipForward
                 return (
                   <li key={stop.id}>
                     <Link
                       href={stopHref(quest.id, stop.id) + (pending ? '#challenge' : '')}
                       className="group block"
                     >
-                      <LandfallView
-                        stopId={stop.id}
-                        className={clsx(
-                          'h-20 w-full border-2',
-                          done
-                            ? 'border-ink'
-                            : pending
-                              ? 'border-magenta'
-                              : 'border-rule opacity-45 grayscale',
+                      <span className="relative block">
+                        <LandfallView
+                          stopId={stop.id}
+                          className={clsx(
+                            'rounded-control h-22 w-full',
+                            pending && 'ring-magenta ring-2',
+                            !done && !pending && 'opacity-45 grayscale',
+                            done && fresh.has(`${mode}:${stop.id}`) && 'colour-in',
+                          )}
+                        />
+                        {status !== 'open' && (
+                          <span
+                            aria-hidden="true"
+                            className={clsx(
+                              'rounded-small absolute right-1.5 bottom-1.5 grid size-6 place-items-center',
+                              done && 'bg-copper text-white',
+                              pending && 'bg-magenta text-white',
+                              status === 'skipped' && 'hatch text-ink',
+                            )}
+                          >
+                            <StatusIcon className="size-4" strokeWidth={2.75} />
+                          </span>
                         )}
-                      />
+                      </span>
                       <span
                         className={clsx(
-                          'group-hover:text-magenta mt-1 block text-[0.8125rem] leading-tight font-semibold',
+                          'group-hover:text-magenta mt-1.5 block text-[0.8125rem] leading-tight hyphens-auto font-semibold transition-colors duration-(--motion-state)',
                           !done && 'text-slate',
                         )}
                       >
-                        {stop.name}
+                        <span lang="de">{stop.name}</span>
                         {pending ? (
-                          <span className="block text-magenta mt-1">
+                          <span className="text-magenta mt-1 block">
                             {simulated ? 'Simulated' : 'Visited'} · Resume challenge
                           </span>
                         ) : status === 'skipped' ? (
-                          ' (skipped)'
+                          <span className="mt-0.5 block font-normal">Skipped</span>
                         ) : (
-                          <span className="sr-only">{done ? ', solved' : ', not solved'}</span>
+                          <span className="sr-only">{done ? ', solved' : ', not visited'}</span>
                         )}
                       </span>
                     </Link>
@@ -126,7 +139,7 @@ export function Logbook() {
       </ul>
 
       <h2 className="mt-14 text-2xl lg:text-3xl">Achievements</h2>
-      <ul className="border-ink mt-5 grid border-t-2 sm:grid-cols-2 sm:gap-x-10">
+      <ul className="border-rule mt-5 grid border-t sm:grid-cols-2 sm:gap-x-10">
         {achievements.map(({ id, title, rule, realOnly }) => {
           const has = earned.has(id)
           return (
@@ -134,8 +147,8 @@ export function Logbook() {
               <span
                 aria-hidden="true"
                 className={clsx(
-                  'grid size-11 shrink-0 place-items-center border-2',
-                  has ? 'stamp border-magenta bg-magenta text-white' : 'border-rule border-dashed',
+                  'rounded-control grid size-11 shrink-0 place-items-center border',
+                  has ? 'border-magenta bg-magenta text-white' : 'border-edge border-dashed',
                 )}
               >
                 {has && <Check className="size-6" strokeWidth={3} />}
@@ -163,35 +176,19 @@ export function Logbook() {
         </div>
       )}
 
-      <dialog
+      <ConfirmDialog
         key={mode}
         ref={dialog}
-        aria-labelledby="reset-title"
-        className="border-ink backdrop:bg-ink/60 m-auto max-w-md border-2 bg-white p-6"
+        titleId="reset-title"
+        title={simulated ? 'Clear simulated progress?' : 'Clear your progress?'}
+        keep="Keep it"
+        confirm="Clear progress"
+        onConfirm={() => (simulated ? progressActions.resetDemo() : progressActions.resetReal())}
       >
-        <h2 id="reset-title" className="text-xl">
-          {simulated ? 'Clear simulated progress?' : 'Clear your progress?'}
-        </h2>
-        <p className="mt-2">
-          This removes every stop and achievement from {simulated ? 'the simulated' : 'your'}{' '}
-          logbook on this device. It cannot be undone.
-          {simulated && ' Real visits are not affected.'}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => dialog.current?.close()}>
-            Keep it
-          </Button>
-          <Button
-            onClick={() => {
-              dialog.current?.close()
-              if (simulated) progressActions.resetDemo()
-              else progressActions.resetReal()
-            }}
-          >
-            Clear progress
-          </Button>
-        </div>
-      </dialog>
+        This removes every stop and achievement from {simulated ? 'the simulated' : 'your'} logbook
+        on this device. It cannot be undone.
+        {simulated && ' Real visits are not affected.'}
+      </ConfirmDialog>
     </div>
   )
 }

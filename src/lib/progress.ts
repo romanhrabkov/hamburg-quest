@@ -43,6 +43,17 @@ export function recordAnswer(
   return { ...visits, [stopId]: next }
 }
 
+/** Take back a visit marked by hand. Anything solved, or confirmed another way, stays. */
+export function undoArrival(visits: Visits, stopId: string): Visits {
+  if (!canUndoArrival(visits[stopId])) return visits
+  const rest = { ...visits }
+  delete rest[stopId]
+  return rest
+}
+
+export const canUndoArrival = (visit: Visit | undefined): boolean =>
+  visit?.via === 'self' && !visit.solvedAt
+
 /** Simulated walks only: close a stop without playing it. */
 export function recordSkip(visits: Visits, stopId: string, now = new Date()): Visits {
   if (visits[stopId]?.solvedAt || visits[stopId]?.skipped) return visits
@@ -83,6 +94,61 @@ export function questProgress(quest: Quest, visits: Visits): QuestProgress {
     complete: next === -1,
     nextStopId: quest.stops[next]?.id,
   }
+}
+
+const lastActive = (visit: Visit | undefined): number =>
+  visit ? Math.max(Date.parse(visit.arrivedAt), visit.solvedAt ? Date.parse(visit.solvedAt) : 0) : 0
+
+const latest = <T>(items: T[], time: (item: T) => number): T | undefined =>
+  items.reduce<T | undefined>(
+    (best, item) => (best === undefined || time(item) > time(best) ? item : best),
+    undefined,
+  )
+
+/** The first unresolved stop after the given one, going round to the start if needed. */
+export function nextUnresolved(
+  quest: Quest,
+  visits: Visits,
+  afterStopId: string,
+): string | undefined {
+  const from = quest.stops.findIndex((stop) => stop.id === afterStopId) + 1
+  return [...quest.stops.slice(from), ...quest.stops.slice(0, from)].find((stop) => {
+    const status = stopStatus(visits, stop.id)
+    return stop.id !== afterStopId && (status === 'open' || status === 'arrived')
+  })?.id
+}
+
+/** Where to pick a route up: its latest open challenge, else the stop after the latest one. */
+export function resumeStopId(quest: Quest, visits: Visits): string | undefined {
+  const time = (stop: { id: string }) => lastActive(visits[stop.id])
+  const open = quest.stops.filter((stop) => stopStatus(visits, stop.id) === 'arrived')
+  if (open.length > 0) return latest(open, time)!.id
+  const visited = quest.stops.filter((stop) => visits[stop.id])
+  if (visited.length === 0) return quest.stops[0]?.id
+  return nextUnresolved(quest, visits, latest(visited, time)!.id)
+}
+
+/** The most recent open challenge on any route, else the most recently walked unfinished route. */
+export function resumePoint(
+  quests: Quest[],
+  visits: Visits,
+): { quest: Quest; stopId: string; open: boolean } | undefined {
+  const unfinished = quests.filter((quest) => {
+    const { started, complete } = questProgress(quest, visits)
+    return started && !complete
+  })
+  const latestOf = (quest: Quest, status?: StopStatus) =>
+    Math.max(
+      0,
+      ...quest.stops
+        .filter((stop) => !status || stopStatus(visits, stop.id) === status)
+        .map((stop) => lastActive(visits[stop.id])),
+    )
+  const waiting = unfinished.filter((quest) => latestOf(quest, 'arrived') > 0)
+  const quest =
+    latest(waiting, (q) => latestOf(q, 'arrived')) ?? latest(unfinished, (q) => latestOf(q))
+  const stopId = quest && resumeStopId(quest, visits)
+  return quest && stopId ? { quest, stopId, open: Boolean(visits[stopId]) } : undefined
 }
 
 const methods: ArrivalMethod[] = ['gps', 'self', 'simulated']

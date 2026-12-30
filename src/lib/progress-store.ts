@@ -4,7 +4,14 @@ import { useSyncExternalStore } from 'react'
 import { stopLocating } from './location'
 import { removeWalker } from './walker'
 import { allStops } from './quests'
-import { emptyProgress, parseProgress, recordAnswer, recordArrival, recordSkip } from './progress'
+import {
+  emptyProgress,
+  parseProgress,
+  recordAnswer,
+  recordArrival,
+  recordSkip,
+  undoArrival,
+} from './progress'
 import type { ProgressState } from './progress'
 import type { ArrivalMethod, Mode } from './types'
 
@@ -72,6 +79,9 @@ export function useStorageFailed() {
   )
 }
 
+/** Stops solved since the logbook was last open, so it can colour them in once. */
+export const justSolved = new Set<string>()
+
 export const progressActions = {
   retrySave() {
     update(getSnapshot())
@@ -90,8 +100,16 @@ export const progressActions = {
     const visits = recordArrival(current.visits[mode], stopId, via)
     update({ ...current, visits: { ...current.visits, [mode]: visits } })
   },
+  /** Real walks only: take back a visit marked by mistake. */
+  undoArrival(stopId: string) {
+    const current = getSnapshot()
+    if (current.mode !== 'real') return
+    const real = undoArrival(current.visits.real, stopId)
+    if (real !== current.visits.real) update({ ...current, visits: { ...current.visits, real } })
+  },
   answer(stopId: string, correct: boolean) {
     const current = getSnapshot()
+    if (correct) justSolved.add(`${current.mode}:${stopId}`)
     const visits = recordAnswer(current.visits[current.mode], stopId, correct)
     update({ ...current, visits: { ...current.visits, [current.mode]: visits } })
   },

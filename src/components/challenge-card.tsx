@@ -1,9 +1,9 @@
 'use client'
 
 import clsx from 'clsx'
-import { ArrowDown, ArrowUp, Check, Lock } from 'lucide-react'
-import { useId, useState, type FormEvent } from 'react'
-import { isCorrect, moveItem, scrambled, type Answer } from '@/lib/challenge'
+import { ArrowDown, ArrowUp, Check, Lock, X } from 'lucide-react'
+import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { answerKey, isCorrect, moveItem, scrambled, type Answer } from '@/lib/challenge'
 import { solvedFirstTry } from '@/lib/progress'
 import type {
   Challenge,
@@ -17,32 +17,42 @@ import { useKeepFocus } from './use-keep-focus'
 import { Button } from './ui'
 
 interface Props {
+  stopName: string
   observation?: string
   medallion: boolean
   challenge: Challenge
   visit: Visit | undefined
   onReplay: () => void
   onAnswer: (correct: boolean) => void
+  /** Route progress, told whether this stop was solved just now. */
+  progress: (earned: boolean) => ReactNode
+  /** The one thing to do once the challenge is solved. */
+  children: ReactNode
 }
 
 export function ChallengeCard({
+  stopName,
   observation,
   medallion,
   challenge,
   visit,
   onReplay,
   onAnswer,
+  progress,
+  children,
 }: Props) {
   const section = useKeepFocus<HTMLElement>()
+  // Reward an answer given now, not every later visit to a solved stop.
+  const [earned, setEarned] = useState(false)
   return (
     <section
       ref={section}
       tabIndex={-1}
       aria-labelledby="challenge"
-      className="border-ink bg-water-pale border-y-2 outline-none px-5 py-6 lg:px-7"
+      className="border-rule border-t px-5 py-6 outline-none lg:px-7"
     >
       <h2 id="challenge" tabIndex={-1} className="scroll-mt-12 text-xl">
-        Challenge
+        Challenge<span className="sr-only"> at {stopName}</span>
       </h2>
       {!visit ? (
         <p className="mt-2 flex items-center gap-2.5">
@@ -54,21 +64,31 @@ export function ChallengeCard({
           Play this skipped stop
         </Button>
       ) : visit.solvedAt ? (
-        <Solved challenge={challenge} visit={visit} />
+        <Solved challenge={challenge} visit={visit} earned={earned}>
+          <div className="mt-5">{progress(earned)}</div>
+          <div className="mt-5 flex flex-col">{children}</div>
+        </Solved>
       ) : (
         <>
           {observation && (
-            <div className="my-4 border-ink border-y py-3">
+            <div className="mt-3 mb-4">
               {medallion && <Medallion description={observation} />}
               <details>
-                <summary className="cursor-pointer font-semibold min-h-11 py-2 underline">
+                <summary className="min-h-11 cursor-pointer py-2.5 font-semibold underline underline-offset-4">
                   {medallion ? 'Describe the detail' : 'Explore this detail'}
                 </summary>
                 <p>{observation}</p>
               </details>
             </div>
           )}
-          <ChallengeForm challenge={challenge} onAnswer={onAnswer} autoHint={!observation} />
+          <ChallengeForm
+            challenge={challenge}
+            onAnswer={(correct) => {
+              setEarned(correct)
+              onAnswer(correct)
+            }}
+            autoHint={!observation}
+          />
         </>
       )}
     </section>
@@ -88,22 +108,40 @@ function solutionText(challenge: Challenge): string {
   }
 }
 
-function Solved({ challenge, visit }: { challenge: Challenge; visit: Visit }) {
+function Solved({
+  challenge,
+  visit,
+  earned,
+  children,
+}: {
+  challenge: Challenge
+  visit: Visit
+  earned: boolean
+  children: ReactNode
+}) {
   return (
     <div data-focus-home tabIndex={-1} className="outline-none">
-      <p className="mt-2">{challenge.prompt}</p>
-      <p className="mt-3 flex items-start gap-2.5 text-lg font-bold">
-        <span className="stamp bg-copper mt-0.5 grid size-6 shrink-0 place-items-center text-white">
-          <Check aria-hidden="true" className="size-4" strokeWidth={3} />
-        </span>
-        {solutionText(challenge)}
-      </p>
-      <p className="mt-2">{challenge.explanation}</p>
-      <p className="text-slate mt-3 text-sm">
-        {solvedFirstTry(visit)
-          ? 'Solved on the first try.'
-          : `Solved after ${visit.wrongAnswers + 1} tries.`}
-      </p>
+      <p className="story mt-2">{challenge.prompt}</p>
+      <div className={clsx('bg-copper-pale rounded-panel mt-4 p-4', earned && 'rise')}>
+        <p className="flex items-start gap-3 text-lg font-bold">
+          <span
+            className={clsx(
+              'bg-copper rounded-small mt-0.5 grid size-6 shrink-0 place-items-center text-white',
+              earned && 'stamp',
+            )}
+          >
+            <Check aria-hidden="true" className="size-4" strokeWidth={3} />
+          </span>
+          {solutionText(challenge)}
+        </p>
+        <p className="story mt-2">{challenge.explanation}</p>
+        <p className="mt-2 text-sm">
+          {solvedFirstTry(visit)
+            ? 'Solved on the first try.'
+            : `Solved after ${visit.wrongAnswers + 1} tries.`}
+        </p>
+      </div>
+      {children}
     </div>
   )
 }
@@ -131,7 +169,7 @@ function wrongText(challenge: Challenge, answer: Answer): string {
       ? 'None of them is in the right place yet.'
       : `Not yet. ${right} of ${challenge.items.length} in the right place.`
   }
-  return 'Not that one. Have another go.'
+  return 'Not that one. Look again, then choose another answer.'
 }
 
 function ChallengeForm({
@@ -146,6 +184,7 @@ function ChallengeForm({
   const [answer, setAnswer] = useState(() => initialAnswer(challenge))
   const [showClue, setShowClue] = useState(false)
   const [feedback, setFeedback] = useState('')
+  const [tried, setTried] = useState<string[]>([])
 
   const change = (next: Answer) => {
     setAnswer(next)
@@ -163,10 +202,18 @@ function ChallengeForm({
       return
     }
     const correct = isCorrect(challenge, answer)
+    const key = answerKey(answer)
+    if (tried.includes(key)) {
+      setFeedback('You already tried that one. Change your answer first.')
+      return
+    }
     if (!correct) {
+      setTried([...tried, key])
       if (autoHint) setShowClue(true)
       setFeedback(
-        challenge.kind === 'entry' ? 'Not quite. Try again.' : wrongText(challenge, answer),
+        challenge.kind === 'entry'
+          ? 'Not quite. Check the detail, then change your answer.'
+          : wrongText(challenge, answer),
       )
     }
     onAnswer(correct)
@@ -175,7 +222,7 @@ function ChallengeForm({
   return (
     <form onSubmit={submit} className="mt-2">
       {challenge.kind === 'entry' && (
-        <label className="block">
+        <label className="story block">
           {challenge.prompt}
           <input
             type="text"
@@ -184,7 +231,7 @@ function ChallengeForm({
             maxLength={60}
             value={answer as string}
             onChange={(event) => change(event.target.value)}
-            className="border-ink focus-visible:outline-magenta mt-3 block min-h-12 w-full border-2 bg-white px-3 text-lg focus-visible:outline-3 focus-visible:outline-offset-2"
+            className="border-edge rounded-control mt-4 block min-h-13 w-full border bg-white px-4 font-sans text-lg"
           />
         </label>
       )}
@@ -197,7 +244,11 @@ function ChallengeForm({
       {challenge.kind === 'order' && (
         <Order challenge={challenge} value={answer as string[]} onChange={change} />
       )}
-      <p role="status" className={clsx('text-brick font-semibold', feedback && 'mt-4')}>
+      <p
+        role="status"
+        className={clsx('text-brick flex items-start gap-2 font-semibold', feedback && 'mt-4')}
+      >
+        {feedback && <X aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={2.5} />}
         {feedback}
       </p>
       {challenge.clue && (
@@ -206,11 +257,13 @@ function ChallengeForm({
           open={showClue}
           onToggle={(event) => setShowClue(event.currentTarget.open)}
         >
-          <summary className="cursor-pointer py-2 font-semibold underline">Hint</summary>
+          <summary className="text-magenta min-h-11 cursor-pointer py-2.5 font-semibold">
+            Hint
+          </summary>
           <p>{challenge.clue}</p>
         </details>
       )}
-      <Button type="submit" variant="ink" className="mt-4 w-full">
+      <Button type="submit" className="mt-3 w-full">
         Check answer
       </Button>
     </form>
@@ -229,19 +282,19 @@ function Choice({
   const name = useId()
   return (
     <fieldset>
-      <legend>{challenge.prompt}</legend>
-      <div className="mt-4 flex flex-col gap-2">
+      <legend className="story">{challenge.prompt}</legend>
+      <div className="mt-4 flex flex-col gap-3">
         {challenge.options.map((option, i) => (
           <label
             key={option}
-            className="border-ink has-checked:bg-ink has-focus-visible:outline-magenta flex min-h-12 cursor-pointer items-center gap-3 border-2 bg-white px-4 py-2 font-semibold has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+            className="choice border-edge rounded-control flex min-h-13 cursor-pointer items-center gap-3 border bg-white px-4 py-2.5 font-semibold"
           >
             <input
               type="radio"
               name={name}
               checked={value === i}
               onChange={() => onChange(i)}
-              className="accent-magenta size-4 shrink-0 outline-none"
+              className="accent-magenta size-5 shrink-0 outline-none"
             />
             {option}
           </label>
@@ -264,7 +317,9 @@ function Estimate({
   const { min, max, step, unit } = challenge
   return (
     <div>
-      <label htmlFor={id}>{challenge.prompt}</label>
+      <label htmlFor={id} className="story">
+        {challenge.prompt}
+      </label>
       <output htmlFor={id} className="mt-3 block text-3xl font-extrabold tabular-nums">
         {value} <span className="text-lg font-semibold">{unit}</span>
       </output>
@@ -303,12 +358,12 @@ function Order({
   }
   return (
     <fieldset>
-      <legend>
+      <legend className="story">
         {challenge.prompt} <span className="text-slate">{challenge.hint}.</span>
       </legend>
       <ol className="mt-4 flex flex-col gap-2">
         {value.map((item, i) => (
-          <li key={item} className="border-ink flex items-stretch border-2 bg-white">
+          <li key={item} className="border-edge rounded-control flex items-stretch border bg-white">
             <span className="flex flex-1 items-center gap-3 px-3 py-2 font-semibold">
               <span aria-hidden="true" className="text-slate tabular-nums">
                 {i + 1}
