@@ -41,8 +41,9 @@ export const questContent: QuestContent[] = [
         demoObservation:
           'Below the phoenix, a narrow tower rises from a long sloping roof. A row of windows runs beneath it.',
         challenge: {
-          prompt: 'Look inside the gold medallion beneath the bird. What carries the little tower?',
-          clue: 'Trace the low outline on either side of the tower.',
+          prompt:
+            'Look inside the gold medallion below the bird. What does the little tower stand on?',
+          clue: 'Look at the lines that extend to the left and right of the tower’s base.',
           explanation:
             'That’s the old town hall, lost in the fire of 1842. The phoenix above it gives the motto Resurgam its meaning: “I shall rise again.”',
           kind: 'choice',
@@ -103,23 +104,23 @@ export const questContent: QuestContent[] = [
           'At about one in the morning on 5 May 1842, fire broke out here in the house of the cigar maker Eduard Cohen. Nobody ever established why.',
           'It destroyed around 1,700 houses and 102 warehouses. 51 people died and an estimated 20,000 lost their homes. Even so, some of the street’s old merchants’ houses are still standing.',
         ],
-        lookFor: 'The blue plaque at Deichstraße 25, Zum Brandanfang.',
+        lookFor: 'The blue sign at Deichstraße 25, Zum Brandanfang.',
         demoObservation:
-          'Street puzzle: 38, 40, a burnt door, 44, 46. The fire then crossed the street to No. 25.',
+          'The house numbers read 38, 40, ___, 44, 46. The fire started at the house with the missing number, then spread across the street to No. 25.',
         demoClue: 'The numbers on this side of the street go up by two.',
         challenge: {
           prompt:
-            'A diary says the fire started at No. 25. Which house number does the plaque give instead?',
-          clue: 'Skip the heading. Look for Deichstraße in the first paragraph.',
+            'Read the blue sign at No. 25. What was the number of the house where the fire started?',
+          clue: 'Read the first paragraph on the blue sign. Find the number after “Deichstraße”.',
           explanation:
-            'The plaque says the fire began at No. 42. No. 25 marks where it reached the east side of the street.',
+            'The sign says the fire began at No. 42. No. 25 marks where it reached the east side of the street.',
           kind: 'entry',
           inputMode: 'numeric',
           answers: ['42'],
         },
         sources: [
           {
-            label: 'Photo of the plaque',
+            label: 'Photo of the blue sign',
             url: 'https://commons.wikimedia.org/wiki/File:Tafel_Deichstra%C3%9Fe_25.jpg',
           },
           wikipedia('Deichstraße_(Hamburg)', 'de'),
@@ -134,20 +135,20 @@ export const questContent: QuestContent[] = [
           'When Hamburg joined the German customs union it was allowed to keep a free port, where goods could be stored and moved without paying duty. The Speicherstadt was built for that, between 1883 and 1927. More than 20,000 people had to leave their homes to make room.',
           'The brick blocks stand on timber piles driven up to 12 metres into the ground. Coffee, tea, cocoa, spices and carpets came in by water on one side and left by road on the other. Since 2015 it has been a UNESCO World Heritage Site.',
         ],
-        lookFor: 'A stack of large doors facing the canal.',
+        lookFor: 'The large doors on each floor facing the canal.',
         demoObservation:
           'Each floor has a door directly above the one below. A pulley projects over the canal at the roofline.',
         challenge: {
           prompt:
-            'A sack of coffee is waiting on a barge. How could a warehouse worker get it straight to the third floor?',
-          clue: 'Look straight up from the lowest doors. What would get in the way of a rising load?',
+            'A boat delivers a sack of coffee to the warehouse. How could a worker get it to the third floor?',
+          clue: 'Look up from the lowest doors. Is anything blocking the way to the doors above?',
           explanation:
             'The doors line up vertically. A roof winch could lift cargo straight from a boat to the right floor.',
           kind: 'choice',
           options: [
             'Roll it up a ramp',
             'Carry it up an outside staircase',
-            'Hoist it on a rope to the doors',
+            'Pull it up to the doors with a rope',
           ],
           answer: 2,
         },
@@ -176,18 +177,18 @@ export const questContent: QuestContent[] = [
           'It was the only place in the warehouse district where anyone was allowed to live.',
         ],
         lookFor:
-          'The little building seen from Poggenmühlenbrücke. You can check in on the bridge.',
+          'Stand on Poggenmühlenbrücke and face the small building between the warehouses. You can check in on the bridge.',
         viewpoint: [10.00205, 53.546],
         viewpointName: 'Poggenmühlenbrücke',
         demoObservation: 'Water runs along each of the two walls that meet at the point.',
         challenge: {
           prompt:
-            'Imagine two paper boats heading towards the building, one to the left and one to the right. Which could sail alongside it?',
-          clue: 'Trace the water past each corner of the building.',
+            'Face the Wasserschloss from the bridge. Where could a paper boat float past the building?',
+          clue: 'Start at the corner closest to you. Follow the water to the left, then to the right.',
           explanation:
-            'The building sits on a narrow point where the Wandrahmsfleet and Holländischbrookfleet meet.',
+            'Water runs along both sides of the building. The two canals, Wandrahmsfleet and Holländischbrookfleet, meet here.',
           kind: 'choice',
-          options: ['Only the left one', 'Both boats', 'Only the right one'],
+          options: ['The left side only', 'Both sides', 'The right side only'],
           answer: 1,
         },
         sources: [
@@ -213,17 +214,18 @@ export const questContent: QuestContent[] = [
           'Henry B. Sloman made his fortune shipping saltpetre from Chile. In the early 1920s he hired the architect Fritz Höger to turn it into an office building, and named it after the country that had paid for it.',
           'Höger drew the eastern corner to a point like the bow of a ship. The building was finished in 1924 and joined the World Heritage list together with the Speicherstadt in 2015.',
         ],
-        lookFor: 'The bird on the sharp eastern corner above street level.',
+        lookFor:
+          'Look up at the pointed end of Chilehaus, where the two brick walls meet. Find the large bird statue.',
         demoObservation:
           'Each wingtip reaches well above the bird’s head. They spread farther apart as they rise.',
         challenge: {
           prompt:
-            'Rain has washed the wings off your sketch of the Chilehaus bird. How should you draw them?',
-          clue: 'Find the line where the brick walls meet. Follow the bird’s outline on either side.',
+            'Look at the bird statue on the pointed corner of Chilehaus. Which way do its wings point?',
+          clue: 'Compare the tips of the wings with the bird’s head. Are they higher, lower or level with it?',
           explanation:
-            'The Andean condor is a clue to the building’s name. It also appears on Chile’s coat of arms.',
+            'The wings rise above the bird’s head to form a V. The Andean condor is a clue to the building’s name. It also appears on Chile’s coat of arms.',
           kind: 'choice',
-          options: ['Raised in a V', 'Straight out to the sides', 'Folded against its body'],
+          options: ['Up in a V shape', 'Straight out to the sides', 'Down along its body'],
           answer: 0,
         },
         sources: [
@@ -258,7 +260,7 @@ export const questContent: QuestContent[] = [
         demoObservation: 'Between the peaks the glass curves down and back up without a corner.',
         challenge: {
           prompt:
-            'Trace the edge of the roof in the air. What does your finger draw between two neighbouring peaks?',
+            'Trace the roof edge in the air with your finger. What shape do you draw between two peaks?',
           clue: 'Follow the line where glass meets sky. How does it change direction at the bottom?',
           explanation:
             'Sharp peaks and smooth dips make a wave you can recognise from across the harbour.',
@@ -326,13 +328,12 @@ export const questContent: QuestContent[] = [
           'Sold and renamed Max, she worked the saltpetre run to Chile until Portugal seized her in the Azores during the First World War. She later trained Portuguese naval cadets. In 1983 a Hamburg association brought her home and gave her the first name back.',
         ],
         lookFor:
-          'The boy at the bow of the green sailing ship. Use the close-up in Sources if needed.',
+          'The figure of a boy at the front of the green sailing ship. Use the close-up in Sources if needed.',
         demoObservation:
           'Light and dark squares alternate in two rows. A light square in one row sits above a dark one in the other.',
         challenge: {
-          prompt:
-            'The harbour pilot’s sketch is missing the band on the boy’s cap. Which pattern belongs there?',
-          clue: 'Look for alternating light and dark shapes just above his forehead.',
+          prompt: 'What pattern is on the band of the boy’s cap, just above his forehead?',
+          clue: 'Ignore the cap itself. Look only at the narrow band above his forehead.',
           explanation:
             'The boy is the shipyard owner’s grandson. His name is also painted in large letters along the bow.',
           kind: 'choice',
@@ -360,13 +361,13 @@ export const questContent: QuestContent[] = [
           'At its eastern end stands the Pegelturm, a tower that shows the water level on its river side. Its bell does not count the hours like a church. It strikes the pattern of a ship’s bell, every half hour.',
         ],
         lookFor:
-          'The stone relief beside the door of the Pegelturm at the eastern end of the piers.',
+          'The words carved in stone beside the door of the Pegelturm, the tower at the eastern end of the piers.',
         demoObservation:
           'Signal puzzle: “Harbour Ahead. Navigate Slowly.” The four words hide a four-letter name.',
         demoClue: 'Take one capital letter from each word, in order.',
         challenge: {
           prompt:
-            'The pilot wrote down a warning: “Wohr Di, wenn de Blanke ___ kummt”. Which name has the water washed away?',
+            'The water washed one name out of the pilot’s note: “Wohr Di, wenn de Blanke ___ kummt”. Find it on the tower.',
           clue: 'Find Blanke on the stone and copy the next four letters.',
           explanation:
             'Blanker Hans is a nickname for the North Sea in a storm. A fitting warning on a tower that keeps watch over the tide.',
@@ -388,14 +389,15 @@ export const questContent: QuestContent[] = [
           'There are no ramps. People, carts and later cars went down by lift. Motor traffic is no longer allowed. The west tube reopened in May 2026 after a restoration that began in 2019, and walking through is free.',
         ],
         lookFor:
-          'Check in at the north entrance before going down. Look for Tunnelmitte halfway across, or use the plaque photo in Sources.',
+          'Check in at the north entrance before going down. Halfway through the tunnel, look for the sign marked “Tunnelmitte”. You can also use the photo in Sources.',
         demoObservation:
-          'Depth puzzle: on a scale below high water, the tunnel floor lies halfway between 18 m and 24 m.',
+          'The tunnel floor is halfway between 18 m and 24 m below the average high tide level.',
         demoClue:
           'Count the metres between the two marks. Add half that distance to the smaller number.',
         challenge: {
-          prompt: 'How many metres below mean high water does the plaque say you are?',
-          clue: 'Look for the number beside METER on the plaque.',
+          prompt:
+            'According to the “Tunnelmitte” sign, how many metres below the average high tide level are you?',
+          clue: 'Read the last line of the sign. It compares the tunnel with high water.',
           explanation:
             'The sign measures from mean high water. From here it’s about 213 metres to either end of the tunnel.',
           kind: 'entry',
@@ -411,7 +413,7 @@ export const questContent: QuestContent[] = [
         },
         sources: [
           {
-            label: 'Photo of the tunnel plaque',
+            label: 'Photo of the tunnel sign',
             url: 'https://commons.wikimedia.org/wiki/File%3ASt._Pauli_Elbtunnel_4.JPG',
           },
           wikipedia('Elbe_Tunnel_(1911)'),
@@ -434,7 +436,7 @@ export const questContent: QuestContent[] = [
         demoObservation: 'There is a pair of round panels on each side of the clock.',
         challenge: {
           prompt:
-            'Find the clock in the arch. How many large round panels form its curved row, counting the clock itself?',
+            'Find the row of large circles along the arch. How many are there, including the clock?',
           clue: 'Start at the clock and follow the curve out to both sides.',
           explanation:
             'Two on the left, the clock in the middle and two on the right. Look underneath for a second, smaller arch.',
@@ -473,17 +475,16 @@ export const questContent: QuestContent[] = [
         ],
         lookFor: 'The Japanese tea house beside the small lake in the Japanese Garden.',
         demoObservation:
-          'The eaves look like the cut ends of thousands of reeds packed tightly together.',
+          'At the edge of the roof, you can see the cut ends of thousands of reeds packed tightly together.',
         challenge: {
-          prompt:
-            'You’re drawing a gig poster. Which pencil strokes would capture the edge of the tea house roof?',
+          prompt: 'Which pattern would you draw to show the edge of the tea house roof?',
           clue: 'Look at the thick edge that overhangs the wall.',
           explanation: 'The cut ends of the reeds give the thatched roof its distinctive texture.',
           kind: 'choice',
           options: [
             'Rows of rounded scales',
             'Long seams between metal sheets',
-            'Short, dense strokes like brush bristles',
+            'Short, dense lines',
           ],
           answer: 2,
         },
@@ -510,7 +511,7 @@ export const questContent: QuestContent[] = [
         challenge: {
           prompt:
             'Follow the rising path with your eyes. Where does it go when it reaches the corner?',
-          clue: 'Look for the same strip of planting on the next face of the building.',
+          clue: 'Stand near the corner and compare both sides of the building.',
           explanation:
             'The Bergpfad winds around the bunker. Beneath the new garden stands the structure built by forced labourers during the war.',
           kind: 'choice',
@@ -537,11 +538,12 @@ export const questContent: QuestContent[] = [
           'Fritz Schumacher designed this police station, and it opened in December 1914. The ornamental ceramics are by the sculptor Richard Kuöhl. Its precinct covers less than one square kilometre, and it has appeared in feature films since 1964.',
           'The street outside is about 930 metres long. It takes its name from the Reepschläger who once worked here.',
         ],
-        lookFor: 'The relief above the word POLIZEI on the brick facade.',
+        lookFor: 'The carving above the word POLIZEI on the brick wall.',
         demoObservation:
           'A tall tower stands in the middle of the shield, with a shorter one on either side.',
         challenge: {
-          prompt: 'Two animals hold a shield. How many towers would you need to draw inside it?',
+          prompt:
+            'Find the shield held by two animals above the word POLIZEI. How many towers are on the shield?',
           clue: 'Start at the centre, then check both sides inside the shield.',
           explanation:
             'The three towers belong to Hamburg’s coat of arms. Now look above the shield for a helmet between the animals.',
@@ -570,7 +572,7 @@ export const questContent: QuestContent[] = [
         demoObservation: 'Four figures stand together. Another musician stands a little apart.',
         challenge: {
           prompt:
-            'The stage list has four names. Count every steel musician, including anyone standing apart. How many places do you need?',
+            'The Beatles were four. Count the metal musicians around the square. How many do you find?',
           clue: 'Scan the whole edge of the square. Count people, not instruments.',
           explanation:
             'The figure standing apart is Stuart Sutcliffe, an early bass player. Look down at the song titles and pick an opening number.',
@@ -601,7 +603,7 @@ export const questContent: QuestContent[] = [
         demoClue: 'Count forward one month from March. January is month 1.',
         challenge: {
           prompt:
-            'One date on the stone is New Year’s Eve, the club’s last night. Which month did it open? Enter its name or number.',
+            'Find the opening date on the stone. What month did the Star-Club open? Enter the month’s name or number.',
           clue: 'Find the date starting with 13. The month is in the middle.',
           explanation:
             'The club opened in 1962 and closed on 31 December 1969. Pick another name from the stone for your poster.',
@@ -632,7 +634,7 @@ export const questContent: QuestContent[] = [
           'A walker stays on the grass. Their head rises and falls several times against the horizon.',
         challenge: {
           prompt:
-            'Look from the river to the grass. Which harbour shape does the outline of the lawn echo?',
+            'Follow the edge of the lawn with your eyes, as if it were a line on a chart. What does it look like?',
           clue: 'Imagine someone walking across the grass. How would their head move against the horizon?',
           explanation:
             'The locals call this rolling lawn the Flying Carpet. If its outline were a sound wave, where would you put the last chord?',
