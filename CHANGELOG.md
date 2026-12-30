@@ -6,8 +6,14 @@
 
 - New logo and app icons: an H drawn as a castle gate with a map pin, on a red shield.
 
+- Each route keeps its own colour on the overview, the home page, its own pages and the logbook.
+- After check-in, a button leads to the question.
+- Landmark drawings: Beatles-Platz, Park Fiction and Chilehaus no longer show the answer, the Wasserschloss has water on both sides, and the Old Elbe Tunnel lies below the river.
+- On small phones the overview map fills its frame, and route names cover less of the routes.
+
 ### Fixed
 
+- The Elbphilharmonie roof is highest in the west.
 - Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.
 - Skipped stops advance the simulated route without counting as solved stops or earning achievements, including in existing logbooks.
 

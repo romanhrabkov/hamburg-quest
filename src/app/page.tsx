@@ -9,7 +9,7 @@ import { questHref, quests } from '@/lib/quests'
 const steps = [
   {
     title: 'Walk to a stop',
-    text: 'Follow the magenta line on the map. Check in with GPS, or mark the stop yourself if you would rather not share your location.',
+    text: 'Follow the dashed line on the map. Check in with GPS, or mark the stop yourself if you would rather not share your location.',
   },
   {
     title: 'Read, then look up',
@@ -51,7 +51,7 @@ export default function HomePage() {
               >
                 <div className="order-2 pt-4 pb-7 lg:order-1 lg:py-4 lg:pl-1">
                   <h3 className="flex items-center gap-3 text-2xl lg:text-3xl">
-                    <SeamarkIcon mark={quest.seamark} className="text-magenta size-6 shrink-0" />
+                    <SeamarkIcon mark={quest.seamark} className="size-6 shrink-0" />
                     <span className="decoration-magenta decoration-3 underline-offset-6 group-hover:underline">
                       {quest.title}
                     </span>

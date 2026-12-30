@@ -10,7 +10,7 @@ export const seamarkPaths: Record<Seamark, string> = {
   sphere: 'M16 2.500a13.500 13.500 0 1 1 0 27 13.500 13.500 0 1 1 0-27z',
 }
 
-// The overview pairs a dark route line on paper with a lighter mark on navy.
+// One colour per route, everywhere. `label` is the lighter version for marks on navy.
 export const routeColours: Record<Seamark, { line: string; label: string }> = {
   can: { line: '#b44814', label: '#ffac72' },
   cone: { line: '#006961', label: '#68dbca' },
@@ -26,10 +26,11 @@ export const seamarkNames: Record<Seamark, string> = {
   sphere: 'round mark',
 }
 
+/** Always in the colour of its route. */
 export function SeamarkIcon({ mark, className }: { mark: Seamark; className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d={seamarkPaths[mark]} fill="currentColor" />
+      <path d={seamarkPaths[mark]} fill={routeColours[mark].line} />
     </svg>
   )
 }

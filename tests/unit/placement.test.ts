@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  alongPath,
   groupRect,
   groupStops,
   groupText,
@@ -61,6 +62,18 @@ describe('labels', () => {
     expect(placeLabel({ x: 200, y: 150 }, size, space)).toEqual({ x: 200, y: 122 })
     const blocked = [rectAround(200, 122, 20, 20)]
     expect(placeLabel({ x: 200, y: 150 }, size, { ...space, blocked })).toEqual({ x: 200, y: 178 })
+  })
+
+  it('prefers the free place that hides the fewest points of a route', () => {
+    const above = alongPath([
+      { x: 200, y: 150 },
+      { x: 200, y: 60 },
+    ])
+    expect(above.length).toBeGreaterThan(20)
+    expect(placeLabel({ x: 200, y: 150 }, size, { ...space, avoid: above })).toEqual({
+      x: 200,
+      y: 178,
+    })
   })
 
   it('gives up when nothing fits', () => {

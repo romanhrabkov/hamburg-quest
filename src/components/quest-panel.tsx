@@ -13,7 +13,7 @@ import { LandfallView } from './art/landfall'
 import { ProgressScale } from './progress-scale'
 import { QuestFacts } from './quest-facts'
 import { SimulateButton } from './simulate-button'
-import { SeamarkIcon } from './seamark'
+import { routeColours, SeamarkIcon } from './seamark'
 import { Button, ButtonLink } from './ui'
 
 export function QuestPanel({ questId }: { questId: string }) {
@@ -32,7 +32,7 @@ export function QuestPanel({ questId }: { questId: string }) {
           <ArrowLeft aria-hidden="true" className="size-4" /> All routes
         </Link>
         <h1 className="mt-1 flex items-center gap-3 text-2xl sm:text-3xl">
-          <SeamarkIcon mark={quest.seamark} className="text-magenta size-7 shrink-0" />
+          <SeamarkIcon mark={quest.seamark} className="size-7 shrink-0" />
           {quest.title}
         </h1>
         <p className="text-slate mt-1.5 max-sm:text-sm [@media(max-height:42rem)]:hidden">
@@ -98,7 +98,10 @@ export function QuestPanel({ questId }: { questId: string }) {
                 )}
               </Link>
               {leg && (
-                <p className="text-slate border-magenta ml-[3.6rem] border-l-4 border-dotted py-1 pl-[3.1rem] text-sm lg:ml-[4.1rem]">
+                <p
+                  style={{ borderColor: routeColours[quest.seamark].line }}
+                  className="text-slate ml-[3.6rem] border-l-4 border-dotted py-1 pl-[3.1rem] text-sm lg:ml-[4.1rem]"
+                >
                   {formatDistance(leg.metres)} on foot
                 </p>
               )}

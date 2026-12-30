@@ -258,8 +258,8 @@
 }
 
 .marker[data-status='arrived'] .shape {
-  fill: var(--color-magenta-pale);
-  stroke: var(--color-magenta);
+  fill: color-mix(in srgb, var(--route) 14%, #fff);
+  stroke: var(--route);
 }
 
 .marker[data-status='done'] .shape {
@@ -280,7 +280,7 @@
 }
 
 .marker[aria-current='true'] .shape {
-  fill: var(--color-magenta);
+  fill: var(--route);
   stroke: #fff;
 }
 
@@ -357,6 +357,16 @@
   visibility: visible;
 }
 
+/* Narrow phones have little map, so names take less of it. */
+@media (max-width: 22.5rem) {
+  .route-label .plate {
+    gap: 5px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+}
+
 /* Where to stand, when that is not where the landmark is. */
 .stand-here {
   display: flex;
@@ -368,7 +378,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 7px 11px;
-  background: var(--color-magenta);
+  background: var(--route);
   color: #fff;
 }
 
@@ -380,7 +390,7 @@
 .stand-here::after {
   content: '';
   border: 7px solid transparent;
-  border-top-color: var(--color-magenta);
+  border-top-color: var(--route);
   border-bottom-width: 0;
 }
 

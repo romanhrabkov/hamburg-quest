@@ -76,11 +76,26 @@ export function groupStops(points: Point[], space: Space): Group[] {
   return groups.map((group) => ({ ...group, visible: isFree(groupRect(group), space) }))
 }
 
-/** Find room for a label beside its point. Returns the centre of the label, or nothing. */
+/** Points a few pixels apart along a drawn path, to measure how much of it a label hides. */
+export function alongPath(path: { x: number; y: number }[], step = 4): { x: number; y: number }[] {
+  return path.slice(1).flatMap((to, i) => {
+    const from = path[i]!
+    const count = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / step))
+    return Array.from({ length: count }, (_, n) => ({
+      x: from.x + ((to.x - from.x) * n) / count,
+      y: from.y + ((to.y - from.y) * n) / count,
+    }))
+  })
+}
+
+/**
+ * Find room for a label beside its point, where it hides the fewest points to avoid.
+ * Returns the centre of the label, or nothing.
+ */
 export function placeLabel(
   { x, y }: { x: number; y: number },
   size: { width: number; height: number },
-  space: Space,
+  { avoid = [], ...space }: Space & { avoid?: { x: number; y: number }[] },
   gap = 6,
 ): { x: number; y: number } | undefined {
   const dx = size.width / 2 + gap
@@ -96,11 +111,21 @@ export function placeLabel(
     [slide, dy],
     [-slide, dy],
   ] as const
+  let best: { x: number; y: number } | undefined
+  let fewest = Infinity
   for (const [ox, oy] of offsets) {
     const centre = { x: x + ox, y: y + oy }
-    if (isFree(rectAround(centre.x, centre.y, size.width, size.height), space)) return centre
+    const rect = rectAround(centre.x, centre.y, size.width, size.height)
+    if (!isFree(rect, space)) continue
+    const hidden = avoid.filter(
+      ({ x, y }) => x > rect.left && x < rect.right && y > rect.top && y < rect.bottom,
+    ).length
+    if (hidden < fewest) {
+      best = centre
+      fewest = hidden
+    }
   }
-  return undefined
+  return best
 }
 
 /** Short text for a merged mark: "3–5", "3, 5", or a count when routes are mixed. */

@@ -19,7 +19,7 @@ import type { Quest, Visits } from '@/lib/types'
 import { LandfallView } from './art/landfall'
 import { useMapView } from './map/map-view'
 import { ProgressScale } from './progress-scale'
-import { routeColours, SeamarkIcon } from './seamark'
+import { SeamarkIcon } from './seamark'
 import { StopStatusLabel } from './stop-status'
 
 export function ExplorePanel() {
@@ -94,7 +94,7 @@ function Routes({ visits }: { visits: Visits }) {
 function RouteName({ quest }: { quest: Quest }) {
   return (
     <h2 className="flex items-center gap-2 text-[clamp(1rem,4.6vw,1.125rem)]">
-      <span style={{ color: routeColours[quest.seamark].line }} className="shrink-0">
+      <span className="shrink-0">
         <SeamarkIcon mark={quest.seamark} className="size-4" />
       </span>
       {quest.title}

@@ -39,6 +39,17 @@ test('a visit marked by mistake can be undone without touching others', async ({
   await expect(page.getByRole('button', { name: /^Undo/ })).toHaveCount(0)
 })
 
+test('after check-in a link leads to the question until it is solved', async ({ page }) => {
+  await page.goto(`/quests/${brick.id}/${first.id}`)
+  const link = page.getByRole('link', { name: 'Go to the question' })
+  await expect(link).toHaveCount(0)
+  await markVisited(page).click()
+  await link.click()
+  await expect(page.getByRole('heading', { name: 'Challenge' })).toBeInViewport()
+  await solve(page, first)
+  await expect(link).toHaveCount(0)
+})
+
 test('repeating a wrong answer costs one try', async ({ page }) => {
   await page.goto(`/quests/${brick.id}/${first.id}`)
   await markVisited(page).click()
