@@ -1,6 +1,6 @@
 'use client'
 
-import { Footprints, LocateFixed, MapPin } from 'lucide-react'
+import { ArrowDown, Footprints, LocateFixed, MapPin } from 'lucide-react'
 import { walkTo } from '@/lib/demo'
 import { distance, formatDistance } from '@/lib/geo'
 import { isAtStop, startLocating, useLocation } from '@/lib/location'
@@ -8,7 +8,7 @@ import { canUndoArrival } from '@/lib/progress'
 import { progressActions } from '@/lib/progress-store'
 import type { ArrivalMethod, Mode, Quest, Stop, Visit } from '@/lib/types'
 import { useWalk } from '@/lib/walker'
-import { Button } from './ui'
+import { Button, ButtonLink } from './ui'
 import { useKeepFocus } from './use-keep-focus'
 
 const arrivalText: Record<ArrivalMethod, string> = {
@@ -40,25 +40,32 @@ export function ArrivalCard({
       className="rounded-panel border-ink bg-land-pale border-2 p-4 outline-none"
     >
       {visit ? (
-        <p className="flex items-center gap-3">
-          <MapPin aria-hidden="true" className="stamp text-magenta size-7 shrink-0" />
-          <span>
-            <strong className="block">
-              {visit.skipped ? 'Skipped in the simulated walk' : arrivalText[visit.via]}
-            </strong>
-            <span className="text-sm">{dateFormat.format(new Date(visit.arrivedAt))}</span>
-          </span>
-          {mode === 'real' && canUndoArrival(visit) && (
-            <button
-              type="button"
-              className="ml-auto min-h-11 px-2 font-semibold underline"
-              aria-label={`Undo: I have not been to ${stop.name}`}
-              onClick={() => progressActions.undoArrival(stop.id)}
-            >
-              Undo
-            </button>
+        <>
+          <p className="flex items-center gap-3">
+            <MapPin aria-hidden="true" className="stamp text-magenta size-7 shrink-0" />
+            <span>
+              <strong className="block">
+                {visit.skipped ? 'Skipped in the simulated walk' : arrivalText[visit.via]}
+              </strong>
+              <span className="text-sm">{dateFormat.format(new Date(visit.arrivedAt))}</span>
+            </span>
+            {mode === 'real' && canUndoArrival(visit) && (
+              <button
+                type="button"
+                className="ml-auto min-h-11 px-2 font-semibold underline"
+                aria-label={`Undo: I have not been to ${stop.name}`}
+                onClick={() => progressActions.undoArrival(stop.id)}
+              >
+                Undo
+              </button>
+            )}
+          </p>
+          {!visit.solvedAt && !visit.skipped && (
+            <ButtonLink href="#challenge" className="mt-3 w-full">
+              Go to the question <ArrowDown aria-hidden="true" className="size-5" />
+            </ButtonLink>
           )}
-        </p>
+        </>
       ) : mode === 'demo' ? (
         <SimulatedArrival quest={quest} stop={stop} />
       ) : (

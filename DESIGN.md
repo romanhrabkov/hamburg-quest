@@ -126,7 +126,7 @@ The frontmatter records the shipped interface at `8fb91e8`. The sections marked 
 
 - Wide Archivo headings sit above compact, plain instructions.
 - Source Serif 4 gives a street story a different reading pace.
-- Magenta marks the path and the next action. Shape and text identify the route.
+- Magenta marks the next action. Each route has its own colour, shape and name.
 - Pictures become recognisable rewards when a player opens the logbook.
 
 ### Proposal — mobile review
@@ -150,7 +150,7 @@ The paper is white, the land is yellow and the water is blue. Use dark ink for t
 
 | Tokens                | Use                                                          | Pairing                                                                              |
 | --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| magenta, magenta-deep | Main action, current tab, route ahead, focus                 | White text on either solid fill. Deep is the hover state.                            |
+| magenta, magenta-deep | Main action, current tab, focus                              | White text on either solid fill. Deep is the hover state.                            |
 | magenta-pale          | Soft emphasis                                                | Ink or deep magenta text. Proposed selected answer fill.                             |
 | ink, slate            | Headings, body, supporting text and metadata                 | Ink for the question, slate for distance, duration and attribution                   |
 | rule, mist, white     | Dividers, hover surfaces and reading areas                   | Rule separates rows. A control that needs a visible boundary must use a darker edge. |
@@ -214,7 +214,7 @@ The chart uses a square for Brick and fire, an upright triangle for Harbour mark
 
 Use this prompt for new stops and revisions. The reference is [Rathaus](src/components/art/landmarks.tsx), with its dark clock face, gold ring and gold hands.
 
-> Draw [landmark] as a minimal front elevation for Hamburg Quest. Start with the distinctive silhouette, then add two or three identifying features visible from [viewpoint]. Preserve the proportions of the roof, facade and openings. Use a straight baseline and vertical walls. Show depth with one darker plane on the right, with light from the left. Keep the foreground clear. Use the existing flat chart palette of sunflower sky, navy openings, warm stone, red brick, verdigris roofs and blue water. Use small gold accents for clocks and focal details. Set windows, arches and dormers on a regular grid, mirror matching wings, and use generous gaps between forms. Keep fine details subordinate to the outline. Omit gradients, grain, photorealistic lighting, decorative borders and extra scenery. Preserve the landmark’s character without adding labels or highlighting the puzzle solution.
+> Draw [landmark] as a minimal front elevation for Hamburg Quest. Start with the distinctive silhouette, then add two or three identifying features visible from [viewpoint]. Preserve the proportions of the roof, facade and openings. Use a straight baseline and vertical walls. Show depth with one darker plane on the right, with light from the left. Keep the foreground clear. Use the existing flat chart palette of sunflower sky, navy openings, warm stone, red brick, verdigris roofs and blue water. Use small gold accents for clocks and focal details. Set windows, arches and dormers on a regular grid, mirror matching wings, and use generous gaps between forms. Keep fine details subordinate to the outline. Omit gradients, grain, photorealistic lighting, decorative borders and extra scenery. Preserve the landmark’s character without adding labels. Read the stop’s question first: the drawing must neither show the answer nor contradict it.
 
 Build the drawing in SVG with the [shared palette and geometry helpers](src/components/art/ink.ts). The view box is 320 × 230, starting at (0, −30). Ground is at y = 170. Keep the sky and ground in LandfallView so the silhouette can be reused in the skyline. Check the full illustration on a phone, the centre crop in the route strip, an 80 px thumbnail and the skyline when applicable.
 
@@ -226,7 +226,7 @@ Build the drawing in SVG with the [shared palette and geometry helpers](src/comp
 - A route row is one link. Include a recognisable elevation, seamark, route title, distance and time. Leave stair counts off cards. Explain mapped stairs in plain language under “Before you go”. A count of zero does not establish a step-free route.
 - Keep the overview useful with no GPS. Show where to stand separately from the building a player must inspect. Leave the attribution readable at every zoom.
 
-On the overview, match the route lines to the list symbols. Use burnt orange for Brick and fire, teal for Harbour marks and magenta for St. Pauli remix. Use lighter versions on navy labels. Keep completed sections solid and upcoming sections dashed. Opening a route restores the ink and magenta progress colours.
+Each route has one colour and keeps it everywhere: burnt orange for Brick and fire, teal for Harbour marks and magenta for St. Pauli remix. Use it for the route line, the seamark, the open stop and its “Stand here” sign, on the overview, the home page, the route and stop pages and the logbook. Use lighter versions on navy labels. Sections ahead are dashed. On an open route, completed sections turn solid ink.
 
 Start with three named routes. Tapping the corresponding row or label should isolate the same route. Show six stops and fit the path within the usable map rectangle. Provide an all-places view and a return to the overview. At crowded scales use a labelled cluster that zooms to its members. Test complete 44 × 44 px hit rectangles against each other, controls, map edges and attribution after resize, zoom and pan.
 

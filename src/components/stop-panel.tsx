@@ -37,7 +37,7 @@ export function StopPanel({ questId, stopId }: { questId: string; stopId: string
           className="hover:text-magenta -ml-1 inline-flex min-h-11 items-center gap-1.5 pr-2 font-semibold"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          <SeamarkIcon mark={quest.seamark} className="text-magenta size-4" />
+          <SeamarkIcon mark={quest.seamark} className="size-4" />
           {quest.title}
         </Link>
       </div>

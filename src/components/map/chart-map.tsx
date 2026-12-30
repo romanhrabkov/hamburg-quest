@@ -23,7 +23,7 @@ import { getStop, questHref, questOfStop, quests, stopHref } from '@/lib/quests'
 import type { LngLat, Quest, Stop } from '@/lib/types'
 import { onWalkerMove, useWalk } from '@/lib/walker'
 import { routeColours } from '../seamark'
-import { chartStyle, mapBounds } from './chart-style'
+import { chartStyle, districts, mapBounds } from './chart-style'
 import {
   createCluster,
   createRouteLabel,
@@ -31,7 +31,15 @@ import {
   createStopMarker,
   updateStopMarker,
 } from './markers'
-import { groupRect, groupStops, groupText, placeLabel, rectAround, type Rect } from './placement'
+import {
+  alongPath,
+  groupRect,
+  groupStops,
+  groupText,
+  placeLabel,
+  rectAround,
+  type Rect,
+} from './placement'
 
 setWorkerUrl('/vendor/maplibre-gl-worker.mjs')
 
@@ -121,6 +129,9 @@ function addSheetEdge(map: MapLibreMap) {
   })
 }
 
+/** How much closer the overview may come to fill the height of a small map. */
+const COVER_ZOOM = 0.2
+
 /**
  * Like `fitBounds`, but shows no more of the white margin than it has to: padding alone would
  * push the chart away from the edges of the map even when there is chart left to fill them.
@@ -131,15 +142,25 @@ function fit(
   {
     padding,
     maxZoom = 18,
+    cover = false,
     ...animation
-  }: { padding: PaddingOptions; maxZoom?: number; animate: boolean; duration: number },
+  }: {
+    padding: PaddingOptions
+    maxZoom?: number
+    cover?: boolean
+    animate: boolean
+    duration: number
+  },
 ) {
   const camera = map.cameraForBounds(bounds, { padding, maxZoom })
   if (!camera?.center || camera.zoom === undefined) return
   const { clientWidth, clientHeight } = map.getContainer()
-  const world = 512 * 2 ** camera.zoom
-  const centre = MercatorCoordinate.fromLngLat(camera.center)
   const [from, to] = mapBounds.map(([lng, lat]) => MercatorCoordinate.fromLngLat([lng, lat]))
+  const filled = Math.log2(clientHeight / (from!.y - to!.y) / 512)
+  const zoom =
+    cover && filled - camera.zoom < COVER_ZOOM ? Math.max(camera.zoom, filled) : camera.zoom
+  const world = 512 * 2 ** zoom
+  const centre = MercatorCoordinate.fromLngLat(camera.center)
   const clamp = (value: number, min: number, max: number, size: number) => {
     const half = size / world / 2
     return max - min < 2 * half
@@ -150,7 +171,7 @@ function fit(
   const y = clamp(centre.y, to!.y, from!.y, clientHeight)
   map.easeTo({
     center: new MercatorCoordinate(x, y).toLngLat(),
-    zoom: camera.zoom,
+    zoom,
     ...animation,
   })
 }
@@ -175,7 +196,8 @@ function addRouteLayers(map: MapLibreMap) {
   const layout = { 'line-cap': 'butt', 'line-join': 'round' } as const
   const before = 'street-names'
   for (const layer of routeLayers) {
-    for (const { id } of quests) {
+    for (const { id, seamark } of quests) {
+      const colour = routeColours[seamark].line
       map.addLayer(
         {
           id: `${id}-${layer}`,
@@ -188,7 +210,7 @@ function addRouteLayers(map: MapLibreMap) {
             layer === 'casing' ? true : ['==', ['get', 'done'], layer === 'done'],
           ],
           paint: {
-            'line-color': { casing: '#ffffff', ahead: '#b0125b', done: '#10222f' }[layer],
+            'line-color': { casing: '#ffffff', ahead: colour, done: '#10222f' }[layer],
             ...(layer === 'ahead' && { 'line-dasharray': [2.4, 1.2] }),
           },
         },
@@ -340,14 +362,17 @@ export default function ChartMap(props: ChartMapProps) {
 
   // The landmark keeps its place. A separate sign shows where to stand for it.
   useEffect(() => {
-    if (!map || !stop?.viewpoint || !stop.viewpointName) return
-    const sign = new Marker({ element: createStandHere(stop.viewpointName), anchor: 'bottom' })
+    if (!map || !quest || !stop?.viewpoint || !stop.viewpointName) return
+    const sign = new Marker({
+      element: createStandHere(quest, stop.viewpointName),
+      anchor: 'bottom',
+    })
       .setLngLat([...stop.viewpoint])
       .addTo(map)
     return () => {
       sign.remove()
     }
-  }, [map, stop])
+  }, [map, quest, stop])
 
   useEffect(() => {
     if (!map) return
@@ -371,7 +396,6 @@ export default function ChartMap(props: ChartMapProps) {
       const open = id === quest?.id
       const opacity = quest ? Number(open) : 0.9
       const colour = routeColours[seamark].line
-      map.setPaintProperty(`${id}-ahead`, 'line-color', quest ? '#b0125b' : colour)
       map.setPaintProperty(`${id}-done`, 'line-color', quest ? '#10222f' : colour)
       for (const layer of routeLayers) {
         const name = `${id}-${layer}`
@@ -412,7 +436,10 @@ export default function ChartMap(props: ChartMapProps) {
         maxZoom: stop.viewpoint ? 16.4 : 15.8,
       })
     } else {
-      fit(map, boundsOf(quest ? routePoints(quest) : quests.flatMap(routePoints)), view)
+      fit(map, boundsOf(quest ? routePoints(quest) : quests.flatMap(routePoints)), {
+        ...view,
+        cover: !quest,
+      })
     }
   }, [map, quest, stop, walk])
 
@@ -457,6 +484,13 @@ export default function ChartMap(props: ChartMapProps) {
       const { clientWidth: width, clientHeight: height } = container
       let missing = 0
       const starts = quests.map((q) => map.project([...startOf(q)]))
+      const lines = quests.flatMap((q) =>
+        q.legs.flatMap((leg) => alongPath(leg.path.map((p) => pixel(map, p)))),
+      )
+      const names = districts.flatMap((at) => {
+        const { x, y } = pixel(map, at)
+        return [-24, -12, 0, 12, 24].map((dx) => ({ x: x + dx, y }))
+      })
       const taken = [...blocked, ...starts.map(({ x, y }) => rectAround(x, y, 12, 12))]
       for (const [i, { marker }] of [...labels.current.values()].entries()) {
         const element = marker.getElement()
@@ -464,7 +498,12 @@ export default function ChartMap(props: ChartMapProps) {
         if (element.hidden) continue
         const size = { width: element.offsetWidth, height: element.offsetHeight }
         const start = starts[i]!
-        const spot = placeLabel(start, size, { width, height, blocked: taken })
+        const spot = placeLabel(start, size, {
+          width,
+          height,
+          blocked: taken,
+          avoid: [...lines, ...names],
+        })
         element.hidden = !spot
         if (!spot) {
           missing++
@@ -619,6 +658,7 @@ export default function ChartMap(props: ChartMapProps) {
     map &&
     fit(map, boundsOf(quest ? routePoints(quest) : quests.flatMap(routePoints)), {
       padding: framePadding(map, !quest),
+      cover: !quest,
       animate: !reducedMotion(),
       duration: 500,
     })

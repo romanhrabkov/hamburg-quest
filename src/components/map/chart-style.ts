@@ -27,6 +27,9 @@ const labels: Label[] = [
   { name: 'Sternschanze', at: [9.9665, 53.5622], kind: 'district' },
 ]
 
+/** Where the district names are drawn, so that marks can keep clear of them. */
+export const districts = labels.filter(({ kind }) => kind === 'district').map(({ at }) => at)
+
 const color = {
   land: '#fbe7a6',
   water: '#9fcfe5',

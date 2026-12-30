@@ -216,55 +216,70 @@ const Speicherstadt = () => (
   </>
 )
 
+/** A warehouse on the left bank, its side wall receding along the canal. */
+const Quayside = () => (
+  <>
+    <path d="M0 170V48h52v122z" fill={ink.brickDark} />
+    <path d="M52 48l24 18v83l-24 21z" fill={ink.brick} />
+    <path d="M0 48 6 34h40l6 14z" fill={ink.copperDark} />
+    <path d={grid(8, 62, 3, 5, 16, 21, 9, 13)} fill={ink.line} />
+    <path d="M60 77l7 3v11l-7-2zM60 98l7 1v11l-7 0zM60 119l7-1v11l-7 2z" fill={ink.line} />
+    <path d="M0 164h52l24-20v5l-24 21H0z" fill={ink.sootDark} />
+  </>
+)
+
 const Wasserschloss = () => (
   <>
-    <path d="M0 170V48h52l24 22v100z" fill={ink.brickDark} />
-    <path d="M320 170V48h-52l-24 22v100z" fill={ink.brickDark} />
-    <path d="M0 48 6 34h40l6 14zM320 48l-6-14h-40l-6 14z" fill={ink.copperDark} />
+    {/* The two canals that meet in front run back along both sides. */}
+    <path d="M34 170 66 142H254L286 170Z" fill={ink.water} />
+    <path d="M66 142H254" stroke={ink.sootDark} strokeWidth="3" />
     <path
-      d={grid(8, 62, 3, 5, 16, 21, 9, 13) + grid(271, 62, 3, 5, 16, 21, 9, 13)}
-      fill={ink.line}
+      d="M62 160h16M70 151h10M242 160h16M240 151h10"
+      stroke={ink.waterLight}
+      strokeWidth="2.5"
+      strokeLinecap="round"
     />
-    <path d="M108 170V96h104v74z" fill={ink.brick} />
-    <path d="M176 170V96h36v74z" fill={ink.brickDark} />
-    <path d="M100 96l18-34h84l18 34z" fill={ink.copper} />
-    <path d="M168 62h34l18 34h-44z" fill={ink.copperDark} />
-    <path d="M132 96V70l14-18 14 18v26z" fill={ink.brickLight} />
-    <path d="M96 170V82h24v88z" fill={ink.brickLight} />
-    <path d="M92 82l16-42 16 42z" fill={ink.copper} />
-    <path d="M108 40l16 42h-16z" fill={ink.copperDark} />
-    <path d="M190 74h22v96h-22z" fill={ink.brick} />
-    <path d="M186 74l15-50 15 50z" fill={ink.copper} />
-    <path d="M201 24l15 50h-15z" fill={ink.copperDark} />
-    <path d="M108 40v-8M201 24v-9" stroke={ink.line} strokeWidth="2" />
-    <path
-      d={
-        arches(103, 106, 1, 0, 9, 14) +
-        arches(103, 136, 1, 0, 9, 16) +
-        arches(141, 90, 1, 0, 10, 16) +
-        arches(129, 124, 4, 15, 9, 18) +
-        arches(129, 154, 4, 15, 9, 18) +
-        arches(196, 100, 1, 0, 9, 15) +
-        arches(196, 132, 1, 0, 9, 16)
-      }
-      fill={ink.sky}
-    />
-    <path d="M88 162h144v8H88z" fill={ink.stoneDark} />
-    <path
-      d="M0 164h76v6H0zM244 164h76v6h-76zM92 82h32v4H92zM186 74h30v4h-30z"
-      fill={ink.sootDark}
-    />
-    <path
-      d="M96 112h24v3H96zM190 106h22v3h-22zM120 129h70v3h-70zM128 94h37v4h-37z"
-      fill={ink.stone}
-    />
-    <path d={arches(103, 162, 1, 0, 10, 17) + arches(196, 162, 1, 0, 10, 20)} fill={ink.line} />
-    <path d="M80 164h158v6H80zM52 48l24 22v94H52zM268 48l-24 22v94h24z" fill={ink.brick} />
-    <path
-      d={grid(60, 79, 1, 4, 0, 21, 7, 12) + grid(253, 79, 1, 4, 0, 21, 7, 12)}
-      fill={ink.line}
-    />
-    <path d="M87 164v-19m144 19v-19" stroke={ink.line} strokeWidth="3" />
+    <g transform="translate(-16 0)">
+      <Quayside />
+    </g>
+    <g transform="translate(336 0) scale(-1 1)">
+      <Quayside />
+    </g>
+    <g transform="translate(24 25.5) scale(.85)">
+      <path d="M108 170V96h104v74z" fill={ink.brick} />
+      <path d="M176 170V96h36v74z" fill={ink.brickDark} />
+      <path d="M100 96l18-34h84l18 34z" fill={ink.copper} />
+      <path d="M168 62h34l18 34h-44z" fill={ink.copperDark} />
+      <path d="M132 96V70l14-18 14 18v26z" fill={ink.brickLight} />
+      <path d="M96 170V82h24v88z" fill={ink.brickLight} />
+      <path d="M92 82l16-42 16 42z" fill={ink.copper} />
+      <path d="M108 40l16 42h-16z" fill={ink.copperDark} />
+      <path d="M190 74h22v96h-22z" fill={ink.brick} />
+      <path d="M186 74l15-50 15 50z" fill={ink.copper} />
+      <path d="M201 24l15 50h-15z" fill={ink.copperDark} />
+      <path d="M108 40v-8M201 24v-9" stroke={ink.line} strokeWidth="2" />
+      <path
+        d={
+          arches(103, 106, 1, 0, 9, 14) +
+          arches(103, 136, 1, 0, 9, 16) +
+          arches(141, 90, 1, 0, 10, 16) +
+          arches(129, 124, 4, 15, 9, 18) +
+          arches(129, 154, 4, 15, 9, 18) +
+          arches(196, 100, 1, 0, 9, 15) +
+          arches(196, 132, 1, 0, 9, 16)
+        }
+        fill={ink.sky}
+      />
+      <path d="M88 162h144v8H88z" fill={ink.stoneDark} />
+      <path d="M92 82h32v4H92zM186 74h30v4h-30z" fill={ink.sootDark} />
+      <path
+        d="M96 112h24v3H96zM190 106h22v3h-22zM120 129h70v3h-70zM128 94h37v4h-37z"
+        fill={ink.stone}
+      />
+      <path d={arches(103, 162, 1, 0, 10, 17) + arches(196, 162, 1, 0, 10, 20)} fill={ink.line} />
+      <path d="M80 164h158v6H80z" fill={ink.brick} />
+      <path d="M87 164v-19m144 19v-19" stroke={ink.line} strokeWidth="3" />
+    </g>
   </>
 )
 
@@ -275,7 +290,7 @@ function prowWindows(edgeTop: number, side: -1 | 1): string {
     const top = 26 + (edgeTop - 26) * t
     return top + ((170 - top) * (row + 0.45)) / 9
   }
-  for (let row = 0; row < 7; row++) {
+  for (let row = 0; row < 6; row++) {
     for (let column = 0; column < 11; column++) {
       const t0 = 0.06 + column * 0.085
       const t1 = t0 + 0.05
@@ -290,22 +305,22 @@ function prowWindows(edgeTop: number, side: -1 | 1): string {
 
 const Chilehaus = () => (
   <>
-    <path d="M160 26 18 78v92h142z" fill={ink.brick} />
-    <path d="M160 26l142 52v92H160z" fill={ink.brickDark} />
+    <path d="M160 22 18 74v96h142z" fill={ink.brick} />
+    <path d="M160 22l142 52v96H160z" fill={ink.brickDark} />
     <path d={prowWindows(78, -1)} fill={ink.stone} />
     <path d={prowWindows(78, 1)} fill={ink.stoneDark} />
     <path d="M160 14 10 72v7l150-54 150 54v-7z" fill={ink.copperDark} />
-    <path d="M160 50 14 98v4l146-46 146 46v-4z" fill={ink.brickDark} />
-    <path d="M160 14v156" stroke={ink.line} strokeWidth="2.5" />
-    <path d="M14 145 160 136 306 145V149L160 141 14 149Z" fill={ink.brickDark} />
+    {/* Cornices run in the gaps between window rows. Dark on the lit front, light in the shade. */}
+    <path d="M160 60 18 99v2.5L160 63.5ZM160 131 18 145v3L160 135Z" fill={ink.brickDark} />
+    <path d="M160 60l142 39v2.5L160 63.5ZM160 131l142 14v3L160 135Z" fill={ink.brick} />
     <path d={arches(24, 170, 6, 21, 13, 20) + arches(178, 170, 6, 21, 13, 20)} fill={ink.line} />
     <path d="M148 170v-16a12 12 0 0 1 24 0v16z" fill={ink.line} />
     <path d="M160 10 10 69v4l150-58 150 58v-4Z" fill={ink.copper} />
-    <path d="M151 127l9 4 9-4-9 10z" fill={ink.line} />
   </>
 )
 
-const concertRoof = 'M60 12Q88 77 124 23Q155 69 190 17Q221 68 260 -5'
+// Seen from the river, as in the skyline: the western tip, on the left, is the highest.
+const concertRoof = 'M60 -5Q99 68 130 17Q165 69 196 23Q232 77 260 12'
 const Elbphilharmonie = () => (
   <>
     <path d="M60 112H260V170H60Z" fill={ink.brick} />
@@ -314,14 +329,14 @@ const Elbphilharmonie = () => (
     <path d="M65 103h190v9H65Z" fill={ink.line} />
     <path d={grid(71, 104, 15, 1, 12, 0, 2, 7)} fill={ink.stone} />
     <path d={concertRoof + 'V103H60Z'} fill={ink.glass} />
-    <path d="M208 35Q232 56 260 -5V103H208Z" fill={ink.glassDark} />
+    <path d="M208 38Q237 66 260 12V103H208Z" fill={ink.glassDark} />
     <path
-      d={grid(66, 51, 16, 5, 12, 10, 8, 6) + grid(244, 30, 1, 2, 0, 10, 8, 6)}
+      d={grid(66, 51, 16, 5, 12, 10, 8, 6) + grid(66, 31, 1, 2, 0, 10, 8, 6)}
       fill={ink.waterDeep}
       opacity=".62"
     />
     <path
-      d="M60 51 84 103H65L60 92ZM128 32 166 103H146L115 40ZM218 43l30 60h-11l-29-65Z"
+      d="M60 51 84 103H65L60 92ZM128 32 166 103H146L115 40ZM219 49l28 54h-11l-27-58Z"
       fill={ink.white}
       opacity=".32"
     />
@@ -331,7 +346,7 @@ const Elbphilharmonie = () => (
       [138, 55],
       [174, 75],
       [198, 95],
-      [222, 55],
+      [222, 70],
       [246, 85],
     ].map(([x, y]) => (
       <path
@@ -484,8 +499,8 @@ const Landungsbruecken = () => (
 
 /** A view down the tiled tube. Each ring recedes towards the same vanishing point. */
 const AlterElbtunnel = () => (
-  <>
-    <path d="M28 170V118a132 132 0 0 1 264 0V170Z" fill={ink.sootDark} />
+  <g transform="translate(32 34) scale(.8)">
+    <path d="M28 170V118a132 132 0 0 1 264 0V170Z" fill={ink.stoneDark} />
     <path d="M37 170V118a123 123 0 0 1 246 0V170Z" fill={ink.stone} />
     <path d="M43 170V118a117 117 0 0 1 234 0V170Z" fill={ink.glass} />
     <path d="M43 116H277V170H43Z" fill={ink.glassDark} />
@@ -519,8 +534,7 @@ const AlterElbtunnel = () => (
       </g>
     ))}
     <path d="M43 170V118a117 117 0 0 1 234 0V170" fill="none" stroke={ink.line} strokeWidth="4" />
-    <path d="M16 170H304" stroke={ink.line} strokeWidth="4" />
-  </>
+  </g>
 )
 
 const Fischauktionshalle = () => (
@@ -744,8 +758,8 @@ const Davidwache = () => (
   </>
 )
 
-const Guitarist = ({ x, y, facing = 1 }: { x: number; y: number; facing?: 1 | -1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${facing} 1)`}>
+const Guitarist = () => (
+  <g>
     <path d="M-9-101q-2-12 9-12t9 11l-3 7H-5zM-14 0l5-45-5-31 6-12H7l10 19 8-7M-9-43l18-1 6 44M-3-43 0-24 3-44M-14-77l-7 16 13 6" />
     <path
       d="M-12-52q-9-2-3-11l7-1q0-9 10-5l4 4 25-16 3 4L8-60q4 9-4 9-3 0-7 5-12 8-12-4Z"
@@ -769,16 +783,16 @@ const BeatlesPlatz = () => (
     </g>
     <ellipse cx="160" cy="160" rx="34" ry="5" fill={ink.magenta} />
     <g fill="none" stroke={ink.white} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-      <Guitarist x={35} y={154} />
-      <Guitarist x={106} y={158} />
-      <Guitarist x={224} y={158} facing={-1} />
-      <Guitarist x={273} y={152} />
-      <circle cx="165" cy="63" r="8" />
+      {/* One figure only: how many stand on the square is the question. */}
+      <g transform="translate(112 164) scale(1.35)">
+        <Guitarist />
+      </g>
       <path
-        d="M150 112V88l9-10h12l9 10v24M154 96l-15-8m37 8 15-10M140 112v36m50-36v36M131 110h20m28 0h20M133 99h14m36 0h14"
+        d="M186 118v36m76-36v36M174 116h24m52 0h24M178 101h16m60 0h16M206 104l-14-16m50 16 14-16"
         strokeWidth="3"
       />
-      <circle cx="165" cy="129" r="18" fill={ink.line} />
+      <path d="M204 104h40v14h-40z" fill={ink.brick} strokeWidth="3" />
+      <circle cx="224" cy="138" r="21" fill={ink.line} />
     </g>
   </>
 )
@@ -852,19 +866,14 @@ const Palm = ({ x, y, h }: { x: number; y: number; h: number }) => (
 
 const ParkFiction = () => (
   <>
+    {/* The lawn is a plain slope: what its outline looks like is the question. */}
     <g stroke={ink.waterDeep} fill="none" strokeWidth="4">
       <path d="M22 132V62M52 132V62M10 62h92M37 62V40l65 22M37 40 10 62M22 100l30-24M52 100 22 76" />
       <path d="M232 132V54M262 132V54M218 54h96M247 54V30l67 24M247 30l-29 24M232 98l30-26M262 98l-30-26" />
     </g>
     <path d="M0 132h320v38H0z" fill={ink.water} />
-    <path
-      d="M-32 170Q-12 156 0 149q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0Q352 139 365 170Z"
-      fill={ink.leaf}
-    />
-    <path
-      d="M-16 170 0 162q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0Q342 150 354 170Z"
-      fill={ink.leafDark}
-    />
+    <path d="M-32 170Q160 126 352 170Z" fill={ink.leaf} />
+    <path d="M-32 170Q160 146 352 170Z" fill={ink.leafDark} />
     <path d="M11 63h22v11H11zM219 54h23v12h-23z" fill={ink.waterDeep} />
     <path
       d="M82 63v40l-3 5h6M291 54v37l-3 5h6"

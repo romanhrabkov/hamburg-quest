@@ -16,6 +16,8 @@ export function LandfallView({
   const Art = landmarkArt[stopId]
   if (!Art) return null
   const water = onWater.has(stopId)
+  // The Old Elbe Tunnel runs below the river, so its view is a section through the ground.
+  const underground = stopId === 'alter-elbtunnel'
   return (
     <svg
       viewBox="0 -30 320 230"
@@ -24,8 +26,23 @@ export function LandfallView({
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M-600-200h1520v372h-1520z" fill={ink.sky} />
-      <path d="M-600 170h1520v60h-1520z" fill={water ? ink.water : ink.stoneDark} />
+      <path d="M-600-200h1520v372h-1520z" fill={underground ? ink.sootDark : ink.sky} />
+      <path
+        d="M-600 170h1520v60h-1520z"
+        fill={underground ? ink.line : water ? ink.water : ink.stoneDark}
+      />
+      {underground && (
+        <>
+          <path d="M-600-200h1520V6h-1520z" fill={ink.water} />
+          <path d="M-600 6h1520v5h-1520z" fill={ink.stoneDark} />
+          <path
+            d="M20-14h38M96-6h28M150-18h44M214-6h34M262-15h40"
+            stroke={ink.waterLight}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </>
+      )}
       {/* Extend the landscape beyond its 320-unit elevation only in standalone views. */}
       {stopId === 'park-fiction' && <path d="M-600 132H920V170H-600Z" fill={ink.water} />}
       <Art />

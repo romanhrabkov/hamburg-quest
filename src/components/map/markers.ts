@@ -46,6 +46,7 @@ export function createStopMarker(quest: Quest, stop: Stop, onSelect: () => void)
   label.className = 'label'
   label.textContent = stop.name
   label.setAttribute('aria-hidden', 'true')
+  button.style.setProperty('--route', routeColours[quest.seamark].line)
   button.append(svg, ' ', label)
   return button
 }
@@ -68,12 +69,13 @@ export function createCluster(text: string, names: string[], onSelect: (e: Mouse
 }
 
 /** Marks the viewpoint of a landmark that is best seen from somewhere else. */
-export function createStandHere(place: string) {
+export function createStandHere(quest: Quest, place: string) {
   const outer = document.createElement('div')
   outer.style.pointerEvents = 'none'
   outer.style.zIndex = '3'
   const sign = document.createElement('div')
   sign.className = 'stand-here'
+  sign.style.setProperty('--route', routeColours[quest.seamark].line)
   const text = document.createElement('span')
   text.textContent = 'Stand here'
   const where = document.createElement('span')

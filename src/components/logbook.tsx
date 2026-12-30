@@ -67,7 +67,7 @@ export function Logbook() {
                 href={questHref(quest.id)}
                 className="hover:text-magenta flex items-center gap-2.5"
               >
-                <SeamarkIcon mark={quest.seamark} className="text-magenta size-5 shrink-0" />
+                <SeamarkIcon mark={quest.seamark} className="size-5 shrink-0" />
                 {quest.title}
               </Link>
             </h3>
