@@ -22,6 +22,7 @@ import { useProgress } from '@/lib/progress-store'
 import { getStop, questHref, questOfStop, quests, stopHref } from '@/lib/quests'
 import type { LngLat, Quest, Stop } from '@/lib/types'
 import { onWalkerMove, useWalk } from '@/lib/walker'
+import { routeColours } from '../seamark'
 import { chartStyle, mapBounds } from './chart-style'
 import {
   createCluster,
@@ -166,7 +167,7 @@ function addRouteLayers(map: MapLibreMap) {
       ...empty,
       features: quests.map((quest) => ({
         type: 'Feature',
-        properties: {},
+        properties: { colour: routeColours[quest.seamark].line },
         geometry: { type: 'Point', coordinates: [...startOf(quest)] },
       })),
     },
@@ -202,7 +203,7 @@ function addRouteLayers(map: MapLibreMap) {
     paint: {
       'circle-radius': 5,
       'circle-color': '#ffffff',
-      'circle-stroke-color': '#10222f',
+      'circle-stroke-color': ['get', 'colour'],
       'circle-stroke-width': 2.5,
     },
   })
@@ -366,9 +367,12 @@ export default function ChartMap(props: ChartMapProps) {
   useEffect(() => {
     if (!map) return
     const transition = { duration: reducedMotion() ? 0 : 210, delay: 0 }
-    for (const { id } of quests) {
+    for (const { id, seamark } of quests) {
       const open = id === quest?.id
-      const opacity = quest ? Number(open) : 0.8
+      const opacity = quest ? Number(open) : 0.9
+      const colour = routeColours[seamark].line
+      map.setPaintProperty(`${id}-ahead`, 'line-color', quest ? '#b0125b' : colour)
+      map.setPaintProperty(`${id}-done`, 'line-color', quest ? '#10222f' : colour)
       for (const layer of routeLayers) {
         const name = `${id}-${layer}`
         const width = (open ? 3.5 : 2.5) + (layer === 'casing' ? 3.5 : 0)

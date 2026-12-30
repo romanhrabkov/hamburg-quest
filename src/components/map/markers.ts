@@ -1,4 +1,4 @@
-import { seamarkNames, seamarkPaths, seamarkTextY } from '@/components/seamark'
+import { routeColours, seamarkNames, seamarkPaths, seamarkTextY } from '@/components/seamark'
 import type { StopStatus } from '@/lib/progress'
 import type { Quest, Stop } from '@/lib/types'
 
@@ -54,7 +54,9 @@ export function createStopMarker(quest: Quest, stop: Stop, onSelect: () => void)
 export function createRouteLabel(quest: Quest, onSelect: (event: MouseEvent) => void) {
   const name = `${quest.title}, ${seamarkNames[quest.seamark]}, starts at ${quest.stops[0]!.name}`
   const button = mapButton('route-label', name, onSelect)
-  button.append(plate(quest.title, seamark(quest)))
+  const mark = seamark(quest)
+  mark.setAttribute('fill', routeColours[quest.seamark].label)
+  button.append(plate(quest.title, mark))
   return button
 }
 
