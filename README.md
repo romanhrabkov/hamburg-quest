@@ -21,8 +21,8 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
 ## What it does
 
 - **Three routes:** _Brick and fire_ (old town and Speicherstadt, 2.9 km), _Harbour marks_ (3.8 km) and _St. Pauli remix_ (3.7 km).
-- **Its own map:** drawn like a printed nautical chart, with footpath routes and numbered marks you can press.
-- **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was.
+- **Its own map:** drawn like a printed nautical chart, with footpath routes. It opens with three named routes, and choosing one shows its six stops. Stops too close to press separately are grouped.
+- **Three ways to arrive:** GPS check-in near the stop, marking it yourself, or a simulated walk. The logbook records which one it was, and a visit you marked by mistake can be undone until its challenge is solved.
 - **Challenges:** choose an answer or enter a name or number. In a simulation, inspect the Rathaus detail or open a short observation or puzzle. Hints stay optional in this mode.
 - **Progress** that survives a refresh, eight achievements, and a reset that asks first.
 - **Works offline** after the first complete visit, including the map. This is covered by an automated test.
@@ -37,7 +37,7 @@ A striped bar stays on screen for as long as a walk is simulated. Simulated prog
   <img src="docs/screenshots/mobile-home.png" width="24%" alt="Landing page on a phone">
   <img src="docs/screenshots/mobile-explore.png" width="24%" alt="Map and routes on a phone">
   <img src="docs/screenshots/mobile-stop.png" width="24%" alt="The Green Bunker stop on a phone">
-  <img src="docs/screenshots/mobile-challenge.png" width="24%" alt="An estimate challenge on a phone">
+  <img src="docs/screenshots/mobile-challenge.png" width="24%" alt="A challenge with a typed answer on a phone">
 </p>
 
 ## Run it locally
@@ -62,7 +62,7 @@ npx playwright install chromium   # once
 npm run build && npm run test:e2e # end-to-end, at phone and desktop size
 ```
 
-The end-to-end tests cover the full quest flow, GPS check-in with a mocked position, blocked location, persistence and reset, keyboard use, axe accessibility checks, offline use, and that no request leaves the site's own origin. The same commands run in [GitHub Actions](.github/workflows/ci.yml).
+The end-to-end tests cover the full quest flow, overlapping map targets at ten screen sizes, undo and resume, reduced motion, text at twice the size, GPS check-in with a mocked position, blocked location, persistence and reset, keyboard use, axe accessibility checks, offline use, and that no request leaves the site's own origin. The same commands run in [GitHub Actions](.github/workflows/ci.yml).
 
 ## How it is built
 
@@ -79,6 +79,8 @@ public/sw.js    offline cache
 scripts/        builds the map data
 tests/          unit and end-to-end tests
 ```
+
+The visual rules, tokens and component behaviour are described in [DESIGN.md](DESIGN.md).
 
 Decisions worth knowing about:
 

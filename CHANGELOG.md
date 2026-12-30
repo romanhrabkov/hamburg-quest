@@ -5,9 +5,24 @@
 ### Changed
 
 - New logo and app icons: an H drawn as a castle gate with a map pin, on a red shield.
+- Softer controls: rounded buttons, answers and panels, thinner borders and more space between touch targets.
+- The map opens with three named routes. Choosing one shows its six stops, and all 18 places are one press away. Stops that would overlap are grouped.
+- A separate "Stand here" sign marks the viewing point where it differs from the landmark.
+- Both ways to arrive come before the story on a stop page.
+- The logbook and lists name each state: solved, challenge open or skipped.
+- Short, one-time motion for presses, route changes and newly solved stops. It is off when the system asks for reduced motion.
+
+### Added
+
+- Undo for a visit you marked yourself, until its challenge is solved.
 
 ### Fixed
 
+- Continuing a walk returns to the most recent open challenge instead of the first route in the list.
+- Sending the same wrong answer twice no longer counts as two attempts.
+- A stop visited earlier no longer says "Here now".
+- Map marks wait for the map, so they no longer cover the loading message.
+- Text at twice the size no longer makes the page scroll sideways.
 - Entering a simulation stops location tracking. Returning to a real walk requires a new opt-in.
 - Skipped stops advance the simulated route without counting as solved stops or earning achievements, including in existing logbooks.
 

@@ -17,6 +17,7 @@ colors:
   copper: '#23695a'
   copper-pale: '#dff0ea'
   brick: '#a03e27'
+  edge: '#6b7a87'
 typography:
   display:
     fontFamily: "'Archivo Variable', 'Arial Nova', Arial, sans-serif"
@@ -63,6 +64,9 @@ typography:
     lineHeight: 1.42857
 rounded:
   square: 0px
+  small: 6px
+  control: 8px
+  panel: 12px
   position: 50%
 spacing:
   header: 3.5rem
@@ -72,38 +76,39 @@ components:
   button-primary:
     backgroundColor: '{colors.magenta}'
     textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
   button-primary-hover:
     backgroundColor: '{colors.magenta-deep}'
     textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
-  button-ink:
-    backgroundColor: '{colors.ink}'
-    textColor: '{colors.white}'
-    rounded: '{rounded.square}'
-    padding: 0.5rem 1.25rem
+
   button-outline:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1.25rem
   choice:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1rem
   choice-selected:
-    backgroundColor: '{colors.ink}'
-    textColor: '{colors.white}'
-    rounded: '{rounded.square}'
+    backgroundColor: '{colors.magenta-pale}'
+    textColor: '{colors.magenta-deep}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 1rem
   entry:
     backgroundColor: '{colors.white}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.square}'
+    rounded: '{rounded.control}'
     padding: 0.5rem 0.75rem
+  cluster:
+    width: 64px
+    height: 44px
+    backgroundColor: '{colors.white}'
+    textColor: '{colors.ink}'
   marker:
     size: 44px
     backgroundColor: '{colors.white}'
@@ -118,29 +123,15 @@ components:
 
 A player should recognise Hamburg before reading the title. Draw the skyline, route marks and landmarks with the same flat shapes that appear in the logbook. The city supplies the detail. Keep the controls quiet enough to read outside while holding a phone in one hand.
 
-The frontmatter records the shipped interface at `8fb91e8`. The sections marked **Proposal** describe a direction awaiting approval. Future work should follow the shipped tokens until a decision is recorded. Product requirements live in [PRODUCT.md](PRODUCT.md).
+This document and its frontmatter describe the interface as it is built. When the two disagree, the code is right and this file needs fixing. Product requirements live in [PRODUCT.md](PRODUCT.md).
 
 **Key characteristics**
 
 - Wide Archivo headings sit above compact, plain instructions.
 - Source Serif 4 gives a street story a different reading pace.
 - Magenta marks the path and the next action. Shape and text identify the route.
+- Touch controls are soft. The chart, illustration bands and route marks stay square and crisp.
 - Pictures become recognisable rewards when a player opens the logbook.
-
-### Proposal — mobile review
-
-![Proposed route overview, Rathaus check-in and question](docs/mobile-design-proposal.png)
-
-The three frames are independent examples. The right frame shows a selected answer for review. A new question always opens with nothing selected. The medallion illustration belongs to the remote simulation. People at the building get the observation prompt first. The rounded device frames and gray canvas belong to the presentation only.
-
-| Decision      | Shipped                                  | Proposal for review                                                                                |
-| ------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| First map     | Numbered stops on all routes             | Three named starts. Select one to reveal its six stops. Retain access to all places and map tools. |
-| Check-in      | Location explanation followed by actions | Viewing instruction first, both actions together, one privacy line                                 |
-| Corners       | Square controls                          | 8 px controls and thumbnails, 12 px detail panel                                                   |
-| Borders       | 2 px ink on many adjacent items          | 1 px on idle controls, pale dividers on list rows, 2 px selected edge                              |
-| Answer rhythm | 8 px gaps, solid ink selection           | 12 px gaps, dark magenta on pale magenta and a checked radio                                       |
-| Motion        | Harbour intro, stamp, result entrance    | One short response to a deliberate action                                                          |
 
 ## Colors
 
@@ -149,8 +140,9 @@ The paper is white, the land is yellow and the water is blue. Use dark ink for t
 | Tokens                | Use                                                          | Pairing                                                                              |
 | --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | magenta, magenta-deep | Main action, current tab, route ahead, focus                 | White text on either solid fill. Deep is the hover state.                            |
-| magenta-pale          | Soft emphasis                                                | Ink or deep magenta text. Proposed selected answer fill.                             |
+| magenta-pale          | Selected answer, arrived marker                              | Ink or deep magenta text                                                             |     |
 | ink, slate            | Headings, body, supporting text and metadata                 | Ink for the question, slate for distance, duration and attribution                   |
+| edge                  | Outline of an idle control                                   | At least 3:1 on white, water-pale and land-pale                                      |
 | rule, mist, white     | Dividers, hover surfaces and reading areas                   | Rule separates rows. A control that needs a visible boundary must use a darker edge. |
 | land, land-pale       | Skyline, illustration ground, check-in panel and demo notice | Ink on yellow. Reserve white for clear reading areas.                                |
 | water, water-pale     | Harbour and challenge area                                   | Use ink over pale water. Keep ordinary text off illustrated water.                   |
@@ -167,7 +159,7 @@ At full opacity on white, ink is about 16.3:1, slate 7.4:1 and magenta 6.8:1. Re
 
 [Global styles](src/app/globals.css) set the families and heading character. [The root layout](src/app/layout.tsx) loads the variable fonts locally. Use the width axis for Archivo. Never scale letters with a CSS transform.
 
-| Role        | Shipped use                                     | Application                                                                 |
+| Role        | Size                                            | Application                                                                 |
 | ----------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
 | Display     | 41.6 px on phones, 60 px from sm, 72 px from lg | Home only. Balance the title within its column.                             |
 | Headline    | 30 px for Explore and stop names                | Place the stop number above the name. Keep the name readable when it wraps. |
@@ -176,10 +168,11 @@ At full opacity on white, ink is about 16.3:1, slate 7.4:1 and magenta 6.8:1. Re
 | Body        | 16 px with 24 px line height                    | Utility copy and controls. Keep the verb at the start of the button.        |
 | Story       | 18 px with 1.6 line height                      | Historical paragraphs. Keep a useful detail near the question.              |
 | Label       | 14 px for supporting facts                      | Do not reduce a long place name to make it fit. Wrap before shrinking.      |
+| Small       | 12–13 px                                        | Second line of the “Stand here” sign and names under logbook pictures only  |
 
 Headings use weight 720, 118% width and −0.012 em tracking. Most headings use a 1.12 line height. The home display uses a tighter 1.02. Keep German accents, punctuation and names intact. Test Speicherstadt, Fischauktionshalle and Poggenmühlenbrücke. Keep Overture Maps together in the footer.
 
-**Proposal.** Use sentence case for actions. Restrict the small uppercase route label to short context such as “Brick and fire / 1 of 6”. Try the story face for the observation question to separate it from selectable answers. Use pretty wrapping for the home route summaries.
+Actions use sentence case. The small uppercase label is reserved for short context such as “Brick and fire / 1 of 6”. Challenge questions use the story face, which separates them from the answers. Paragraphs and list items use pretty wrapping, headings use balanced wrapping, and long German names may break rather than overflow at large text sizes.
 
 ## Layout
 
@@ -194,19 +187,25 @@ Use the existing 4 px rhythm. Common distances are 8 px between related elements
 
 A 46 px simulation notice extends the sticky offset. Account for it during anchor jumps and focus restoration. The map moves into document flow on very short screens. A failed map leaves the list available. See [MapStage](src/components/map/map-stage.tsx) and [SiteNav](src/components/site-nav.tsx).
 
-**Proposal.** Keep both check-in choices visible within a 390 × 844 phone before scrolling. At 320 × 640 prioritise the two actions over decorative height. At 200% zoom allow vertical scrolling. Never hide a focused action behind the bottom tabs. Keep the route comparison available when the map cannot load.
+On a stop page the map shrinks to 31 svh (184 px minimum), so the viewing instruction and both ways to arrive come early on a phone. At 200% text the page may scroll vertically but never sideways. The route list stays available when the map cannot load.
 
 ## Elevation & Depth
 
 Use flat fields of color, type and thin separators to create order. Map controls sit over visually busy data and need a solid backing. The current position marker uses a white perimeter and a 2 px outer ink ring. The simulated marker reverses the outer ring to white. Dialogs use a dimmed background and an ink edge.
 
-**Proposal.** On map labels only, try a subtle shadow of 0 1px 5px rgba(16, 34, 47, 0.27) to keep street lines separate. Keep reading panels, route rows and answers flat. Reserve blocking overlays for decisions that can lose progress.
+The `map-surface` utility gives anything floating over the map a white backing, a 1 px edge and a shadow of 0 1px 5px rgba(16, 34, 47, 0.2). Reading panels, route rows and answers stay flat. Blocking dialogs are reserved for decisions that can lose progress.
 
 ## Shapes
 
 The chart uses a square for Brick and fire, an upright triangle for Harbour marks and a circle for St. Pauli remix. Preserve these [seamark paths](src/components/seamark.tsx), their optical number placement and their spoken names. A circle marks a real position. A yellow diamond indicates a simulated walker.
 
-**Proposal.** Soften touch controls while keeping cartographic geometry crisp. Use 8 px corners on buttons, answers, map labels and thumbnails. Use 12 px on the larger illustrated detail surface. Keep the map, page edges, progress segments and full-width illustration bands square. An idle answer needs a discernible edge. The proposed edge is #758490 on white. The selected edge uses magenta and an inset stroke so the row never moves.
+| Radius | Token              | Use                                              |
+| ------ | ------------------ | ------------------------------------------------ |
+| 6 px   | `--radius-small`   | Small labels and text buttons                    |
+| 8 px   | `--radius-control` | Buttons, answers, inputs, map labels, thumbnails |
+| 12 px  | `--radius-panel`   | Dialogs and larger detail panels                 |
+
+The map, page edges, progress segments and full-width illustration bands stay square. Idle controls have a 1 px edge. A selected answer adds a second magenta edge as an inset shadow, so the text does not move.
 
 ## Components
 
@@ -216,45 +215,54 @@ The chart uses a square for Brick and fire, an upright triangle for Harbour mark
 - A route row is one link. Include a recognisable elevation, seamark, route title, distance and time. Give stair counts before starting and label the estimate unverified. A count of zero does not establish a step-free route.
 - Keep the overview useful with no GPS. Show where to stand separately from the building a player must inspect. Leave the attribution readable at every zoom.
 
-**Proposal.** Start with three named routes. Tapping the corresponding row or label should isolate the same route. Show six stops and fit the path within the usable map rectangle. Provide an all-places view and a return to the overview. At crowded scales use a labelled cluster that zooms to its members. Test complete 44 × 44 px hit rectangles against each other, controls, map edges and attribution after resize, zoom and pan. The current 34 px centre spacing can let targets overlap. The review mockup uses static chart captures and grouped numbers to illustrate this state.
+The map has three levels, handled by [chart-map.tsx](src/components/map/chart-map.tsx):
+
+1. **Overview.** Three named route labels. Choosing a label or its list row opens the same route.
+2. **Route.** Six numbered stops, fitted inside the space the controls leave free.
+3. **All 18 places.** Opened from the toggle beside the list.
+
+[placement.ts](src/components/map/placement.ts) compares whole 44 px touch targets, not marker centres. Stops whose targets would overlap become one cluster that names its stops and zooms to them. Labels and stops also avoid the map controls and attribution. Layout runs again after every pan, zoom and resize.
+
+A landmark keeps its marker at the building. Where the viewing point differs, a separate “Stand here” sign marks it. Never move the landmark marker to the viewing point.
 
 ### Buttons, links and forms
 
-Shipped buttons have a 48 px minimum height, 20 px horizontal padding, 8 px vertical padding and a 2 px edge. Primary moves from magenta to deep magenta on hover. Ink moves to slate. Outline moves from white to mist. Disabled actions use mist, slate and a rule edge. Text links carry a 2 px magenta underline with a 4 px offset. The focus ring is 3 px magenta with a 2 px offset.
+Buttons have a 48 px minimum height, 20 px horizontal padding, 8 px vertical padding and a 1 px edge. There are two variants. `primary` is solid magenta and turns deep magenta on hover. `outline` is white with a slate edge and turns mist on hover. Show one primary action per decision. `TextButton` is for a minor action beside the main one and keeps a 44 px target.
 
-**Proposal.** Give the main action one solid fill and the adjacent action a 1 px slate outline. Keep the same minimum height and keyboard target. Use a short press response. Disabled actions have no press motion. Preserve a visible focus ring on selected answers and against map colors.
+On press, the label shrinks to 97% while the button and its hit area stay still. Disabled actions use mist, slate and a rule edge, with no press response. Text links carry a 2 px magenta underline with a 4 px offset. The focus ring is 3 px magenta with a 2 px offset.
 
 ### Arrival, privacy and interruption
 
 - Ask for location only on an explicit press. Explain local processing, show the waiting state, and keep manual arrival available if permission is denied or positioning fails.
 - Keep simulated visits separate. Show the notice, the exit action and the mode-specific logbook. Confirm the named route before restarting. Preserve unrelated visits.
 - If a write fails, say that progress is temporary, explain how to enable storage or free space, and provide Retry saving. Keep the current visit in memory.
-
-**Proposal.** Label the first viewpoint “Stand here · Rathausmarkt”. Keep the building label at the landmark. Offer Undo for a recent unsolved manual arrival. Undo affects only that visit. Use “Challenge open” for a pending question even when the player has left.
+- A manual arrival that has not been solved can be undone from the arrival card. Undo removes only that visit.
+- A pending question is called “Challenge open”, including after the player has left. Never claim the player is still at the stop.
 
 ### Challenges and recovery
 
 Use a fieldset and legend for choices. Make the whole row selectable with the native radio intact. For typed answers, use the requested keyboard and preserve accessible labels. Blank submissions prompt a selection or entry without charging an attempt. A wrong answer retains the input. Hints can open automatically on a real walk and remain optional in a simulation. In demo mode give an accessible equivalent of a visual clue. On success explain the local detail and offer one next action.
 
-**Proposal.** Replace repeated heavy outlines with the answer states in the review image. An unchanged wrong answer should not count twice. Ask the player to choose or enter something different. Announce feedback politely. A correct answer should bring focus to the result without sending the player back to the top of the page.
+Submitting the same wrong answer again does not count as another attempt. The player is asked to try something different. Feedback is announced politely. A correct answer moves focus to the result without returning to the top of the page.
 
 ### Progress and logbook
 
 The six equal segments represent stops in route order. White means untouched, magenta means arrived, ink means solved, and hatching indicates a skipped stop. Keep skipped stops playable. A pending thumbnail offers a link to the challenge. A solved illustration appears in color. Reset actions use a native dialog with a safe cancellation choice first.
 
-**Proposal.** Put “solved” beside the visible count. Add a check to completed thumbnails. Resume the most recently interrupted open challenge before selecting the next stop in catalogue order. Validate multiple routes, a stale visit from yesterday and a reset in another tab.
+The count always says what it counts: “2 of 6 solved, 1 skipped”. Each stop carries a written state: Solved, Challenge open or Skipped. Continuing a walk picks the most recent open challenge first, then the next unresolved stop on that route. The rules live in [progress.ts](src/lib/progress.ts).
 
 ### Motion
 
-| Event                    | Timing                                                         | Intent                                                          |
-| ------------------------ | -------------------------------------------------------------- | --------------------------------------------------------------- |
-| Harbour arrival          | Sun 1.8 s, birds 2.8 s, docking 3.2 s, wake 2.4 s, water 3.4 s | One pass on entry. Links are usable from the first frame.       |
-| Simulated leg            | 2.6 s when a leg exists                                        | Move along the recorded path. A reset or exit cancels the walk. |
-| Result and stamp         | 350 ms rise, 400 ms stamp                                      | Explain progress once. Keep the final state readable.           |
-| Proposed touch feedback  | 120 ms press, 150 ms color change                              | Acknowledge a press without resizing the hit rectangle.         |
-| Proposed route selection | 210 ms reveal, 220 ms single pulse                             | Emphasise the selected route once. Never delay navigation.      |
+| Event                | Timing                                                         | Intent                                                                                 |
+| -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Harbour arrival      | Sun 1.8 s, birds 2.8 s, docking 3.2 s, wake 2.4 s, water 3.4 s | One pass on entry. Links are usable from the first frame.                              |
+| Simulated leg        | 2.6 s when a leg exists                                        | Move along the recorded path. A reset or exit cancels the walk.                        |
+| Press                | 110 ms                                                         | Acknowledge a touch without resizing the target.                                       |
+| State change, dialog | 150 ms                                                         | Color, selection, opening and closing                                                  |
+| Route selection      | 210 ms                                                         | Fade the chosen route in and the others out.                                           |
+| Reward               | 350 ms, picture color 700 ms                                   | Result, stamp and new progress segment. Plays only when the stop has just been solved. |
 
-Honor reduced motion with the final frame immediately visible. No looping pulse, camera travel or compulsory intro. Keep map positioning on the outer marker and animate its inner symbol. Use CSS for short control transitions. No new runtime library is required for the review proposal.
+With reduced motion, show the final frame immediately. No looping pulse and no compulsory intro. MapLibre positions the outer marker, so animate only the symbol inside it. Motion is plain CSS. No animation library is installed.
 
 ## Do's and Don'ts
 
@@ -270,10 +278,10 @@ Honor reduced motion with the final frame immediately visible. No looping pulse,
 
 - **Don't** use a colored segment as the only indication of progress.
 - **Don't** let targets overlap or make a smaller touch area to fit another button.
-- **Don't** mistake the review board for a full navigation specification.
 - **Don't** infer geographic accuracy from a simplified landmark drawing.
-- **Don't** ship proposed styling by changing the documented baseline before approval.
+- **Don't** add a second solid button to the same decision.
+- **Don't** round the map, the progress scale or a seamark.
 
 ### Maintenance
 
-Use [globals.css](src/app/globals.css), [UI primitives](src/components/ui.tsx), [map](src/components/map/chart-map.tsx), [challenges](src/components/challenge-card.tsx) and [logbook](src/components/logbook.tsx) as implementation references. Review this document, the Impeccable sidecar and the rendered screens together after approved changes. Update the baseline only when the corresponding code ships.
+Use [globals.css](src/app/globals.css), [UI primitives](src/components/ui.tsx), [map](src/components/map/chart-map.tsx), [challenges](src/components/challenge-card.tsx) and [logbook](src/components/logbook.tsx) as implementation references. Update this document, the [Impeccable sidecar](.impeccable/design.json) and the README screenshots in the same change as the code.
